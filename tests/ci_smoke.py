@@ -1,16 +1,16 @@
-"""CI smoke: door one on the Gate 0 fixture pack, on the frontier kernel, with the expected row.
+"""CI smoke: door one on the San Francisco pack (3 s ticks, loader v4, with ballast), on the frontier kernel, with the expected row.
 
 Usage: python tests/ci_smoke.py PATH_TO_RELATE
 """
 import json, os, subprocess, sys, time
 
 RELATE = sys.argv[1]
-PACK = os.path.join(os.path.dirname(__file__), "fixtures", "sf_g0_tick5.rl")
+PACK = os.path.join(os.path.dirname(__file__), "fixtures", "cover_sf_t3.rl")
 ENV = dict(os.environ, DO_NOT_TRACK="1")
-DOOR_ONE = ("MATCH (s:Station:Ready)-[:AT|TICK|SERVES]->{0,50}(z:Zone) WHERE s.id <> 'S13' "
+DOOR_ONE = ("MATCH (s:Station:Ready)-[:AT|TICK|SERVES]->{0,82}(z:Zone) WHERE s.id <> 'S13' "
             "WITH DISTINCT z WITH sum(z.pop) AS within MATCH (t:Zone) WITH within, sum(t.pop) AS total "
             "RETURN within AS people_within_4_min, total - within AS people_beyond_4_min")
-EXPECTED = {"people_within_4_min": 868479, "people_beyond_4_min": 5486}
+EXPECTED = {"people_within_4_min": 872417, "people_beyond_4_min": 1548}
 
 
 def run(statement):
@@ -37,6 +37,8 @@ def main():
     print("expand:", " ".join(expand.split())[:400])
     assert "[kernel frontier-nfa]" in expand, "door one left the frontier kernel"
     assert "frontier-declined" not in expand, "the frontier declined door one"
+    stmt = prof.get("timings", {}).get("elapsed_ms")
+    print("statement ms:", stmt)
     assert wall < 10, f"door one took {wall:.1f} s wall"
     print("ok")
 
