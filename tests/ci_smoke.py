@@ -37,9 +37,17 @@ def main():
     print("expand:", " ".join(expand.split())[:400])
     assert "[kernel frontier-nfa]" in expand, "door one left the frontier kernel"
     assert "frontier-declined" not in expand, "the frontier declined door one"
-    stmt = prof.get("timings", {}).get("elapsed_ms")
-    print("statement ms:", stmt)
-    assert wall < 10, f"door one took {wall:.1f} s wall"
+    # Latency rule (PREREGISTERED.md): 10 timed runs, every time printed,
+    # median statement time under 2,000 ms.
+    stmts, walls = [], []
+    for i in range(10):
+        d, w = run("PROFILE " + DOOR_ONE)
+        stmts.append(d["timings"]["elapsed_ms"]); walls.append(w)
+        print(f"run {i}: statement {stmts[-1]:.0f} ms, wall {w:.2f} s")
+    med = sorted(stmts)[len(stmts) // 2]
+    print(f"statement ms min {min(stmts):.0f} median {med:.0f} max {max(stmts):.0f}; "
+          f"wall s min {min(walls):.2f} median {sorted(walls)[5]:.2f} max {max(walls):.2f}")
+    assert med < 2000, f"median door-one statement {med:.0f} ms"
     print("ok")
 
 
