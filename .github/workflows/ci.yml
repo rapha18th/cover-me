@@ -10,9 +10,12 @@ permissions:
 
 jobs:
   door-one:
+    name: door-one (${{ matrix.os }}, ${{ matrix.relate }})
     strategy:
       fail-fast: false
       matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        relate: ["1.5.0"]
         include:
           - os: ubuntu-latest
             asset: relate-linux-amd64
@@ -20,7 +23,6 @@ jobs:
             asset: relate-darwin-arm64
           - os: windows-latest
             asset: relate-windows-amd64.exe
-        relate: ["1.5.0"]
     runs-on: ${{ matrix.os }}
     env:
       DO_NOT_TRACK: "1"
