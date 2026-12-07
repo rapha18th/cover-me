@@ -1,0 +1,50 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  door-one:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            asset: relate-linux-amd64
+          - os: macos-latest
+            asset: relate-darwin-arm64
+          - os: windows-latest
+            asset: relate-windows-amd64.exe
+        relate: ["1.5.0"]
+    runs-on: ${{ matrix.os }}
+    env:
+      DO_NOT_TRACK: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Relate ${{ matrix.relate }} and check its hash
+        shell: bash
+        run: |
+          base=https://github.com/relatedb/relate/releases/download/v${{ matrix.relate }}
+          mkdir -p bin
+          curl -fsSL "$base/assets.json" -o bin/assets.json
+          curl -fsSL "$base/${{ matrix.asset }}" -o "bin/${{ matrix.asset }}"
+          python - <<'EOF'
+          import hashlib, json
+          a = "${{ matrix.asset }}"
+          want = json.load(open("bin/assets.json"))[a]["sha256"]
+          got = hashlib.sha256(open("bin/" + a, "rb").read()).hexdigest()
+          print(a, got)
+          assert got == want, f"sha256 mismatch: {got} != {want}"
+          EOF
+          chmod +x "bin/${{ matrix.asset }}"
+      - name: Door one on the frontier kernel
+        shell: bash
+        run: python tests/ci_smoke.py "bin/${{ matrix.asset }}"

@@ -1,0 +1,248 @@
+{
+ "dataset": "nuek-vuh3",
+ "licence": "PDDL (DataSF)",
+ "window": [
+  "2025-09-01T00:00:00",
+  "2026-09-01T00:00:00"
+ ],
+ "filter": "unit_type = 'ENGINE' AND received_dttm >= '2025-09-01T00:00:00' AND received_dttm < '2026-09-01T00:00:00'",
+ "pulled_utc": "2026-12-07T19:55:53Z",
+ "host": "https://data.sfgov.org",
+ "meta": {
+  "name": "Fire Department and Emergency Medical Services Dispatched Calls for Service",
+  "rowsUpdatedAt": 1796645184,
+  "viewLastModified": 1796645179,
+  "license": {
+   "name": "Open Data Commons Public Domain Dedication and License",
+   "termsLink": "http://opendatacommons.org/licenses/pddl/1.0/"
+  },
+  "attribution": null
+ },
+ "columns": [
+  [
+   "call_number",
+   "text"
+  ],
+  [
+   "unit_id",
+   "text"
+  ],
+  [
+   "incident_number",
+   "text"
+  ],
+  [
+   "call_type",
+   "text"
+  ],
+  [
+   "call_date",
+   "calendar_date"
+  ],
+  [
+   "watch_date",
+   "calendar_date"
+  ],
+  [
+   "received_dttm",
+   "calendar_date"
+  ],
+  [
+   "entry_dttm",
+   "calendar_date"
+  ],
+  [
+   "dispatch_dttm",
+   "calendar_date"
+  ],
+  [
+   "response_dttm",
+   "calendar_date"
+  ],
+  [
+   "on_scene_dttm",
+   "calendar_date"
+  ],
+  [
+   "transport_dttm",
+   "calendar_date"
+  ],
+  [
+   "hospital_dttm",
+   "calendar_date"
+  ],
+  [
+   "call_final_disposition",
+   "text"
+  ],
+  [
+   "available_dttm",
+   "calendar_date"
+  ],
+  [
+   "address",
+   "text"
+  ],
+  [
+   "city",
+   "text"
+  ],
+  [
+   "zipcode_of_incident",
+   "text"
+  ],
+  [
+   "battalion",
+   "text"
+  ],
+  [
+   "station_area",
+   "text"
+  ],
+  [
+   "box",
+   "text"
+  ],
+  [
+   "original_priority",
+   "text"
+  ],
+  [
+   "priority",
+   "text"
+  ],
+  [
+   "final_priority",
+   "text"
+  ],
+  [
+   "als_unit",
+   "checkbox"
+  ],
+  [
+   "call_type_group",
+   "text"
+  ],
+  [
+   "number_of_alarms",
+   "number"
+  ],
+  [
+   "unit_type",
+   "text"
+  ],
+  [
+   "unit_sequence_in_call_dispatch",
+   "number"
+  ],
+  [
+   "fire_prevention_district",
+   "text"
+  ],
+  [
+   "supervisor_district",
+   "text"
+  ],
+  [
+   "neighborhoods_analysis_boundaries",
+   "text"
+  ],
+  [
+   "rowid",
+   "text"
+  ],
+  [
+   "case_location",
+   "point"
+  ],
+  [
+   "data_as_of",
+   "calendar_date"
+  ],
+  [
+   "data_loaded_at",
+   "calendar_date"
+  ],
+  [
+   ":@computed_region_ajp5_b2md",
+   "number"
+  ]
+ ],
+ "rows_per_month": {
+  "2025-09": 9318,
+  "2025-10": 9870,
+  "2025-11": 9120,
+  "2025-12": 10548,
+  "2026-01": 10140,
+  "2026-02": 8898,
+  "2026-03": 9706,
+  "2026-04": 8855,
+  "2026-05": 9335,
+  "2026-06": 8895,
+  "2026-07": 9197,
+  "2026-08": 9534
+ },
+ "engine_span_all": {
+  "lo": "2000-04-12T21:00:29.000",
+  "hi": "2026-12-07T03:23:03.000",
+  "n": "2711785"
+ },
+ "route": "socrata",
+ "rows": 113416,
+ "null_share": {
+  "call_number": 0.0,
+  "unit_id": 0.0,
+  "incident_number": 0.0,
+  "call_type": 0.0,
+  "call_date": 0.0,
+  "watch_date": 0.0,
+  "received_dttm": 0.0,
+  "entry_dttm": 0.0,
+  "dispatch_dttm": 0.0,
+  "response_dttm": 0.0215,
+  "on_scene_dttm": 0.1887,
+  "transport_dttm": 0.9928,
+  "hospital_dttm": 0.9983,
+  "call_final_disposition": 0.0,
+  "available_dttm": 0.0,
+  "address": 0.0,
+  "city": 0.001,
+  "zipcode_of_incident": 0.0013,
+  "battalion": 0.0,
+  "station_area": 0.0,
+  "box": 0.0,
+  "original_priority": 0.0088,
+  "priority": 0.0,
+  "final_priority": 0.0,
+  "als_unit": 0.0,
+  "call_type_group": 0.0026,
+  "number_of_alarms": 0.0,
+  "unit_type": 0.0,
+  "unit_sequence_in_call_dispatch": 0.0,
+  "fire_prevention_district": 0.0057,
+  "supervisor_district": 0.0002,
+  "neighborhoods_analysis_boundaries": 0.0002,
+  "rowid": 0.0,
+  "case_location": 0.0,
+  "data_as_of": 0.0,
+  "data_loaded_at": 0.0,
+  "lon": 0.0,
+  "lat": 0.0
+ },
+ "months_in_file": {
+  "2025-09": 9318,
+  "2025-10": 9870,
+  "2025-11": 9120,
+  "2025-12": 10548,
+  "2026-01": 10140,
+  "2026-02": 8898,
+  "2026-03": 9706,
+  "2026-04": 8855,
+  "2026-05": 9335,
+  "2026-06": 8895,
+  "2026-07": 9197,
+  "2026-08": 9534
+ },
+ "sha256": "0651cf516e840c7f81d4000c454c9062b1fb365af06f99ea827bdde9d9d5adb8",
+ "bytes": 10103887
+}
