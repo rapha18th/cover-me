@@ -120,3 +120,9 @@ Changes made after `PREREGISTERED.md` was committed, newest last. Each entry is 
 ## 17. Correction to entry 11 (8 December 2026)
 
 - Entry 11 says door one at H_door 50 passed on all three OS in CI run 48079710314. That is inaccurate for Windows. The Windows job stopped at the 82-hop assertion, so door one there had one check run and no 10-run median. Ubuntu and macOS ran both rows, with door one medians of 0.53 s and 0.43 s (`results/ci.json`).
+
+## 18. The A1 refit test allows 1e-12 relative error across platforms (8 December 2026)
+
+- **Change.** `tests/test_door.py` checks the in-memory A1 refit against `results/A1_fit.json` to 1e-12 relative error. It had checked bit for bit.
+- **Reason.** CI run 48141932421 (commit 5100b68) refit a on GitHub's Linux and macOS runners as 0x1.e2296f8dc1cd7p+6 against the stored 0x1.e2296f8dc1cf7p+6, a relative difference near 1e-15. Their linear algebra libraries differ in the last bits. The bit-for-bit match holds on the Windows machine that registered the fit. No A1 figure changes, and the held-out result was computed once, on that machine.
+

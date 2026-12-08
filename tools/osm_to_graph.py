@@ -466,6 +466,14 @@ def self_check(relate, pack, manifest, ballast_sinks):
 
 # ---------------------------------------------------------------- main
 
+def repo_rel(path):
+    """Path relative to the repo, or the absolute path when it sits on another drive (Windows)."""
+    try:
+        return os.path.relpath(path, REPO).replace("\\", "/")
+    except ValueError:
+        return os.path.abspath(path).replace("\\", "/")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Build a Cover Me pack from a city profile.")
     ap.add_argument("--profile", required=True, help="city profile, e.g. cities/sf.yaml")
@@ -516,7 +524,7 @@ def main(argv=None):
                                    "selected": gate["selected"], "rule_flip_H_max": gate["rule_flip_H_max"],
                                    "passes": gate["passes"]}), flush=True)
 
-        info = {"tool": VERSION, "profile": {"file": os.path.relpath(p["_path"], REPO).replace("\\", "/"), "sha256": p["_sha256"]},
+        info = {"tool": VERSION, "profile": {"file": repo_rel(p["_path"]), "sha256": p["_sha256"]},
                 "city": p["name"], "slug": slug, "tick_s": float(p["tick_s"]), "bbox_s_w_n_e": list(p["_bbox"]),
                 "sources": src,
                 "flags": {"contraction": False, "one_hop_floor": True, "hop_rule": p["hop"]["rule"], "hop_hash": p["hop"]["hash"],
@@ -577,7 +585,7 @@ def main(argv=None):
             os.replace(out, out + ".failed")
             json.dump(info, open(out[:-3] + ".pack.json.failed", "w"), indent=1)
             raise Refuse("self-check failed: %s" % json.dumps({"want": chk["want"], "got": chk["got"]}))
-        info["pack"] = {"file": os.path.relpath(out, REPO).replace("\\", "/"), "bytes": os.path.getsize(out), "sha256": sha256_file(out)}
+        info["pack"] = {"file": repo_rel(out), "bytes": os.path.getsize(out), "sha256": sha256_file(out)}
         info["build_s"] = round(time.time() - t0, 1)
         json.dump(info, open(out[:-3] + ".pack.json", "w"), indent=1)
         shutil.rmtree(store)

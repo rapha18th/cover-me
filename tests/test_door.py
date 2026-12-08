@@ -164,9 +164,10 @@ class A1Regression(unittest.TestCase):
         self.assertEqual(prov["rows_read"], 76455)              # fit-month rows only
         self.assertTrue((g.split == "fit").all())
         self.assertEqual(len(g), want["n"])
-        self.assertEqual(a.hex(), float(want["a_s"]).hex())
-        self.assertEqual(k.hex(), float(want["k"]).hex())
-        self.assertEqual(res["r2"], want["residuals_fit_months"]["r2"])
+        # Bit for bit on the machine that registered the fit. Other platforms' linear algebra libraries
+        # differ in the last bits (about 1e-15 relative on GitHub's Linux and macOS runners).
+        for got, exp in ((a, want["a_s"]), (k, want["k"]), (res["r2"], want["residuals_fit_months"]["r2"])):
+            self.assertLessEqual(abs(got - float(exp)), 1e-12 * abs(float(exp)), (got, exp))
 
 
 @unittest.skipUnless(os.path.exists(os.path.join(REPO, "results", "door.json")), "run cover_prove.py door first")
