@@ -1,0 +1,31 @@
+# A2 rules (counts only)
+{"duplicates_removed": 0, "onscene_ties": 13, "ties_resolved_by": {"response_dttm": 12, "unit_sequence": 1, "call_number": 0, "unit_id": 0, "unresolved": 0}}
+| rule | fit sequential | fit independent | fit remaining | held sequential | held independent | held remaining |
+|---|---|---|---|---|---|---|
+| D0 | 8823 | 8823 | 58903 | 4668 | 4668 | 28250 |
+| D1 | 0 | 0 | 58903 | 0 | 0 | 28250 |
+| D2 | 0 | 0 | 58903 | 0 | 0 | 28250 |
+| D3 | 18 | 18 | 58885 | 0 | 0 | 28250 |
+| D4 | 2717 | 2717 | 56168 | 1253 | 1253 | 26997 |
+| D5 | 1 | 1 | 56167 | 1 | 1 | 26996 |
+| D6 | 10 | 11 | 56157 | 9 | 12 | 26987 |
+fit: incidents 67726, first engines 58903, A2 population 56157 (audit definition 56181)
+held: incidents 32918, first engines 28250, A2 population 26987 (audit definition 26996)
+rehearsal window Jan-Apr 2026: first engines 28965, A2 population 27636
+busy intervals: {"rows": 113416, "dispatch_null_no_interval": 0, "available_null_capped_3600s": {"fit": 0, "held": 0, "all": 0}, "negative_utc_never_busy": {"fit": 134, "held": 85, "all": 219}, "negative_wall_clock": {"fit": 138, "held": 85, "all": 223}, "negative_wall_clock_starting_in_ambiguous_hour": 4, "zero_length_utc": {"fit": 4, "held": 6, "all": 10}, "positive_length": {"fit": 76317, "held": 36870, "all": 113187}, "dispatch_ambiguous_resolved_pdt": 28, "available_ambiguous_resolved_pst": 31, "longer_than_s": {"3600": 1680, "14400": 78, "86400": 0}, "longer_than_s_wall_clock": {"3600": 1655, "14400": 78, "86400": 0}, "upper_cap": "none", "units": 44, "stations_with_no_unit": [], "units_not_on_an_engine_station": []}
+A1 a = 120.540465 s, k = 0.818278 (n = 48784), from results/A1_fit.json
+
+## A2 HELD-OUT (May to Aug 2026), one shot
+
+n = 26987, a = 120.5405 s, k = 0.818278, flag iff hops >= 49 (derived), seed 20261207, 2000 replicates
+
+| map | flagged | flag rate | 95% CI | late | TP | recall | 95% CI | precision | 95% CI |
+|---|---|---|---|---|---|---|---|---|---|
+| live | 2204 | 0.0817 | 0.0783 to 0.0851 | 5708 | 1124 | 0.1969 | 0.1867 to 0.2073 | 0.5100 | 0.4886 to 0.5303 |
+| static | 1199 | 0.0444 | 0.0419 to 0.0469 | 5708 | 716 | 0.1254 | 0.1170 to 0.1339 | 0.5972 | 0.5691 to 0.6237 |
+
+recall_live - recall_static: point 0.0715, 95% CI 0.0648 to 0.0782
+precision_live - precision_static: point -0.0872, 95% CI -0.1064 to -0.0684
+Lift: no lift {"recall_diff_ci95": [0.06479526642213122, 0.07820103188334157], "recall_condition_wholly_above_0": true, "precision_diff_ci95": [-0.1063752480831872, -0.06840713490695982], "precision_condition_not_wholly_below_0": false}
+Readiness: {"incidents_with_no_ready_station": 0, "ready_stations_p0_p5_p50_p95_p100": [24.0, 36.0, 41.0, 44.0, 44.0], "mean_ready_stations": 40.633786638010896, "incidents_where_nearest_static_station_not_ready": 2677, "incidents_flagged_live_only": 1005}
+Hops: {"static_min_p50": 27.0, "static_min_max": 108, "hop_cap": "none"}
