@@ -79,3 +79,10 @@ Changes made after `PREREGISTERED.md` was committed, newest last. Each entry is 
 - **Change.** `tests/ci_smoke.py` applies the 2,000 ms median-wall budget to door one (H_door 50). The registered 82-hop free-flow contour still asserts its row, the frontier kernel and declined-exhausted = 0 on every run. Its timings are printed and no longer asserted.
 - **Reason.** Deviation 1 made H_door 50 door one, and the registered latency rule names door one.
 - **Disclosure.** This change came after a failure. In CI run 48079710314 (commit e521e78), the 82-hop contour on Windows had a median wall of 2.02 s, with runs between 1.47 and 2.38 s. Earlier Windows medians for the same row were 1.17 to 1.33 s. Door one at H_door 50 passed on all three OS in that run.
+
+## 12. London's door-one bound uses its own fit (8 December 2026)
+
+- **Change.** `cities/london.yaml` sets door one to H_door 77 (London's own fit: a 97.69 s, k 0.6317, so H_TICK 75). It had held 50, the borrowed San Francisco bound.
+- **Reason.** Entry 5 says a city with engine runs uses its own a and k. Entry 10 had left the choice open. Neon's Gate 2 audit asked for it to be closed.
+- **Effect on claims.** None. Claim T uses hops and the fitted models only, and its held-out result was committed before this change (a7d26d3). The gate check passes at H_door 77 with 1,024 ballast rels (`work/g2/london/gate/out/london_gate.json`).
+- **L0.** `python tools/prove_t.py --rules-only` prints the L0 counts from `data/london/london_pack_summary.json` (fit 50,993, held 28,268). The output is saved as `results/T_rules.txt`. `results/T_heldout.json` is unchanged.

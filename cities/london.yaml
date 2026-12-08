@@ -109,8 +109,8 @@ door_one:
   # H_door for the borrowed calibration (DEVIATIONS.md entry 5): SF a 120.54 s, k 0.8183,
   # H_TICK = floor((240 - 120.54) / (0.8183 x 3)) = 48, H_door = 50.
   # London's own fit-month a and k (results/T_fit.json: 97.69 s, 0.6317) give H_TICK 75, H_door 77.
-  # Entry 5 names the own fit for a city with engine runs. Which H London's door uses is open (DEVIATIONS.md entry 10).
-  H: 50
+  # Entry 5 names the own fit for a city with engine runs, so London's door uses H_door 77 (DEVIATIONS.md entry 12).
+  H: 77
   calibration: borrowed
   gate: flip_H 12 with ballast 1024 (limit 30 at H_door 50, 57 at 77); no ballast never flips; 512 flips at 82 (work/g2/london/gate/out/london_gate.json)
 
