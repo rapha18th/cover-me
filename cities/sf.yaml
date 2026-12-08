@@ -1,0 +1,84 @@
+# Cover Me city profile: San Francisco (pack v4 rules, PREREGISTERED.md, Data, Streets).
+# Subset YAML read by tools/osm_to_graph.py without PyYAML: two-space nested maps,
+# flow lists [a, b], "quoted" or bare scalars, and "|" literal blocks. Paths are relative to the repo root.
+
+name: San Francisco
+slug: san-francisco
+
+# South, west, north, east. The text is substituted verbatim into the Overpass query.
+bbox: "37.700,-122.520,37.835,-122.350"
+
+osm:
+  overpass_url: https://overpass-api.de/api/interpreter
+  # {classes} is highway.classes joined with "|"; {bbox} is the bbox text above.
+  query_template: |
+    [out:json][timeout:180];(way["highway"~"^({classes})$"]["access"!~"^(private|no)$"]["area"!="yes"]({bbox}););(._;>;);out body;
+  extract: data/sf/osm/sf_overpass.json
+  extract_sha256: a8f1cb30b71ec1bf39e50731a59839a8be226228cc04b4f2daff88a290221d8c
+
+highway:
+  classes: [motorway, motorway_link, trunk, trunk_link, primary, primary_link, secondary, secondary_link, tertiary, tertiary_link, unclassified, residential, living_street, service]
+  # A way is kept iff highway is in classes, access is not private or no, and area is not yes.
+  # Ways tagged motor_vehicle or vehicle = no/private are kept.
+  access_drop: [private, "no"]
+  area_drop: ["yes"]
+  keep_motor_vehicle_no_private: true
+
+# Used when maxspeed is absent, unparseable or <= 0. Tagged maxspeed: first value before ";",
+# "mph" in mph, a bare number, km/h, kmh or kph in km/h.
+DEFAULT_MPH:
+  motorway: 55
+  motorway_link: 30
+  trunk: 40
+  trunk_link: 25
+  primary: 30
+  primary_link: 25
+  secondary: 25
+  secondary_link: 25
+  tertiary: 25
+  tertiary_link: 25
+  unclassified: 25
+  residential: 25
+  living_street: 10
+  service: 15
+
+tick_s: 3
+
+hop:
+  rule: "n = max(1, floor(secs/tick + u))"
+  hash: "u = int(md5('%d:%d:%d' % (way, min(a,b), max(a,b))).hexdigest()[:8], 16) / 2^32"
+  contraction: false
+
+snap:
+  rule: largest_scc_surface
+  # Nearest junction in the largest strongly connected component that touches at least one
+  # way whose highway is not one of these classes.
+  exclude_only_classes: [motorway, motorway_link, trunk, trunk_link]
+
+stations:
+  file: data/sf/stations.csv
+  sha256: 93010d395e72c2e112a23696999255ec2ea180dd5697c6468c391c8b9f13695a
+  # Columns station, name, lat, lon. Rows outside the bbox are listed in pack.json and left out.
+  id_prefix: S
+
+population:
+  kind: census_cenpop_bg
+  file: data/sf/cenpop_bg06.txt
+  sha256: dec7901b491fb43e84de015336e8a517301f81130bead29f90de4a1baefc34fc
+  statefp: "06"
+  countyfp: "075"
+  # Rows with POPULATION 0 or a center outside the bbox are left out.
+
+door_one:
+  H: 82
+  excluded_station: S13
+
+fan:
+  H2: 122
+
+ballast:
+  on: true
+  sinks: 1024
+
+output:
+  pack: packs/san-francisco.rl

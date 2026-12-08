@@ -1,0 +1,77 @@
+{
+ "label": "REHEARSAL. Fit months only. Pseudo-fit 2025-09 to 2025-12, pseudo-held-out 2026-01 to 2026-04. Not the held-out result.",
+ "pseudo_fit_n": 24743,
+ "pseudo_fit_a_s": 119.3331604126493,
+ "pseudo_fit_k": 0.8130596489681026,
+ "evaluation": {
+  "n": 24041,
+  "a": 119.3331604126493,
+  "k": 0.8130596489681026,
+  "seed": 20261207,
+  "replicates": 2000,
+  "predictors": {
+   "map": {
+    "mae_s": 66.00398056194591,
+    "mae_ci95": [
+     64.78995413809491,
+     67.18322763072584
+    ],
+    "within_240_accuracy": 0.7890686743479889,
+    "accuracy_ci95": [
+     0.7839524146250156,
+     0.7940622270288257
+    ]
+   },
+   "free_flow": {
+    "mae_s": 108.90000415956075,
+    "mae_ci95": [
+     107.50632877168171,
+     110.26056112474522
+    ],
+    "within_240_accuracy": 0.7812071045297616,
+    "accuracy_ci95": [
+     0.7759650180940892,
+     0.78632544403311
+    ]
+   },
+   "iso_rand": {
+    "mae_s": 104.99337552590069,
+    "mae_ci95": [
+     103.57122584155043,
+     106.34596574601072
+    ],
+    "within_240_accuracy": 0.7781706251819808,
+    "accuracy_ci95": [
+     0.7729285387463084,
+     0.7834116717274656
+    ]
+   }
+  },
+  "paired_mae_differences": {
+   "map_minus_free_flow": {
+    "point_s": -42.89602359761484,
+    "ci95": [
+     -43.68137332956833,
+     -42.13806835925653
+    ],
+    "wholly_below_0": true
+   },
+   "map_minus_iso_rand": {
+    "point_s": -38.98939496395478,
+    "ci95": [
+     -39.7893944869901,
+     -38.19486083303407
+    ],
+    "wholly_below_0": true
+   }
+  },
+  "lift": "lift",
+  "nulls_in_evaluated_rows": {
+   "travel_s": 0,
+   "hops": 0,
+   "d_miles": 0,
+   "lat": 0,
+   "lon": 0
+  }
+ }
+}

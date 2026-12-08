@@ -1,0 +1,363 @@
+{
+ "tool": "osm_to_graph v0",
+ "profile": {
+  "file": "cities/sf.yaml",
+  "sha256": "7011930b9a06e2000aee76ba3a806079634eb279ece925c3dee34705f0594628"
+ },
+ "city": "San Francisco",
+ "slug": "san-francisco",
+ "tick_s": 3.0,
+ "bbox_s_w_n_e": [
+  37.7,
+  -122.52,
+  37.835,
+  -122.35
+ ],
+ "sources": {
+  "overpass_query": "[out:json][timeout:180];(way[\"highway\"~\"^(motorway|motorway_link|trunk|trunk_link|primary|primary_link|secondary|secondary_link|tertiary|tertiary_link|unclassified|residential|living_street|service)$\"][\"access\"!~\"^(private|no)$\"][\"area\"!=\"yes\"](37.700,-122.520,37.835,-122.350););(._;>;);out body;",
+  "extract": {
+   "file": "data/sf/osm/sf_overpass.json",
+   "sha256": "a8f1cb30b71ec1bf39e50731a59839a8be226228cc04b4f2daff88a290221d8c",
+   "bytes": 23434007,
+   "fetched_now": false
+  },
+  "stations": {
+   "file": "data/sf/stations.csv",
+   "sha256": "93010d395e72c2e112a23696999255ec2ea180dd5697c6468c391c8b9f13695a"
+  },
+  "population": {
+   "file": "data/sf/cenpop_bg06.txt",
+   "kind": "census_cenpop_bg",
+   "sha256": "dec7901b491fb43e84de015336e8a517301f81130bead29f90de4a1baefc34fc",
+   "statefp": "06",
+   "countyfp": "075"
+  },
+  "loader": {
+   "file": "tools/g0_loader_v4.py",
+   "sha256": "ecb1d69f94bf8c2124b6f76850ba0d5481e5c0bddfcf8ab5039d362274d104a0"
+  }
+ },
+ "flags": {
+  "contraction": false,
+  "one_hop_floor": true,
+  "hop_rule": "n = max(1, floor(secs/tick + u))",
+  "hop_hash": "u = int(md5('%d:%d:%d' % (way, min(a,b), max(a,b))).hexdigest()[:8], 16) / 2^32",
+  "snap_rule": "nearest junction in the largest SCC that touches at least one way whose highway is not motorway, motorway_link, trunk, trunk_link",
+  "snap_applies_to": [
+   "stations",
+   "zones",
+   "incidents (snap_points)"
+  ],
+  "highway_classes": [
+   "motorway",
+   "motorway_link",
+   "trunk",
+   "trunk_link",
+   "primary",
+   "primary_link",
+   "secondary",
+   "secondary_link",
+   "tertiary",
+   "tertiary_link",
+   "unclassified",
+   "residential",
+   "living_street",
+   "service"
+  ],
+  "access_drop": [
+   "private",
+   "no"
+  ],
+  "area_drop": [
+   "yes"
+  ],
+  "motor_vehicle_or_vehicle_no_private_ways": "kept",
+  "DEFAULT_MPH": {
+   "motorway": 55,
+   "motorway_link": 30,
+   "trunk": 40,
+   "trunk_link": 25,
+   "primary": 30,
+   "primary_link": 25,
+   "secondary": 25,
+   "secondary_link": 25,
+   "tertiary": 25,
+   "tertiary_link": 25,
+   "unclassified": 25,
+   "residential": 25,
+   "living_street": 10,
+   "service": 15
+  },
+  "ballast": {
+   "used": true,
+   "hub_label": "Ballast",
+   "sink_label": "BallastSink",
+   "hub_nodes": 1,
+   "sink_nodes": 1024,
+   "rel_type": "TICK",
+   "degree": 1024,
+   "rels_into_hub": 0,
+   "why": "cost-gate replica: flip_H 90 without ballast (rule <= 62), 4 with degree 1024"
+  }
+ },
+ "door_one": {
+  "H": 82,
+  "excluded_station": "S13"
+ },
+ "fan": {
+  "H2": 122
+ },
+ "counts": {
+  "ways_in_extract": 22562,
+  "ways_kept": 22562,
+  "ways_dropped_by_loader_filter": 0,
+  "kept_motor_vehicle_no_or_private": 207,
+  "kept_vehicle_no_or_private": 9,
+  "kept_either_tag": 208,
+  "junctions": 25850,
+  "directed_segments": 58220,
+  "largest_scc_junctions": 24984,
+  "scc_junctions_touching_only_motorway_trunk": 626,
+  "snap_eligible_junctions": 24358,
+  "junction_nodes": 25850,
+  "waypoints": 81707,
+  "ticks": 139927,
+  "zero_hop_floored_to_1": 8166,
+  "hop_histogram_1_to_5": {
+   "1": 26773,
+   "2": 11844,
+   "3": 8546,
+   "4": 3821,
+   "5": 2385
+  },
+  "segments_over_5_hops": 4851
+ },
+ "quantisation": {
+  "mean_abs_err_s": 1.095,
+  "rms_err_s": 1.318,
+  "mean_signed_err_s": 0.436
+ },
+ "snap": {
+  "stations": 45,
+  "station_snap_max_m": 99.9,
+  "station_snap_p95_m": 81.0,
+  "station_snap_p50_m": 31.4,
+  "zones": 676,
+  "people": 873965,
+  "zone_snap_max_m": 373.4,
+  "zone_snap_p95_m": 103.7,
+  "zone_snap_p50_m": 41.1,
+  "zones_snap_over_150m": 4,
+  "zones_snap_over_250m": 1,
+  "percentile_method": "nearest rank, sorted[min(n-1, int(n*p))] (v4 loader pct)",
+  "populated_zones_in_bbox_other_county": 20,
+  "people_in_bbox_other_county": 34769,
+  "stations_outside_bbox": [
+   [
+    "SFO 1",
+    "SFO Fire Station 1",
+    37.62403294376973,
+    -122.39317478574878
+   ],
+   [
+    "SFO 2",
+    "SFO Fire Station 2",
+    37.625386309972995,
+    -122.37687153741275
+   ],
+   [
+    "SFO 3",
+    "SFO Fire Station 3",
+    37.607374020183656,
+    -122.38622279605148
+   ]
+  ]
+ },
+ "gate": {
+  "pack": "san-francisco",
+  "H_door": 82,
+  "rule_flip_H_max": 62,
+  "no_ballast": {
+   "sum": 135524,
+   "sum_sq": 276083,
+   "fanout": 2.0372,
+   "excess": 1.0372,
+   "flip_H": 90,
+   "engages_at_H_door": false,
+   "passes_rule": false
+  },
+  "ballast": [
+   {
+    "degree": 1024,
+    "bucket": 10,
+    "excess": 18.8532,
+    "flip_H": 4,
+    "engages_at_H_door": true,
+    "passes_rule": true
+   }
+  ],
+  "selected": {
+   "ballast": true,
+   "degree": 1024,
+   "flip_H": 4
+  },
+  "passes": true,
+  "tool": {
+   "gate_check_pack.py": "33e956964a20fb425fdd33410cb73649071b364b71183ff6a98009f4b94a0f48",
+   "gate_model.py": "485be66e476bdff518b97077e5c86dc65c8771cff635ca7de7e6a754efd49f6c"
+  }
+ },
+ "csv": {
+  "junction.csv": {
+   "rows": 25850,
+   "sha256": "fd5406ade7ec5513c8f7457d7745c741f4e76996036c309b70fb3f39ee089560"
+  },
+  "waypoint.csv": {
+   "rows": 81707,
+   "sha256": "672ca5c6256740ca16ca0f763740914720be28a4e017876765ecf28ef87d7609"
+  },
+  "station.csv": {
+   "rows": 45,
+   "sha256": "5dca3789857e591d56775ac75ad68cd245d990160586cfeac68c5f768930bb4d"
+  },
+  "zone.csv": {
+   "rows": 676,
+   "sha256": "5c63363b790b1f66ce22f94d1ca0bd4e7bc897ca71b24507c60b853898cf4dfb"
+  },
+  "tick.csv": {
+   "rows": 139927,
+   "sha256": "b299bad6c602bca3debf170c7c91e58f429eecfba3fc5795781a656bcebe038f"
+  },
+  "at.csv": {
+   "rows": 45,
+   "sha256": "de92013d1f0e712b6d49dd9e1239f68badc5387b3a907aaca757638080152f0a"
+  },
+  "houses.csv": {
+   "rows": 45,
+   "sha256": "690240607ad1c9c79d9ca7a5c8b2a96aaa355a0d1a7b2aac63de6de23b3c2f8a"
+  },
+  "serves.csv": {
+   "rows": 676,
+   "sha256": "ed444a471b39aa40fea64d2fe7e9c0a2205610d916f76734aac536a89b042369"
+  },
+  "seg.csv": {
+   "rows": 58220,
+   "sha256": "152fefb4b5fb0abad64075ed2133315352f19625708d8a714ebebed143f7f0d0"
+  },
+  "snaps.csv": {
+   "rows": 721,
+   "sha256": "bf3728af6f36c1091038f8642574972341c2e0d4ac9b759022b6925bf04c3f29"
+  },
+  "ballast.csv": {
+   "rows": 1,
+   "sha256": "695b2f988f738453cd24837864a9d1045a6222ee524853ae98f1ea3a5f371c02"
+  },
+  "ballast_sink.csv": {
+   "rows": 1024,
+   "sha256": "b5faf89e75a3a33c7cc6a52ffe32fc9e9c5e55550950669359ead6610cdea734"
+  },
+  "ballast_tick.csv": {
+   "rows": 1024,
+   "sha256": "7b15337a69f8185491b67a84d3f167cd6170797d0d71d2a9695ed99d16ad321d"
+  }
+ },
+ "relate_version": "Relate v1.5.0",
+ "import": {
+  "nodes": 109303,
+  "relationships": 141717,
+  "nodes_by_label": {
+   "Ballast": 1,
+   "BallastSink": 1024,
+   "Junction": 25850,
+   "Ready": 45,
+   "Station": 45,
+   "Waypoint": 81707,
+   "Zone": 676
+  },
+  "relationships_by_type": {
+   "AT": 45,
+   "HOUSES": 45,
+   "SERVES": 676,
+   "TICK": 140951
+  },
+  "indexes": [
+   ":Junction(id)",
+   ":Waypoint(id)",
+   ":Station(id)",
+   ":Ready(id)",
+   ":Zone(id)",
+   ":Ballast(id)",
+   ":BallastSink(id)"
+  ],
+  "elapsed_ms": 2625
+ },
+ "post_import": {
+  "loc_set_Junction": 25850,
+  "loc_set_Station": 45,
+  "loc_set_Zone": 676
+ },
+ "graph_type": {
+  "name": "cover_me_pack_v0",
+  "declared": "{\n  (:Junction => {id :: STRING NOT NULL, osmid :: INTEGER NOT NULL, lat :: FLOAT NOT NULL, lon :: FLOAT NOT NULL, loc :: POINT NOT NULL}),\n  (:Waypoint => {id :: STRING NOT NULL, lat :: FLOAT NOT NULL, lon :: FLOAT NOT NULL}),\n  (:Station => {id :: STRING NOT NULL, name :: STRING NOT NULL, lat :: FLOAT NOT NULL, lon :: FLOAT NOT NULL, snap_m :: FLOAT NOT NULL, loc :: POINT NOT NULL}),\n  (:Zone => {id :: STRING NOT NULL, pop :: INTEGER NOT NULL, lat :: FLOAT NOT NULL, lon :: FLOAT NOT NULL, snap_m :: FLOAT NOT NULL, loc :: POINT NOT NULL}),\n  (:Ballast => {id :: STRING NOT NULL}),\n  (:BallastSink => {id :: STRING NOT NULL}),\n  ()-[:TICK => {way :: INTEGER, highway :: STRING, name :: STRING}]->(),\n  (:Station =>)-[:AT =>]->(:Junction =>),\n  (:Junction =>)-[:HOUSES =>]->(:Station =>),\n  (:Junction =>)-[:SERVES =>]->(:Zone =>)\n}",
+  "promoted": true
+ },
+ "point_index": {
+  "name": "junction_loc",
+  "label": "Junction",
+  "property": "loc",
+  "loc": "point({latitude: lat, longitude: lon})",
+  "loc_set_on": [
+   "Junction",
+   "Station",
+   "Zone"
+  ]
+ },
+ "checks": {
+  "want": {
+   "Junction": 25850,
+   "Waypoint": 81707,
+   "Station": 45,
+   "Zone": 676,
+   "anchored_TICK": 139927,
+   "AT": 45,
+   "HOUSES": 45,
+   "SERVES": 676,
+   "ballast_pack_rels": 0,
+   "ballast_hub_ticks": 1024,
+   "nodes_without_loc": 0
+  },
+  "got": {
+   "Junction": 25850,
+   "Waypoint": 81707,
+   "Station": 45,
+   "Zone": 676,
+   "anchored_TICK": 139927,
+   "AT": 45,
+   "HOUSES": 45,
+   "SERVES": 676,
+   "ballast_pack_rels": 0,
+   "ballast_hub_ticks": 1024,
+   "nodes_without_loc": 0
+  },
+  "ok": true,
+  "graph_type_specification": "{\n  (:`Ballast` => {`id` :: STRING NOT NULL}),\n  (:`BallastSink` => {`id` :: STRING NOT NULL}),\n  (:`Junction` => {`id` :: STRING NOT NULL, `lat` :: FLOAT NOT NULL, `loc` :: POINT NOT NULL, `lon` :: FLOAT NOT NULL, `osmid` :: INTEGER NOT NULL}),\n  (:`Station` => {`id` :: STRING NOT NULL, `lat` :: FLOAT NOT NULL, `loc` :: POINT NOT NULL, `lon` :: FLOAT NOT NULL, `name` :: STRING NOT NULL, `snap_m` :: FLOAT NOT NULL}),\n  (:`Waypoint` => {`id` :: STRING NOT NULL, `lat` :: FLOAT NOT NULL, `lon` :: FLOAT NOT NULL}),\n  (:`Zone` => {`id` :: STRING NOT NULL, `lat` :: FLOAT NOT NULL, `loc` :: POINT NOT NULL, `lon` :: FLOAT NOT NULL, `pop` :: INTEGER NOT NULL, `snap_m` :: FLOAT NOT NULL}),\n  (:`Station` =>)-[:`AT` =>]->(:`Junction` =>),\n  (:`Junction` =>)-[:`HOUSES` =>]->(:`Station` =>),\n  (:`Junction` =>)-[:`SERVES` =>]->(:`Zone` =>),\n  ()-[:`TICK` => {`highway` :: STRING, `name` :: STRING, `way` :: INTEGER}]->()\n}",
+  "point_indexes": [
+   {
+    "labelsOrTypes": [
+     "Junction"
+    ],
+    "name": "junction_loc",
+    "properties": [
+     "loc"
+    ],
+    "type": "POINT"
+   }
+  ]
+ },
+ "pack": {
+  "file": "packs/san-francisco.rl",
+  "bytes": 6098944,
+  "sha256": "093f2f2fe6375037e47ed5b99834c370b08e9e622523e6d8c2e892137de5154b"
+ },
+ "build_s": 45.3
+}
