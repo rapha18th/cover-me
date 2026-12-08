@@ -1,0 +1,2856 @@
+{
+ "what": "hero evening for the live loop; fit months only",
+ "date": "2025-11-07",
+ "window": {
+  "start": "2025-11-07T16:00:00",
+  "end": "2025-11-08T00:00:00",
+  "tz": "America/Los_Angeles",
+  "clock": "wall time"
+ },
+ "peak_engines_out": 23,
+ "engine_minutes": 4484.28,
+ "query": {
+  "rule": "For each local date D from 2025-09-01 to 2026-04-30, window [D 16:00, D+1 00:00) wall time. Busy intervals: [dispatch_dttm, available_dttm) per ENGINE row read with received_dttm < 2026-05-01; null available capped at dispatch + 3600 s; available <= dispatch never busy; per-unit union merge. peak = max over instants in the window of distinct busy units; engine_minutes = sum over units of the union length clipped to the window. Pick max peak, then max engine_minutes, then earliest date.",
+  "parquet": "data/sf/engines_2025-09_2026-08.parquet",
+  "parquet_sha256": "0651cf516e840c7f81d4000c454c9062b1fb365af06f99ea827bdde9d9d5adb8",
+  "read_filter": "received_dttm < 2026-05-01",
+  "rows_read": 76455,
+  "max_received_read": "2026-04-30T23:56:48",
+  "unit_regex": "^E0*([1-9][0-9]*)$",
+  "candidates": 242
+ },
+ "runner_up": [
+  {
+   "date": "2025-11-07",
+   "peak": 23,
+   "engine_minutes": 4484.28
+  },
+  {
+   "date": "2025-12-20",
+   "peak": 18,
+   "engine_minutes": 4904.47
+  },
+  {
+   "date": "2026-01-24",
+   "peak": 17,
+   "engine_minutes": 3186.68
+  },
+  {
+   "date": "2025-10-31",
+   "peak": 16,
+   "engine_minutes": 3312.82
+  },
+  {
+   "date": "2025-12-19",
+   "peak": 14,
+   "engine_minutes": 3017.02
+  }
+ ],
+ "units": [
+  "E01",
+  "E02",
+  "E03",
+  "E04",
+  "E05",
+  "E06",
+  "E07",
+  "E08",
+  "E09",
+  "E10",
+  "E11",
+  "E12",
+  "E13",
+  "E14",
+  "E15",
+  "E16",
+  "E17",
+  "E18",
+  "E19",
+  "E21",
+  "E22",
+  "E24",
+  "E25",
+  "E28",
+  "E29",
+  "E31",
+  "E32",
+  "E34",
+  "E35",
+  "E36",
+  "E37",
+  "E38",
+  "E39",
+  "E40",
+  "E41",
+  "E42",
+  "E43",
+  "E48",
+  "E51"
+ ],
+ "roster": [
+  {
+   "unit": "E01",
+   "home": "S1"
+  },
+  {
+   "unit": "E02",
+   "home": "S2"
+  },
+  {
+   "unit": "E03",
+   "home": "S3"
+  },
+  {
+   "unit": "E04",
+   "home": "S4"
+  },
+  {
+   "unit": "E05",
+   "home": "S5"
+  },
+  {
+   "unit": "E06",
+   "home": "S6"
+  },
+  {
+   "unit": "E07",
+   "home": "S7"
+  },
+  {
+   "unit": "E08",
+   "home": "S8"
+  },
+  {
+   "unit": "E09",
+   "home": "S9"
+  },
+  {
+   "unit": "E10",
+   "home": "S10"
+  },
+  {
+   "unit": "E11",
+   "home": "S11"
+  },
+  {
+   "unit": "E12",
+   "home": "S12"
+  },
+  {
+   "unit": "E13",
+   "home": "S13"
+  },
+  {
+   "unit": "E14",
+   "home": "S14"
+  },
+  {
+   "unit": "E15",
+   "home": "S15"
+  },
+  {
+   "unit": "E16",
+   "home": "S16"
+  },
+  {
+   "unit": "E17",
+   "home": "S17"
+  },
+  {
+   "unit": "E18",
+   "home": "S18"
+  },
+  {
+   "unit": "E19",
+   "home": "S19"
+  },
+  {
+   "unit": "E20",
+   "home": "S20"
+  },
+  {
+   "unit": "E21",
+   "home": "S21"
+  },
+  {
+   "unit": "E22",
+   "home": "S22"
+  },
+  {
+   "unit": "E23",
+   "home": "S23"
+  },
+  {
+   "unit": "E24",
+   "home": "S24"
+  },
+  {
+   "unit": "E25",
+   "home": "S25"
+  },
+  {
+   "unit": "E26",
+   "home": "S26"
+  },
+  {
+   "unit": "E28",
+   "home": "S28"
+  },
+  {
+   "unit": "E29",
+   "home": "S29"
+  },
+  {
+   "unit": "E31",
+   "home": "S31"
+  },
+  {
+   "unit": "E32",
+   "home": "S32"
+  },
+  {
+   "unit": "E33",
+   "home": "S33"
+  },
+  {
+   "unit": "E34",
+   "home": "S34"
+  },
+  {
+   "unit": "E35",
+   "home": "S35"
+  },
+  {
+   "unit": "E36",
+   "home": "S36"
+  },
+  {
+   "unit": "E37",
+   "home": "S37"
+  },
+  {
+   "unit": "E38",
+   "home": "S38"
+  },
+  {
+   "unit": "E39",
+   "home": "S39"
+  },
+  {
+   "unit": "E40",
+   "home": "S40"
+  },
+  {
+   "unit": "E41",
+   "home": "S41"
+  },
+  {
+   "unit": "E42",
+   "home": "S42"
+  },
+  {
+   "unit": "E43",
+   "home": "S43"
+  },
+  {
+   "unit": "E44",
+   "home": "S44"
+  },
+  {
+   "unit": "E48",
+   "home": "S48"
+  },
+  {
+   "unit": "E51",
+   "home": "S51"
+  }
+ ],
+ "rows": [
+  {
+   "unit": "E05",
+   "home": "S5",
+   "incident": "25159066",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T15:29:07",
+   "available": "2025-11-07T16:18:32",
+   "available_capped": false,
+   "lat": 37.779867,
+   "lon": -122.437072
+  },
+  {
+   "unit": "E07",
+   "home": "S7",
+   "incident": "25159073",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T15:38:43",
+   "available": "2025-11-07T16:00:16",
+   "available_capped": false,
+   "lat": 37.765002,
+   "lon": -122.420482
+  },
+  {
+   "unit": "E12",
+   "home": "S12",
+   "incident": "25159077",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T15:42:39",
+   "available": "2025-11-07T16:07:18",
+   "available_capped": false,
+   "lat": 37.769589,
+   "lon": -122.450217
+  },
+  {
+   "unit": "E36",
+   "home": "S36",
+   "incident": "25159078",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T15:44:20",
+   "available": "2025-11-07T16:04:33",
+   "available_capped": false,
+   "lat": 37.772503,
+   "lon": -122.42262
+  },
+  {
+   "unit": "E03",
+   "home": "S3",
+   "incident": "25159079",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T15:45:30",
+   "available": "2025-11-07T16:03:38",
+   "available_capped": false,
+   "lat": 37.782585,
+   "lon": -122.415694
+  },
+  {
+   "unit": "E06",
+   "home": "S6",
+   "incident": "25159080",
+   "call_type": "Traffic Collision",
+   "dispatch": "2025-11-07T15:46:09",
+   "available": "2025-11-07T16:00:38",
+   "available_capped": false,
+   "lat": 37.766349,
+   "lon": -122.4252
+  },
+  {
+   "unit": "E13",
+   "home": "S13",
+   "incident": "25159085",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T15:54:19",
+   "available": "2025-11-07T16:15:41",
+   "available_capped": false,
+   "lat": 37.796683,
+   "lon": -122.395405
+  },
+  {
+   "unit": "E35",
+   "home": "S35",
+   "incident": "25159087",
+   "call_type": "Alarms",
+   "dispatch": "2025-11-07T15:59:45",
+   "available": "2025-11-07T16:09:15",
+   "available_capped": false,
+   "lat": 37.786472,
+   "lon": -122.393445
+  },
+  {
+   "unit": "E21",
+   "home": "S21",
+   "incident": "25159088",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T16:01:40",
+   "available": "2025-11-07T16:10:14",
+   "available_capped": false,
+   "lat": 37.78013,
+   "lon": -122.441739
+  },
+  {
+   "unit": "E01",
+   "home": "S1",
+   "incident": "25159089",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T16:03:18",
+   "available": "2025-11-07T16:09:31",
+   "available_capped": false,
+   "lat": 37.79007,
+   "lon": -122.390971
+  },
+  {
+   "unit": "E11",
+   "home": "S11",
+   "incident": "25159091",
+   "call_type": "Alarms",
+   "dispatch": "2025-11-07T16:07:47",
+   "available": "2025-11-07T16:27:00",
+   "available_capped": false,
+   "lat": 37.752226,
+   "lon": -122.431947
+  },
+  {
+   "unit": "E03",
+   "home": "S3",
+   "incident": "25159092",
+   "call_type": "Other",
+   "dispatch": "2025-11-07T16:09:19",
+   "available": "2025-11-07T16:10:24",
+   "available_capped": false,
+   "lat": 37.787664,
+   "lon": -122.413354
+  },
+  {
+   "unit": "E35",
+   "home": "S35",
+   "incident": "25159089",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T16:09:28",
+   "available": "2025-11-07T16:32:47",
+   "available_capped": false,
+   "lat": 37.79007,
+   "lon": -122.390971
+  },
+  {
+   "unit": "E01",
+   "home": "S1",
+   "incident": "25159093",
+   "call_type": "Alarms",
+   "dispatch": "2025-11-07T16:11:30",
+   "available": "2025-11-07T16:11:36",
+   "available_capped": false,
+   "lat": 37.781754,
+   "lon": -122.409693
+  },
+  {
+   "unit": "E10",
+   "home": "S10",
+   "incident": "25159094",
+   "call_type": "Alarms",
+   "dispatch": "2025-11-07T16:14:00",
+   "available": "2025-11-07T16:40:22",
+   "available_capped": false,
+   "lat": 37.782885,
+   "lon": -122.442793
+  },
+  {
+   "unit": "E36",
+   "home": "S36",
+   "incident": "25159095",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T16:15:50",
+   "available": "2025-11-07T16:26:19",
+   "available_capped": false,
+   "lat": 37.773523,
+   "lon": -122.421232
+  },
+  {
+   "unit": "E41",
+   "home": "S41",
+   "incident": "25159096",
+   "call_type": "Alarms",
+   "dispatch": "2025-11-07T16:18:54",
+   "available": "2025-11-07T16:26:06",
+   "available_capped": false,
+   "lat": 37.798033,
+   "lon": -122.420501
+  },
+  {
+   "unit": "E09",
+   "home": "S9",
+   "incident": "25159098",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T16:20:08",
+   "available": "2025-11-07T16:28:43",
+   "available_capped": false,
+   "lat": 37.743352,
+   "lon": -122.406711
+  },
+  {
+   "unit": "E03",
+   "home": "S3",
+   "incident": "25159099",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T16:20:58",
+   "available": "2025-11-07T16:29:02",
+   "available_capped": false,
+   "lat": 37.791704,
+   "lon": -122.419222
+  },
+  {
+   "unit": "E01",
+   "home": "S1",
+   "incident": "25159100",
+   "call_type": "Other",
+   "dispatch": "2025-11-07T16:22:46",
+   "available": "2025-11-07T16:43:01",
+   "available_capped": false,
+   "lat": 37.782177,
+   "lon": -122.410324
+  },
+  {
+   "unit": "E02",
+   "home": "S2",
+   "incident": "25159101",
+   "call_type": "Other",
+   "dispatch": "2025-11-07T16:25:08",
+   "available": "2025-11-07T16:26:21",
+   "available_capped": false,
+   "lat": 37.787664,
+   "lon": -122.413354
+  },
+  {
+   "unit": "E11",
+   "home": "S11",
+   "incident": "25159103",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T16:33:30",
+   "available": "2025-11-07T16:52:36",
+   "available_capped": false,
+   "lat": 37.753158,
+   "lon": -122.429808
+  },
+  {
+   "unit": "E07",
+   "home": "S7",
+   "incident": "25159104",
+   "call_type": "Outside Fire",
+   "dispatch": "2025-11-07T16:35:11",
+   "available": "2025-11-07T16:42:15",
+   "available_capped": false,
+   "lat": 37.752739,
+   "lon": -122.410066
+  },
+  {
+   "unit": "E14",
+   "home": "S14",
+   "incident": "25159105",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T16:38:37",
+   "available": "2025-11-07T16:55:19",
+   "available_capped": false,
+   "lat": 37.779994,
+   "lon": -122.486878
+  },
+  {
+   "unit": "E37",
+   "home": "S37",
+   "incident": "25159107",
+   "call_type": "Traffic Collision",
+   "dispatch": "2025-11-07T16:43:15",
+   "available": "2025-11-07T16:58:53",
+   "available_capped": false,
+   "lat": 37.76055,
+   "lon": -122.387569
+  },
+  {
+   "unit": "E29",
+   "home": "S29",
+   "incident": "25159107",
+   "call_type": "Traffic Collision",
+   "dispatch": "2025-11-07T16:44:35",
+   "available": "2025-11-07T16:49:49",
+   "available_capped": false,
+   "lat": 37.76055,
+   "lon": -122.387569
+  },
+  {
+   "unit": "E01",
+   "home": "S1",
+   "incident": "25159113",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T16:53:48",
+   "available": "2025-11-07T17:10:49",
+   "available_capped": false,
+   "lat": 37.781136,
+   "lon": -122.412024
+  },
+  {
+   "unit": "E02",
+   "home": "S2",
+   "incident": "25159114",
+   "call_type": "Structure Fire / Smoke in Building",
+   "dispatch": "2025-11-07T16:57:48",
+   "available": "2025-11-07T22:46:35",
+   "available_capped": false,
+   "lat": 37.798223,
+   "lon": -122.403863
+  },
+  {
+   "unit": "E13",
+   "home": "S13",
+   "incident": "25159114",
+   "call_type": "Structure Fire / Smoke in Building",
+   "dispatch": "2025-11-07T16:57:48",
+   "available": "2025-11-07T23:08:28",
+   "available_capped": false,
+   "lat": 37.798223,
+   "lon": -122.403863
+  },
+  {
+   "unit": "E28",
+   "home": "S28",
+   "incident": "25159114",
+   "call_type": "Structure Fire / Smoke in Building",
+   "dispatch": "2025-11-07T16:57:48",
+   "available": "2025-11-07T22:07:41",
+   "available_capped": false,
+   "lat": 37.798223,
+   "lon": -122.403863
+  },
+  {
+   "unit": "E41",
+   "home": "S41",
+   "incident": "25159114",
+   "call_type": "Structure Fire / Smoke in Building",
+   "dispatch": "2025-11-07T17:00:38",
+   "available": "2025-11-07T21:10:30",
+   "available_capped": false,
+   "lat": 37.798223,
+   "lon": -122.403863
+  },
+  {
+   "unit": "E03",
+   "home": "S3",
+   "incident": "25159114",
+   "call_type": "Structure Fire / Smoke in Building",
+   "dispatch": "2025-11-07T17:07:19",
+   "available": "2025-11-07T19:55:40",
+   "available_capped": false,
+   "lat": 37.798223,
+   "lon": -122.403863
+  },
+  {
+   "unit": "E08",
+   "home": "S8",
+   "incident": "25159114",
+   "call_type": "Structure Fire / Smoke in Building",
+   "dispatch": "2025-11-07T17:07:19",
+   "available": "2025-11-07T19:38:15",
+   "available_capped": false,
+   "lat": 37.798223,
+   "lon": -122.403863
+  },
+  {
+   "unit": "E16",
+   "home": "S16",
+   "incident": "25159114",
+   "call_type": "Structure Fire / Smoke in Building",
+   "dispatch": "2025-11-07T17:07:19",
+   "available": "2025-11-07T21:16:34",
+   "available_capped": false,
+   "lat": 37.798223,
+   "lon": -122.403863
+  },
+  {
+   "unit": "E35",
+   "home": "S35",
+   "incident": "25159114",
+   "call_type": "Structure Fire / Smoke in Building",
+   "dispatch": "2025-11-07T17:07:19",
+   "available": "2025-11-07T20:10:01",
+   "available_capped": false,
+   "lat": 37.798223,
+   "lon": -122.403863
+  },
+  {
+   "unit": "E36",
+   "home": "S36",
+   "incident": "25159117",
+   "call_type": "Alarms",
+   "dispatch": "2025-11-07T17:09:50",
+   "available": "2025-11-07T17:19:43",
+   "available_capped": false,
+   "lat": 37.793646,
+   "lon": -122.404016
+  },
+  {
+   "unit": "E01",
+   "home": "S1",
+   "incident": "25159117",
+   "call_type": "Alarms",
+   "dispatch": "2025-11-07T17:10:50",
+   "available": "2025-11-07T17:13:15",
+   "available_capped": false,
+   "lat": 37.793646,
+   "lon": -122.404016
+  },
+  {
+   "unit": "E14",
+   "home": "S14",
+   "incident": "25159120",
+   "call_type": "Alarms",
+   "dispatch": "2025-11-07T17:12:18",
+   "available": "2025-11-07T17:21:51",
+   "available_capped": false,
+   "lat": 37.776302,
+   "lon": -122.484461
+  },
+  {
+   "unit": "E01",
+   "home": "S1",
+   "incident": "25159114",
+   "call_type": "Structure Fire / Smoke in Building",
+   "dispatch": "2025-11-07T17:13:19",
+   "available": "2025-11-07T20:56:23",
+   "available_capped": false,
+   "lat": 37.798223,
+   "lon": -122.403863
+  },
+  {
+   "unit": "E05",
+   "home": "S5",
+   "incident": "25159123",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T17:13:31",
+   "available": "2025-11-07T17:29:02",
+   "available_capped": false,
+   "lat": 37.787872,
+   "lon": -122.411699
+  },
+  {
+   "unit": "E51",
+   "home": "S51",
+   "incident": "25159124",
+   "call_type": "Alarms",
+   "dispatch": "2025-11-07T17:16:45",
+   "available": "2025-11-07T17:21:30",
+   "available_capped": false,
+   "lat": 37.79769,
+   "lon": -122.445785
+  },
+  {
+   "unit": "E09",
+   "home": "S9",
+   "incident": "25159125",
+   "call_type": "Alarms",
+   "dispatch": "2025-11-07T17:20:24",
+   "available": "2025-11-07T17:37:01",
+   "available_capped": false,
+   "lat": 37.747301,
+   "lon": -122.411388
+  },
+  {
+   "unit": "E42",
+   "home": "S42",
+   "incident": "25159126",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T17:21:38",
+   "available": "2025-11-07T17:58:04",
+   "available_capped": false,
+   "lat": 37.729261,
+   "lon": -122.40756
+  },
+  {
+   "unit": "E36",
+   "home": "S36",
+   "incident": "25159114",
+   "call_type": "Structure Fire / Smoke in Building",
+   "dispatch": "2025-11-07T17:28:42",
+   "available": "2025-11-07T18:27:56",
+   "available_capped": false,
+   "lat": 37.798223,
+   "lon": -122.403863
+  },
+  {
+   "unit": "E17",
+   "home": "S17",
+   "incident": "25159129",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T17:32:04",
+   "available": "2025-11-07T17:38:28",
+   "available_capped": false,
+   "lat": 37.734014,
+   "lon": -122.390968
+  },
+  {
+   "unit": "E15",
+   "home": "S15",
+   "incident": "25159127",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T17:32:09",
+   "available": "2025-11-07T17:46:54",
+   "available_capped": false,
+   "lat": 37.718916,
+   "lon": -122.431585
+  },
+  {
+   "unit": "E10",
+   "home": "S10",
+   "incident": "25159132",
+   "call_type": "Alarms",
+   "dispatch": "2025-11-07T17:36:44",
+   "available": "2025-11-07T17:53:56",
+   "available_capped": false,
+   "lat": 37.789872,
+   "lon": -122.440806
+  },
+  {
+   "unit": "E06",
+   "home": "S6",
+   "incident": "25159134",
+   "call_type": "Traffic Collision",
+   "dispatch": "2025-11-07T17:41:38",
+   "available": "2025-11-07T17:57:58",
+   "available_capped": false,
+   "lat": 37.766528,
+   "lon": -122.435548
+  },
+  {
+   "unit": "E25",
+   "home": "S25",
+   "incident": "25159135",
+   "call_type": "Alarms",
+   "dispatch": "2025-11-07T17:42:11",
+   "available": "2025-11-07T17:55:09",
+   "available_capped": false,
+   "lat": 37.790571,
+   "lon": -122.39859
+  },
+  {
+   "unit": "E04",
+   "home": "S4",
+   "incident": "25159136",
+   "call_type": "Other",
+   "dispatch": "2025-11-07T17:42:50",
+   "available": "2025-11-07T17:56:15",
+   "available_capped": false,
+   "lat": 37.76055,
+   "lon": -122.387569
+  },
+  {
+   "unit": "E24",
+   "home": "S24",
+   "incident": "25159138",
+   "call_type": "Gas Leak (Natural and LP Gases)",
+   "dispatch": "2025-11-07T17:43:58",
+   "available": "2025-11-07T18:03:20",
+   "available_capped": false,
+   "lat": 37.750963,
+   "lon": -122.439547
+  },
+  {
+   "unit": "E48",
+   "home": "S48",
+   "incident": "25159143",
+   "call_type": "Traffic Collision",
+   "dispatch": "2025-11-07T17:52:37",
+   "available": "2025-11-07T18:15:52",
+   "available_capped": false,
+   "lat": 37.785307,
+   "lon": -122.403827
+  },
+  {
+   "unit": "E09",
+   "home": "S9",
+   "incident": "25159142",
+   "call_type": "Outside Fire",
+   "dispatch": "2025-11-07T17:53:41",
+   "available": "2025-11-07T18:00:13",
+   "available_capped": false,
+   "lat": 37.749717,
+   "lon": -122.406896
+  },
+  {
+   "unit": "E18",
+   "home": "S18",
+   "incident": "25159141",
+   "call_type": "Electrical Hazard",
+   "dispatch": "2025-11-07T17:54:21",
+   "available": "2025-11-07T18:01:49",
+   "available_capped": false,
+   "lat": 37.745833,
+   "lon": -122.497382
+  },
+  {
+   "unit": "E12",
+   "home": "S12",
+   "incident": "25159145",
+   "call_type": "Alarms",
+   "dispatch": "2025-11-07T17:55:22",
+   "available": "2025-11-07T18:20:12",
+   "available_capped": false,
+   "lat": 37.756234,
+   "lon": -122.443276
+  },
+  {
+   "unit": "E18",
+   "home": "S18",
+   "incident": "25159149",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T18:05:07",
+   "available": "2025-11-07T18:20:17",
+   "available_capped": false,
+   "lat": 37.740427,
+   "lon": -122.492706
+  },
+  {
+   "unit": "E05",
+   "home": "S5",
+   "incident": "25159154",
+   "call_type": "Alarms",
+   "dispatch": "2025-11-07T18:15:36",
+   "available": "2025-11-07T18:26:16",
+   "available_capped": false,
+   "lat": 37.785167,
+   "lon": -122.417901
+  },
+  {
+   "unit": "E39",
+   "home": "S39",
+   "incident": "25159156",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T18:17:41",
+   "available": "2025-11-07T18:58:19",
+   "available_capped": false,
+   "lat": 37.736602,
+   "lon": -122.448001
+  },
+  {
+   "unit": "E22",
+   "home": "S22",
+   "incident": "25159157",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T18:19:01",
+   "available": "2025-11-07T18:21:25",
+   "available_capped": false,
+   "lat": 37.76407,
+   "lon": -122.455781
+  },
+  {
+   "unit": "E12",
+   "home": "S12",
+   "incident": "25159157",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T18:20:14",
+   "available": "2025-11-07T18:37:53",
+   "available_capped": false,
+   "lat": 37.76407,
+   "lon": -122.455781
+  },
+  {
+   "unit": "E15",
+   "home": "S15",
+   "incident": "25159159",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T18:20:27",
+   "available": "2025-11-07T18:35:42",
+   "available_capped": false,
+   "lat": 37.722733,
+   "lon": -122.43935
+  },
+  {
+   "unit": "E18",
+   "home": "S18",
+   "incident": "25159160",
+   "call_type": "Traffic Collision",
+   "dispatch": "2025-11-07T18:21:09",
+   "available": "2025-11-07T18:29:17",
+   "available_capped": false,
+   "lat": 37.740356,
+   "lon": -122.494313
+  },
+  {
+   "unit": "E29",
+   "home": "S29",
+   "incident": "25159158",
+   "call_type": "Alarms",
+   "dispatch": "2025-11-07T18:21:38",
+   "available": "2025-11-07T18:56:58",
+   "available_capped": false,
+   "lat": 37.777457,
+   "lon": -122.413158
+  },
+  {
+   "unit": "E22",
+   "home": "S22",
+   "incident": "25159162",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T18:23:29",
+   "available": "2025-11-07T18:36:52",
+   "available_capped": false,
+   "lat": 37.756534,
+   "lon": -122.466862
+  },
+  {
+   "unit": "E07",
+   "home": "S7",
+   "incident": "25159163",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T18:27:54",
+   "available": "2025-11-07T18:46:52",
+   "available_capped": false,
+   "lat": 37.758698,
+   "lon": -122.417965
+  },
+  {
+   "unit": "E06",
+   "home": "S6",
+   "incident": "25159164",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T18:29:58",
+   "available": "2025-11-07T18:43:52",
+   "available_capped": false,
+   "lat": 37.763429,
+   "lon": -122.419513
+  },
+  {
+   "unit": "E32",
+   "home": "S32",
+   "incident": "25159165",
+   "call_type": "Traffic Collision",
+   "dispatch": "2025-11-07T18:33:04",
+   "available": "2025-11-07T18:47:41",
+   "available_capped": false,
+   "lat": 37.73104,
+   "lon": -122.429571
+  },
+  {
+   "unit": "E05",
+   "home": "S5",
+   "incident": "25159166",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T18:35:27",
+   "available": "2025-11-07T18:52:57",
+   "available_capped": false,
+   "lat": 37.783991,
+   "lon": -122.408067
+  },
+  {
+   "unit": "E40",
+   "home": "S40",
+   "incident": "25159167",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T18:36:34",
+   "available": "2025-11-07T18:50:31",
+   "available_capped": false,
+   "lat": 37.743097,
+   "lon": -122.474624
+  },
+  {
+   "unit": "E17",
+   "home": "S17",
+   "incident": "25159169",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T18:42:46",
+   "available": "2025-11-07T19:06:10",
+   "available_capped": false,
+   "lat": 37.717797,
+   "lon": -122.385697
+  },
+  {
+   "unit": "E25",
+   "home": "S25",
+   "incident": "25159171",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T18:48:43",
+   "available": "2025-11-07T19:11:04",
+   "available_capped": false,
+   "lat": 37.792258,
+   "lon": -122.399763
+  },
+  {
+   "unit": "E38",
+   "home": "S38",
+   "incident": "25159171",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T18:52:26",
+   "available": "2025-11-07T18:58:52",
+   "available_capped": false,
+   "lat": 37.792258,
+   "lon": -122.399763
+  },
+  {
+   "unit": "E36",
+   "home": "S36",
+   "incident": "25159173",
+   "call_type": "Alarms",
+   "dispatch": "2025-11-07T18:52:55",
+   "available": "2025-11-07T18:56:43",
+   "available_capped": false,
+   "lat": 37.784236,
+   "lon": -122.417707
+  },
+  {
+   "unit": "E05",
+   "home": "S5",
+   "incident": "25159173",
+   "call_type": "Alarms",
+   "dispatch": "2025-11-07T18:54:12",
+   "available": "2025-11-07T19:02:38",
+   "available_capped": false,
+   "lat": 37.784236,
+   "lon": -122.417707
+  },
+  {
+   "unit": "E38",
+   "home": "S38",
+   "incident": "25159166",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T19:00:28",
+   "available": "2025-11-07T19:55:09",
+   "available_capped": false,
+   "lat": 37.783991,
+   "lon": -122.408067
+  },
+  {
+   "unit": "E09",
+   "home": "S9",
+   "incident": "25159176",
+   "call_type": "Alarms",
+   "dispatch": "2025-11-07T19:02:35",
+   "available": "2025-11-07T19:23:57",
+   "available_capped": false,
+   "lat": 37.736784,
+   "lon": -122.380111
+  },
+  {
+   "unit": "E36",
+   "home": "S36",
+   "incident": "25159177",
+   "call_type": "Alarms",
+   "dispatch": "2025-11-07T19:03:29",
+   "available": "2025-11-07T19:11:53",
+   "available_capped": false,
+   "lat": 37.785308,
+   "lon": -122.412872
+  },
+  {
+   "unit": "E15",
+   "home": "S15",
+   "incident": "25159180",
+   "call_type": "Alarms",
+   "dispatch": "2025-11-07T19:11:03",
+   "available": "2025-11-07T19:22:28",
+   "available_capped": false,
+   "lat": 37.731537,
+   "lon": -122.451147
+  },
+  {
+   "unit": "E10",
+   "home": "S10",
+   "incident": "25159181",
+   "call_type": "Structure Fire / Smoke in Building",
+   "dispatch": "2025-11-07T19:11:38",
+   "available": "2025-11-07T19:40:24",
+   "available_capped": false,
+   "lat": 37.782989,
+   "lon": -122.463351
+  },
+  {
+   "unit": "E14",
+   "home": "S14",
+   "incident": "25159181",
+   "call_type": "Structure Fire / Smoke in Building",
+   "dispatch": "2025-11-07T19:11:38",
+   "available": "2025-11-07T19:23:26",
+   "available_capped": false,
+   "lat": 37.782989,
+   "lon": -122.463351
+  },
+  {
+   "unit": "E31",
+   "home": "S31",
+   "incident": "25159181",
+   "call_type": "Structure Fire / Smoke in Building",
+   "dispatch": "2025-11-07T19:11:38",
+   "available": "2025-11-07T19:42:12",
+   "available_capped": false,
+   "lat": 37.782989,
+   "lon": -122.463351
+  },
+  {
+   "unit": "E36",
+   "home": "S36",
+   "incident": "25159182",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T19:13:10",
+   "available": "2025-11-07T19:29:33",
+   "available_capped": false,
+   "lat": 37.784141,
+   "lon": -122.410952
+  },
+  {
+   "unit": "E05",
+   "home": "S5",
+   "incident": "25159182",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T19:14:16",
+   "available": "2025-11-07T19:21:11",
+   "available_capped": false,
+   "lat": 37.784141,
+   "lon": -122.410952
+  },
+  {
+   "unit": "E25",
+   "home": "S25",
+   "incident": "25159184",
+   "call_type": "Traffic Collision",
+   "dispatch": "2025-11-07T19:15:22",
+   "available": "2025-11-07T19:35:27",
+   "available_capped": false,
+   "lat": 37.800488,
+   "lon": -122.408836
+  },
+  {
+   "unit": "E51",
+   "home": "S51",
+   "incident": "25159184",
+   "call_type": "Traffic Collision",
+   "dispatch": "2025-11-07T19:15:22",
+   "available": "2025-11-07T19:48:23",
+   "available_capped": false,
+   "lat": 37.800488,
+   "lon": -122.408836
+  },
+  {
+   "unit": "E07",
+   "home": "S7",
+   "incident": "25159185",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T19:16:05",
+   "available": "2025-11-07T19:21:07",
+   "available_capped": false,
+   "lat": 37.751437,
+   "lon": -122.431877
+  },
+  {
+   "unit": "E11",
+   "home": "S11",
+   "incident": "25159185",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T19:16:05",
+   "available": "2025-11-07T19:24:57",
+   "available_capped": false,
+   "lat": 37.751437,
+   "lon": -122.431877
+  },
+  {
+   "unit": "E06",
+   "home": "S6",
+   "incident": "25159186",
+   "call_type": "Alarms",
+   "dispatch": "2025-11-07T19:16:38",
+   "available": "2025-11-07T19:25:31",
+   "available_capped": false,
+   "lat": 37.76129,
+   "lon": -122.428354
+  },
+  {
+   "unit": "E29",
+   "home": "S29",
+   "incident": "25159183",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T19:19:07",
+   "available": "2025-11-07T19:21:23",
+   "available_capped": false,
+   "lat": 37.794941,
+   "lon": -122.408079
+  },
+  {
+   "unit": "E05",
+   "home": "S5",
+   "incident": "25159183",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T19:21:15",
+   "available": "2025-11-07T19:25:24",
+   "available_capped": false,
+   "lat": 37.794941,
+   "lon": -122.408079
+  },
+  {
+   "unit": "E06",
+   "home": "S6",
+   "incident": "25159187",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T19:30:01",
+   "available": "2025-11-07T20:00:51",
+   "available_capped": false,
+   "lat": 37.754389,
+   "lon": -122.435916
+  },
+  {
+   "unit": "E24",
+   "home": "S24",
+   "incident": "25159187",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T19:30:01",
+   "available": "2025-11-07T19:47:30",
+   "available_capped": false,
+   "lat": 37.754389,
+   "lon": -122.435916
+  },
+  {
+   "unit": "E05",
+   "home": "S5",
+   "incident": "25159190",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T19:40:21",
+   "available": "2025-11-07T19:46:14",
+   "available_capped": false,
+   "lat": 37.792645,
+   "lon": -122.41193
+  },
+  {
+   "unit": "E10",
+   "home": "S10",
+   "incident": "25159192",
+   "call_type": "Structure Fire / Smoke in Building",
+   "dispatch": "2025-11-07T19:47:38",
+   "available": "2025-11-07T20:13:09",
+   "available_capped": false,
+   "lat": 37.787325,
+   "lon": -122.438582
+  },
+  {
+   "unit": "E05",
+   "home": "S5",
+   "incident": "25159195",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T19:48:55",
+   "available": "2025-11-07T19:57:53",
+   "available_capped": false,
+   "lat": 37.783965,
+   "lon": -122.408004
+  },
+  {
+   "unit": "E21",
+   "home": "S21",
+   "incident": "25159196",
+   "call_type": "Alarms",
+   "dispatch": "2025-11-07T19:49:49",
+   "available": "2025-11-07T20:06:26",
+   "available_capped": false,
+   "lat": 37.780802,
+   "lon": -122.43726
+  },
+  {
+   "unit": "E12",
+   "home": "S12",
+   "incident": "25159197",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T19:52:47",
+   "available": "2025-11-07T19:55:24",
+   "available_capped": false,
+   "lat": 37.770519,
+   "lon": -122.450408
+  },
+  {
+   "unit": "E40",
+   "home": "S40",
+   "incident": "25159201",
+   "call_type": "Alarms",
+   "dispatch": "2025-11-07T20:00:01",
+   "available": "2025-11-07T20:18:34",
+   "available_capped": false,
+   "lat": 37.746543,
+   "lon": -122.48131
+  },
+  {
+   "unit": "E09",
+   "home": "S9",
+   "incident": "25159202",
+   "call_type": "Alarms",
+   "dispatch": "2025-11-07T20:00:40",
+   "available": "2025-11-07T20:13:05",
+   "available_capped": false,
+   "lat": 37.736784,
+   "lon": -122.380111
+  },
+  {
+   "unit": "E17",
+   "home": "S17",
+   "incident": "25159203",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T20:01:24",
+   "available": "2025-11-07T20:14:00",
+   "available_capped": false,
+   "lat": 37.740192,
+   "lon": -122.376847
+  },
+  {
+   "unit": "E05",
+   "home": "S5",
+   "incident": "25159207",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T20:13:48",
+   "available": "2025-11-07T20:37:46",
+   "available_capped": false,
+   "lat": 37.783293,
+   "lon": -122.432706
+  },
+  {
+   "unit": "E12",
+   "home": "S12",
+   "incident": "25159114",
+   "call_type": "Structure Fire / Smoke in Building",
+   "dispatch": "2025-11-07T20:14:46",
+   "available": "2025-11-08T00:32:16",
+   "available_capped": false,
+   "lat": 37.798223,
+   "lon": -122.403863
+  },
+  {
+   "unit": "E06",
+   "home": "S6",
+   "incident": "25159208",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T20:16:52",
+   "available": "2025-11-07T20:22:14",
+   "available_capped": false,
+   "lat": 37.762671,
+   "lon": -122.435188
+  },
+  {
+   "unit": "E35",
+   "home": "S35",
+   "incident": "25159210",
+   "call_type": "Alarms",
+   "dispatch": "2025-11-07T20:20:22",
+   "available": "2025-11-07T20:23:52",
+   "available_capped": false,
+   "lat": 37.782457,
+   "lon": -122.392842
+  },
+  {
+   "unit": "E31",
+   "home": "S31",
+   "incident": "25159214",
+   "call_type": "Alarms",
+   "dispatch": "2025-11-07T20:27:37",
+   "available": "2025-11-07T20:38:12",
+   "available_capped": false,
+   "lat": 37.782554,
+   "lon": -122.472984
+  },
+  {
+   "unit": "E19",
+   "home": "S19",
+   "incident": "25159216",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T20:34:07",
+   "available": "2025-11-07T21:01:07",
+   "available_capped": false,
+   "lat": 37.720114,
+   "lon": -122.478027
+  },
+  {
+   "unit": "E36",
+   "home": "S36",
+   "incident": "25159215",
+   "call_type": "Fuel Spill",
+   "dispatch": "2025-11-07T20:43:35",
+   "available": "2025-11-07T21:01:26",
+   "available_capped": false,
+   "lat": 37.775272,
+   "lon": -122.415908
+  },
+  {
+   "unit": "E34",
+   "home": "S34",
+   "incident": "25159219",
+   "call_type": "Alarms",
+   "dispatch": "2025-11-07T20:50:11",
+   "available": "2025-11-07T21:04:50",
+   "available_capped": false,
+   "lat": 37.77965,
+   "lon": -122.494381
+  },
+  {
+   "unit": "E05",
+   "home": "S5",
+   "incident": "25159220",
+   "call_type": "Alarms",
+   "dispatch": "2025-11-07T20:53:42",
+   "available": "2025-11-07T21:08:45",
+   "available_capped": false,
+   "lat": 37.778747,
+   "lon": -122.423354
+  },
+  {
+   "unit": "E38",
+   "home": "S38",
+   "incident": "25159221",
+   "call_type": "Outside Fire",
+   "dispatch": "2025-11-07T20:55:50",
+   "available": "2025-11-07T21:02:58",
+   "available_capped": false,
+   "lat": 37.786359,
+   "lon": -122.419833
+  },
+  {
+   "unit": "E08",
+   "home": "S8",
+   "incident": "25159222",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T20:56:33",
+   "available": "2025-11-07T20:58:26",
+   "available_capped": false,
+   "lat": 37.784141,
+   "lon": -122.410952
+  },
+  {
+   "unit": "E01",
+   "home": "S1",
+   "incident": "25159222",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T20:58:31",
+   "available": "2025-11-07T21:06:12",
+   "available_capped": false,
+   "lat": 37.784141,
+   "lon": -122.410952
+  },
+  {
+   "unit": "E08",
+   "home": "S8",
+   "incident": "25159223",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T20:59:36",
+   "available": "2025-11-07T21:13:12",
+   "available_capped": false,
+   "lat": 37.780479,
+   "lon": -122.412512
+  },
+  {
+   "unit": "E03",
+   "home": "S3",
+   "incident": "25159221",
+   "call_type": "Outside Fire",
+   "dispatch": "2025-11-07T20:59:45",
+   "available": "2025-11-07T21:00:14",
+   "available_capped": false,
+   "lat": 37.786359,
+   "lon": -122.419833
+  },
+  {
+   "unit": "E09",
+   "home": "S9",
+   "incident": "25159224",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T21:00:16",
+   "available": "2025-11-07T21:23:19",
+   "available_capped": false,
+   "lat": 37.736272,
+   "lon": -122.379415
+  },
+  {
+   "unit": "E07",
+   "home": "S7",
+   "incident": "25159225",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T21:04:22",
+   "available": "2025-11-07T21:15:02",
+   "available_capped": false,
+   "lat": 37.766674,
+   "lon": -122.419825
+  },
+  {
+   "unit": "E21",
+   "home": "S21",
+   "incident": "25159226",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T21:13:11",
+   "available": "2025-11-07T21:28:22",
+   "available_capped": false,
+   "lat": 37.769589,
+   "lon": -122.450217
+  },
+  {
+   "unit": "E42",
+   "home": "S42",
+   "incident": "25159230",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T21:19:54",
+   "available": "2025-11-07T21:40:48",
+   "available_capped": false,
+   "lat": 37.726341,
+   "lon": -122.408542
+  },
+  {
+   "unit": "E43",
+   "home": "S43",
+   "incident": "25159234",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T21:31:03",
+   "available": "2025-11-07T22:03:25",
+   "available_capped": false,
+   "lat": 37.721164,
+   "lon": -122.437461
+  },
+  {
+   "unit": "E18",
+   "home": "S18",
+   "incident": "25159237",
+   "call_type": "Alarms",
+   "dispatch": "2025-11-07T21:41:30",
+   "available": "2025-11-07T21:44:59",
+   "available_capped": false,
+   "lat": 37.747794,
+   "lon": -122.49537
+  },
+  {
+   "unit": "E03",
+   "home": "S3",
+   "incident": "25159239",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T21:46:55",
+   "available": "2025-11-07T21:58:35",
+   "available_capped": false,
+   "lat": 37.788001,
+   "lon": -122.421955
+  },
+  {
+   "unit": "E04",
+   "home": "S4",
+   "incident": "25159240",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T21:50:39",
+   "available": "2025-11-07T22:07:01",
+   "available_capped": false,
+   "lat": 37.76882,
+   "lon": -122.389308
+  },
+  {
+   "unit": "E03",
+   "home": "S3",
+   "incident": "25159242",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T21:58:42",
+   "available": "2025-11-07T22:02:20",
+   "available_capped": false,
+   "lat": 37.78664,
+   "lon": -122.421507
+  },
+  {
+   "unit": "E29",
+   "home": "S29",
+   "incident": "25159236",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T22:01:24",
+   "available": "2025-11-07T22:37:11",
+   "available_capped": false,
+   "lat": 37.766691,
+   "lon": -122.392662
+  },
+  {
+   "unit": "E38",
+   "home": "S38",
+   "incident": "25159244",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T22:03:40",
+   "available": "2025-11-07T22:25:06",
+   "available_capped": false,
+   "lat": 37.786925,
+   "lon": -122.426667
+  },
+  {
+   "unit": "E35",
+   "home": "S35",
+   "incident": "25159245",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T22:05:12",
+   "available": "2025-11-07T22:11:47",
+   "available_capped": false,
+   "lat": 37.790461,
+   "lon": -122.39669
+  },
+  {
+   "unit": "E51",
+   "home": "S51",
+   "incident": "25159247",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T22:21:05",
+   "available": "2025-11-07T22:42:22",
+   "available_capped": false,
+   "lat": 37.805368,
+   "lon": -122.44565
+  },
+  {
+   "unit": "E03",
+   "home": "S3",
+   "incident": "25159248",
+   "call_type": "Smoke Investigation (Outside)",
+   "dispatch": "2025-11-07T22:21:41",
+   "available": "2025-11-07T22:30:16",
+   "available_capped": false,
+   "lat": 37.795464,
+   "lon": -122.418293
+  },
+  {
+   "unit": "E19",
+   "home": "S19",
+   "incident": "25159251",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T22:26:55",
+   "available": "2025-11-07T22:52:03",
+   "available_capped": false,
+   "lat": 37.725044,
+   "lon": -122.503066
+  },
+  {
+   "unit": "E06",
+   "home": "S6",
+   "incident": "25159252",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T22:32:50",
+   "available": "2025-11-07T22:40:14",
+   "available_capped": false,
+   "lat": 37.764508,
+   "lon": -122.428665
+  },
+  {
+   "unit": "E38",
+   "home": "S38",
+   "incident": "25159253",
+   "call_type": "Outside Fire",
+   "dispatch": "2025-11-07T22:33:47",
+   "available": "2025-11-07T22:41:01",
+   "available_capped": false,
+   "lat": 37.785784,
+   "lon": -122.428148
+  },
+  {
+   "unit": "E21",
+   "home": "S21",
+   "incident": "25159254",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T22:34:30",
+   "available": "2025-11-07T22:49:06",
+   "available_capped": false,
+   "lat": 37.772418,
+   "lon": -122.435563
+  },
+  {
+   "unit": "E24",
+   "home": "S24",
+   "incident": "25159256",
+   "call_type": "Alarms",
+   "dispatch": "2025-11-07T22:35:42",
+   "available": "2025-11-07T22:58:32",
+   "available_capped": false,
+   "lat": 37.768593,
+   "lon": -122.450522
+  },
+  {
+   "unit": "E03",
+   "home": "S3",
+   "incident": "25159252",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T22:40:37",
+   "available": "2025-11-07T22:56:16",
+   "available_capped": false,
+   "lat": 37.764508,
+   "lon": -122.428665
+  },
+  {
+   "unit": "E36",
+   "home": "S36",
+   "incident": "25159258",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T22:45:58",
+   "available": "2025-11-07T22:57:54",
+   "available_capped": false,
+   "lat": 37.779992,
+   "lon": -122.413487
+  },
+  {
+   "unit": "E41",
+   "home": "S41",
+   "incident": "25159259",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T22:46:57",
+   "available": "2025-11-07T22:52:01",
+   "available_capped": false,
+   "lat": 37.788699,
+   "lon": -122.420307
+  },
+  {
+   "unit": "E35",
+   "home": "S35",
+   "incident": "25159262",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T22:57:40",
+   "available": "2025-11-07T23:13:27",
+   "available_capped": false,
+   "lat": 37.789369,
+   "lon": -122.391858
+  },
+  {
+   "unit": "E41",
+   "home": "S41",
+   "incident": "25159263",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T22:59:57",
+   "available": "2025-11-07T23:15:46",
+   "available_capped": false,
+   "lat": 37.78932,
+   "lon": -122.415372
+  },
+  {
+   "unit": "E06",
+   "home": "S6",
+   "incident": "25159264",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T23:03:52",
+   "available": "2025-11-07T23:07:50",
+   "available_capped": false,
+   "lat": 37.773053,
+   "lon": -122.418618
+  },
+  {
+   "unit": "E36",
+   "home": "S36",
+   "incident": "25159264",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T23:03:52",
+   "available": "2025-11-07T23:07:47",
+   "available_capped": false,
+   "lat": 37.773053,
+   "lon": -122.418618
+  },
+  {
+   "unit": "E08",
+   "home": "S8",
+   "incident": "25159266",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T23:07:27",
+   "available": "2025-11-07T23:12:32",
+   "available_capped": false,
+   "lat": 37.778852,
+   "lon": -122.39275
+  },
+  {
+   "unit": "E38",
+   "home": "S38",
+   "incident": "25159271",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T23:17:09",
+   "available": "2025-11-07T23:43:49",
+   "available_capped": false,
+   "lat": 37.795945,
+   "lon": -122.421768
+  },
+  {
+   "unit": "E36",
+   "home": "S36",
+   "incident": "25159272",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T23:18:41",
+   "available": "2025-11-07T23:22:37",
+   "available_capped": false,
+   "lat": 37.778747,
+   "lon": -122.423354
+  },
+  {
+   "unit": "E05",
+   "home": "S5",
+   "incident": "25159272",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T23:19:26",
+   "available": "2025-11-07T23:22:35",
+   "available_capped": false,
+   "lat": 37.778747,
+   "lon": -122.423354
+  },
+  {
+   "unit": "E15",
+   "home": "S15",
+   "incident": "25159273",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T23:20:14",
+   "available": "2025-11-07T23:32:22",
+   "available_capped": false,
+   "lat": 37.723672,
+   "lon": -122.455136
+  },
+  {
+   "unit": "E01",
+   "home": "S1",
+   "incident": "25159276",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T23:25:58",
+   "available": "2025-11-07T23:46:17",
+   "available_capped": false,
+   "lat": 37.778785,
+   "lon": -122.410401
+  },
+  {
+   "unit": "E18",
+   "home": "S18",
+   "incident": "25159114",
+   "call_type": "Structure Fire / Smoke in Building",
+   "dispatch": "2025-11-07T23:34:16",
+   "available": "2025-11-08T04:34:01",
+   "available_capped": false,
+   "lat": 37.798223,
+   "lon": -122.403863
+  },
+  {
+   "unit": "E03",
+   "home": "S3",
+   "incident": "25159281",
+   "call_type": "Alarms",
+   "dispatch": "2025-11-07T23:34:28",
+   "available": "2025-11-08T00:08:41",
+   "available_capped": false,
+   "lat": 37.787245,
+   "lon": -122.416639
+  },
+  {
+   "unit": "E10",
+   "home": "S10",
+   "incident": "25159282",
+   "call_type": "Alarms",
+   "dispatch": "2025-11-07T23:35:04",
+   "available": "2025-11-07T23:50:13",
+   "available_capped": false,
+   "lat": 37.781872,
+   "lon": -122.443831
+  },
+  {
+   "unit": "E35",
+   "home": "S35",
+   "incident": "25159285",
+   "call_type": "Gas Leak (Natural and LP Gases)",
+   "dispatch": "2025-11-07T23:53:39",
+   "available": "2025-11-08T00:12:42",
+   "available_capped": false,
+   "lat": 37.790461,
+   "lon": -122.39669
+  },
+  {
+   "unit": "E08",
+   "home": "S8",
+   "incident": "25159286",
+   "call_type": "Alarms",
+   "dispatch": "2025-11-07T23:54:13",
+   "available": "2025-11-08T00:55:18",
+   "available_capped": false,
+   "lat": 37.779861,
+   "lon": -122.389591
+  },
+  {
+   "unit": "E39",
+   "home": "S39",
+   "incident": "25159288",
+   "call_type": "Medical Incident",
+   "dispatch": "2025-11-07T23:57:35",
+   "available": "2025-11-08T00:14:28",
+   "available_capped": false,
+   "lat": 37.735502,
+   "lon": -122.455551
+  }
+ ],
+ "replay": [
+  {
+   "unit": "E05",
+   "home": "S5",
+   "busy_from": "2025-11-07T15:29:07",
+   "busy_to": "2025-11-07T16:18:32"
+  },
+  {
+   "unit": "E07",
+   "home": "S7",
+   "busy_from": "2025-11-07T15:38:43",
+   "busy_to": "2025-11-07T16:00:16"
+  },
+  {
+   "unit": "E12",
+   "home": "S12",
+   "busy_from": "2025-11-07T15:42:39",
+   "busy_to": "2025-11-07T16:07:18"
+  },
+  {
+   "unit": "E36",
+   "home": "S36",
+   "busy_from": "2025-11-07T15:44:20",
+   "busy_to": "2025-11-07T16:04:33"
+  },
+  {
+   "unit": "E03",
+   "home": "S3",
+   "busy_from": "2025-11-07T15:45:30",
+   "busy_to": "2025-11-07T16:03:38"
+  },
+  {
+   "unit": "E06",
+   "home": "S6",
+   "busy_from": "2025-11-07T15:46:09",
+   "busy_to": "2025-11-07T16:00:38"
+  },
+  {
+   "unit": "E13",
+   "home": "S13",
+   "busy_from": "2025-11-07T15:54:19",
+   "busy_to": "2025-11-07T16:15:41"
+  },
+  {
+   "unit": "E35",
+   "home": "S35",
+   "busy_from": "2025-11-07T15:59:45",
+   "busy_to": "2025-11-07T16:09:15"
+  },
+  {
+   "unit": "E21",
+   "home": "S21",
+   "busy_from": "2025-11-07T16:01:40",
+   "busy_to": "2025-11-07T16:10:14"
+  },
+  {
+   "unit": "E01",
+   "home": "S1",
+   "busy_from": "2025-11-07T16:03:18",
+   "busy_to": "2025-11-07T16:09:31"
+  },
+  {
+   "unit": "E11",
+   "home": "S11",
+   "busy_from": "2025-11-07T16:07:47",
+   "busy_to": "2025-11-07T16:27:00"
+  },
+  {
+   "unit": "E03",
+   "home": "S3",
+   "busy_from": "2025-11-07T16:09:19",
+   "busy_to": "2025-11-07T16:10:24"
+  },
+  {
+   "unit": "E35",
+   "home": "S35",
+   "busy_from": "2025-11-07T16:09:28",
+   "busy_to": "2025-11-07T16:32:47"
+  },
+  {
+   "unit": "E01",
+   "home": "S1",
+   "busy_from": "2025-11-07T16:11:30",
+   "busy_to": "2025-11-07T16:11:36"
+  },
+  {
+   "unit": "E10",
+   "home": "S10",
+   "busy_from": "2025-11-07T16:14:00",
+   "busy_to": "2025-11-07T16:40:22"
+  },
+  {
+   "unit": "E36",
+   "home": "S36",
+   "busy_from": "2025-11-07T16:15:50",
+   "busy_to": "2025-11-07T16:26:19"
+  },
+  {
+   "unit": "E41",
+   "home": "S41",
+   "busy_from": "2025-11-07T16:18:54",
+   "busy_to": "2025-11-07T16:26:06"
+  },
+  {
+   "unit": "E09",
+   "home": "S9",
+   "busy_from": "2025-11-07T16:20:08",
+   "busy_to": "2025-11-07T16:28:43"
+  },
+  {
+   "unit": "E03",
+   "home": "S3",
+   "busy_from": "2025-11-07T16:20:58",
+   "busy_to": "2025-11-07T16:29:02"
+  },
+  {
+   "unit": "E01",
+   "home": "S1",
+   "busy_from": "2025-11-07T16:22:46",
+   "busy_to": "2025-11-07T16:43:01"
+  },
+  {
+   "unit": "E02",
+   "home": "S2",
+   "busy_from": "2025-11-07T16:25:08",
+   "busy_to": "2025-11-07T16:26:21"
+  },
+  {
+   "unit": "E11",
+   "home": "S11",
+   "busy_from": "2025-11-07T16:33:30",
+   "busy_to": "2025-11-07T16:52:36"
+  },
+  {
+   "unit": "E07",
+   "home": "S7",
+   "busy_from": "2025-11-07T16:35:11",
+   "busy_to": "2025-11-07T16:42:15"
+  },
+  {
+   "unit": "E14",
+   "home": "S14",
+   "busy_from": "2025-11-07T16:38:37",
+   "busy_to": "2025-11-07T16:55:19"
+  },
+  {
+   "unit": "E37",
+   "home": "S37",
+   "busy_from": "2025-11-07T16:43:15",
+   "busy_to": "2025-11-07T16:58:53"
+  },
+  {
+   "unit": "E29",
+   "home": "S29",
+   "busy_from": "2025-11-07T16:44:35",
+   "busy_to": "2025-11-07T16:49:49"
+  },
+  {
+   "unit": "E01",
+   "home": "S1",
+   "busy_from": "2025-11-07T16:53:48",
+   "busy_to": "2025-11-07T17:10:49"
+  },
+  {
+   "unit": "E02",
+   "home": "S2",
+   "busy_from": "2025-11-07T16:57:48",
+   "busy_to": "2025-11-07T22:46:35"
+  },
+  {
+   "unit": "E13",
+   "home": "S13",
+   "busy_from": "2025-11-07T16:57:48",
+   "busy_to": "2025-11-07T23:08:28"
+  },
+  {
+   "unit": "E28",
+   "home": "S28",
+   "busy_from": "2025-11-07T16:57:48",
+   "busy_to": "2025-11-07T22:07:41"
+  },
+  {
+   "unit": "E41",
+   "home": "S41",
+   "busy_from": "2025-11-07T17:00:38",
+   "busy_to": "2025-11-07T21:10:30"
+  },
+  {
+   "unit": "E03",
+   "home": "S3",
+   "busy_from": "2025-11-07T17:07:19",
+   "busy_to": "2025-11-07T19:55:40"
+  },
+  {
+   "unit": "E08",
+   "home": "S8",
+   "busy_from": "2025-11-07T17:07:19",
+   "busy_to": "2025-11-07T19:38:15"
+  },
+  {
+   "unit": "E16",
+   "home": "S16",
+   "busy_from": "2025-11-07T17:07:19",
+   "busy_to": "2025-11-07T21:16:34"
+  },
+  {
+   "unit": "E35",
+   "home": "S35",
+   "busy_from": "2025-11-07T17:07:19",
+   "busy_to": "2025-11-07T20:10:01"
+  },
+  {
+   "unit": "E36",
+   "home": "S36",
+   "busy_from": "2025-11-07T17:09:50",
+   "busy_to": "2025-11-07T17:19:43"
+  },
+  {
+   "unit": "E01",
+   "home": "S1",
+   "busy_from": "2025-11-07T17:10:50",
+   "busy_to": "2025-11-07T17:13:15"
+  },
+  {
+   "unit": "E14",
+   "home": "S14",
+   "busy_from": "2025-11-07T17:12:18",
+   "busy_to": "2025-11-07T17:21:51"
+  },
+  {
+   "unit": "E01",
+   "home": "S1",
+   "busy_from": "2025-11-07T17:13:19",
+   "busy_to": "2025-11-07T20:56:23"
+  },
+  {
+   "unit": "E05",
+   "home": "S5",
+   "busy_from": "2025-11-07T17:13:31",
+   "busy_to": "2025-11-07T17:29:02"
+  },
+  {
+   "unit": "E51",
+   "home": "S51",
+   "busy_from": "2025-11-07T17:16:45",
+   "busy_to": "2025-11-07T17:21:30"
+  },
+  {
+   "unit": "E09",
+   "home": "S9",
+   "busy_from": "2025-11-07T17:20:24",
+   "busy_to": "2025-11-07T17:37:01"
+  },
+  {
+   "unit": "E42",
+   "home": "S42",
+   "busy_from": "2025-11-07T17:21:38",
+   "busy_to": "2025-11-07T17:58:04"
+  },
+  {
+   "unit": "E36",
+   "home": "S36",
+   "busy_from": "2025-11-07T17:28:42",
+   "busy_to": "2025-11-07T18:27:56"
+  },
+  {
+   "unit": "E17",
+   "home": "S17",
+   "busy_from": "2025-11-07T17:32:04",
+   "busy_to": "2025-11-07T17:38:28"
+  },
+  {
+   "unit": "E15",
+   "home": "S15",
+   "busy_from": "2025-11-07T17:32:09",
+   "busy_to": "2025-11-07T17:46:54"
+  },
+  {
+   "unit": "E10",
+   "home": "S10",
+   "busy_from": "2025-11-07T17:36:44",
+   "busy_to": "2025-11-07T17:53:56"
+  },
+  {
+   "unit": "E06",
+   "home": "S6",
+   "busy_from": "2025-11-07T17:41:38",
+   "busy_to": "2025-11-07T17:57:58"
+  },
+  {
+   "unit": "E25",
+   "home": "S25",
+   "busy_from": "2025-11-07T17:42:11",
+   "busy_to": "2025-11-07T17:55:09"
+  },
+  {
+   "unit": "E04",
+   "home": "S4",
+   "busy_from": "2025-11-07T17:42:50",
+   "busy_to": "2025-11-07T17:56:15"
+  },
+  {
+   "unit": "E24",
+   "home": "S24",
+   "busy_from": "2025-11-07T17:43:58",
+   "busy_to": "2025-11-07T18:03:20"
+  },
+  {
+   "unit": "E48",
+   "home": "S48",
+   "busy_from": "2025-11-07T17:52:37",
+   "busy_to": "2025-11-07T18:15:52"
+  },
+  {
+   "unit": "E09",
+   "home": "S9",
+   "busy_from": "2025-11-07T17:53:41",
+   "busy_to": "2025-11-07T18:00:13"
+  },
+  {
+   "unit": "E18",
+   "home": "S18",
+   "busy_from": "2025-11-07T17:54:21",
+   "busy_to": "2025-11-07T18:01:49"
+  },
+  {
+   "unit": "E12",
+   "home": "S12",
+   "busy_from": "2025-11-07T17:55:22",
+   "busy_to": "2025-11-07T18:20:12"
+  },
+  {
+   "unit": "E18",
+   "home": "S18",
+   "busy_from": "2025-11-07T18:05:07",
+   "busy_to": "2025-11-07T18:20:17"
+  },
+  {
+   "unit": "E05",
+   "home": "S5",
+   "busy_from": "2025-11-07T18:15:36",
+   "busy_to": "2025-11-07T18:26:16"
+  },
+  {
+   "unit": "E39",
+   "home": "S39",
+   "busy_from": "2025-11-07T18:17:41",
+   "busy_to": "2025-11-07T18:58:19"
+  },
+  {
+   "unit": "E22",
+   "home": "S22",
+   "busy_from": "2025-11-07T18:19:01",
+   "busy_to": "2025-11-07T18:21:25"
+  },
+  {
+   "unit": "E12",
+   "home": "S12",
+   "busy_from": "2025-11-07T18:20:14",
+   "busy_to": "2025-11-07T18:37:53"
+  },
+  {
+   "unit": "E15",
+   "home": "S15",
+   "busy_from": "2025-11-07T18:20:27",
+   "busy_to": "2025-11-07T18:35:42"
+  },
+  {
+   "unit": "E18",
+   "home": "S18",
+   "busy_from": "2025-11-07T18:21:09",
+   "busy_to": "2025-11-07T18:29:17"
+  },
+  {
+   "unit": "E29",
+   "home": "S29",
+   "busy_from": "2025-11-07T18:21:38",
+   "busy_to": "2025-11-07T18:56:58"
+  },
+  {
+   "unit": "E22",
+   "home": "S22",
+   "busy_from": "2025-11-07T18:23:29",
+   "busy_to": "2025-11-07T18:36:52"
+  },
+  {
+   "unit": "E07",
+   "home": "S7",
+   "busy_from": "2025-11-07T18:27:54",
+   "busy_to": "2025-11-07T18:46:52"
+  },
+  {
+   "unit": "E06",
+   "home": "S6",
+   "busy_from": "2025-11-07T18:29:58",
+   "busy_to": "2025-11-07T18:43:52"
+  },
+  {
+   "unit": "E32",
+   "home": "S32",
+   "busy_from": "2025-11-07T18:33:04",
+   "busy_to": "2025-11-07T18:47:41"
+  },
+  {
+   "unit": "E05",
+   "home": "S5",
+   "busy_from": "2025-11-07T18:35:27",
+   "busy_to": "2025-11-07T18:52:57"
+  },
+  {
+   "unit": "E40",
+   "home": "S40",
+   "busy_from": "2025-11-07T18:36:34",
+   "busy_to": "2025-11-07T18:50:31"
+  },
+  {
+   "unit": "E17",
+   "home": "S17",
+   "busy_from": "2025-11-07T18:42:46",
+   "busy_to": "2025-11-07T19:06:10"
+  },
+  {
+   "unit": "E25",
+   "home": "S25",
+   "busy_from": "2025-11-07T18:48:43",
+   "busy_to": "2025-11-07T19:11:04"
+  },
+  {
+   "unit": "E38",
+   "home": "S38",
+   "busy_from": "2025-11-07T18:52:26",
+   "busy_to": "2025-11-07T18:58:52"
+  },
+  {
+   "unit": "E36",
+   "home": "S36",
+   "busy_from": "2025-11-07T18:52:55",
+   "busy_to": "2025-11-07T18:56:43"
+  },
+  {
+   "unit": "E05",
+   "home": "S5",
+   "busy_from": "2025-11-07T18:54:12",
+   "busy_to": "2025-11-07T19:02:38"
+  },
+  {
+   "unit": "E38",
+   "home": "S38",
+   "busy_from": "2025-11-07T19:00:28",
+   "busy_to": "2025-11-07T19:55:09"
+  },
+  {
+   "unit": "E09",
+   "home": "S9",
+   "busy_from": "2025-11-07T19:02:35",
+   "busy_to": "2025-11-07T19:23:57"
+  },
+  {
+   "unit": "E36",
+   "home": "S36",
+   "busy_from": "2025-11-07T19:03:29",
+   "busy_to": "2025-11-07T19:11:53"
+  },
+  {
+   "unit": "E15",
+   "home": "S15",
+   "busy_from": "2025-11-07T19:11:03",
+   "busy_to": "2025-11-07T19:22:28"
+  },
+  {
+   "unit": "E10",
+   "home": "S10",
+   "busy_from": "2025-11-07T19:11:38",
+   "busy_to": "2025-11-07T19:40:24"
+  },
+  {
+   "unit": "E14",
+   "home": "S14",
+   "busy_from": "2025-11-07T19:11:38",
+   "busy_to": "2025-11-07T19:23:26"
+  },
+  {
+   "unit": "E31",
+   "home": "S31",
+   "busy_from": "2025-11-07T19:11:38",
+   "busy_to": "2025-11-07T19:42:12"
+  },
+  {
+   "unit": "E36",
+   "home": "S36",
+   "busy_from": "2025-11-07T19:13:10",
+   "busy_to": "2025-11-07T19:29:33"
+  },
+  {
+   "unit": "E05",
+   "home": "S5",
+   "busy_from": "2025-11-07T19:14:16",
+   "busy_to": "2025-11-07T19:21:11"
+  },
+  {
+   "unit": "E25",
+   "home": "S25",
+   "busy_from": "2025-11-07T19:15:22",
+   "busy_to": "2025-11-07T19:35:27"
+  },
+  {
+   "unit": "E51",
+   "home": "S51",
+   "busy_from": "2025-11-07T19:15:22",
+   "busy_to": "2025-11-07T19:48:23"
+  },
+  {
+   "unit": "E07",
+   "home": "S7",
+   "busy_from": "2025-11-07T19:16:05",
+   "busy_to": "2025-11-07T19:21:07"
+  },
+  {
+   "unit": "E11",
+   "home": "S11",
+   "busy_from": "2025-11-07T19:16:05",
+   "busy_to": "2025-11-07T19:24:57"
+  },
+  {
+   "unit": "E06",
+   "home": "S6",
+   "busy_from": "2025-11-07T19:16:38",
+   "busy_to": "2025-11-07T19:25:31"
+  },
+  {
+   "unit": "E29",
+   "home": "S29",
+   "busy_from": "2025-11-07T19:19:07",
+   "busy_to": "2025-11-07T19:21:23"
+  },
+  {
+   "unit": "E05",
+   "home": "S5",
+   "busy_from": "2025-11-07T19:21:15",
+   "busy_to": "2025-11-07T19:25:24"
+  },
+  {
+   "unit": "E06",
+   "home": "S6",
+   "busy_from": "2025-11-07T19:30:01",
+   "busy_to": "2025-11-07T20:00:51"
+  },
+  {
+   "unit": "E24",
+   "home": "S24",
+   "busy_from": "2025-11-07T19:30:01",
+   "busy_to": "2025-11-07T19:47:30"
+  },
+  {
+   "unit": "E05",
+   "home": "S5",
+   "busy_from": "2025-11-07T19:40:21",
+   "busy_to": "2025-11-07T19:46:14"
+  },
+  {
+   "unit": "E10",
+   "home": "S10",
+   "busy_from": "2025-11-07T19:47:38",
+   "busy_to": "2025-11-07T20:13:09"
+  },
+  {
+   "unit": "E05",
+   "home": "S5",
+   "busy_from": "2025-11-07T19:48:55",
+   "busy_to": "2025-11-07T19:57:53"
+  },
+  {
+   "unit": "E21",
+   "home": "S21",
+   "busy_from": "2025-11-07T19:49:49",
+   "busy_to": "2025-11-07T20:06:26"
+  },
+  {
+   "unit": "E12",
+   "home": "S12",
+   "busy_from": "2025-11-07T19:52:47",
+   "busy_to": "2025-11-07T19:55:24"
+  },
+  {
+   "unit": "E40",
+   "home": "S40",
+   "busy_from": "2025-11-07T20:00:01",
+   "busy_to": "2025-11-07T20:18:34"
+  },
+  {
+   "unit": "E09",
+   "home": "S9",
+   "busy_from": "2025-11-07T20:00:40",
+   "busy_to": "2025-11-07T20:13:05"
+  },
+  {
+   "unit": "E17",
+   "home": "S17",
+   "busy_from": "2025-11-07T20:01:24",
+   "busy_to": "2025-11-07T20:14:00"
+  },
+  {
+   "unit": "E05",
+   "home": "S5",
+   "busy_from": "2025-11-07T20:13:48",
+   "busy_to": "2025-11-07T20:37:46"
+  },
+  {
+   "unit": "E12",
+   "home": "S12",
+   "busy_from": "2025-11-07T20:14:46",
+   "busy_to": "2025-11-08T00:32:16"
+  },
+  {
+   "unit": "E06",
+   "home": "S6",
+   "busy_from": "2025-11-07T20:16:52",
+   "busy_to": "2025-11-07T20:22:14"
+  },
+  {
+   "unit": "E35",
+   "home": "S35",
+   "busy_from": "2025-11-07T20:20:22",
+   "busy_to": "2025-11-07T20:23:52"
+  },
+  {
+   "unit": "E31",
+   "home": "S31",
+   "busy_from": "2025-11-07T20:27:37",
+   "busy_to": "2025-11-07T20:38:12"
+  },
+  {
+   "unit": "E19",
+   "home": "S19",
+   "busy_from": "2025-11-07T20:34:07",
+   "busy_to": "2025-11-07T21:01:07"
+  },
+  {
+   "unit": "E36",
+   "home": "S36",
+   "busy_from": "2025-11-07T20:43:35",
+   "busy_to": "2025-11-07T21:01:26"
+  },
+  {
+   "unit": "E34",
+   "home": "S34",
+   "busy_from": "2025-11-07T20:50:11",
+   "busy_to": "2025-11-07T21:04:50"
+  },
+  {
+   "unit": "E05",
+   "home": "S5",
+   "busy_from": "2025-11-07T20:53:42",
+   "busy_to": "2025-11-07T21:08:45"
+  },
+  {
+   "unit": "E38",
+   "home": "S38",
+   "busy_from": "2025-11-07T20:55:50",
+   "busy_to": "2025-11-07T21:02:58"
+  },
+  {
+   "unit": "E08",
+   "home": "S8",
+   "busy_from": "2025-11-07T20:56:33",
+   "busy_to": "2025-11-07T20:58:26"
+  },
+  {
+   "unit": "E01",
+   "home": "S1",
+   "busy_from": "2025-11-07T20:58:31",
+   "busy_to": "2025-11-07T21:06:12"
+  },
+  {
+   "unit": "E08",
+   "home": "S8",
+   "busy_from": "2025-11-07T20:59:36",
+   "busy_to": "2025-11-07T21:13:12"
+  },
+  {
+   "unit": "E03",
+   "home": "S3",
+   "busy_from": "2025-11-07T20:59:45",
+   "busy_to": "2025-11-07T21:00:14"
+  },
+  {
+   "unit": "E09",
+   "home": "S9",
+   "busy_from": "2025-11-07T21:00:16",
+   "busy_to": "2025-11-07T21:23:19"
+  },
+  {
+   "unit": "E07",
+   "home": "S7",
+   "busy_from": "2025-11-07T21:04:22",
+   "busy_to": "2025-11-07T21:15:02"
+  },
+  {
+   "unit": "E21",
+   "home": "S21",
+   "busy_from": "2025-11-07T21:13:11",
+   "busy_to": "2025-11-07T21:28:22"
+  },
+  {
+   "unit": "E42",
+   "home": "S42",
+   "busy_from": "2025-11-07T21:19:54",
+   "busy_to": "2025-11-07T21:40:48"
+  },
+  {
+   "unit": "E43",
+   "home": "S43",
+   "busy_from": "2025-11-07T21:31:03",
+   "busy_to": "2025-11-07T22:03:25"
+  },
+  {
+   "unit": "E18",
+   "home": "S18",
+   "busy_from": "2025-11-07T21:41:30",
+   "busy_to": "2025-11-07T21:44:59"
+  },
+  {
+   "unit": "E03",
+   "home": "S3",
+   "busy_from": "2025-11-07T21:46:55",
+   "busy_to": "2025-11-07T21:58:35"
+  },
+  {
+   "unit": "E04",
+   "home": "S4",
+   "busy_from": "2025-11-07T21:50:39",
+   "busy_to": "2025-11-07T22:07:01"
+  },
+  {
+   "unit": "E03",
+   "home": "S3",
+   "busy_from": "2025-11-07T21:58:42",
+   "busy_to": "2025-11-07T22:02:20"
+  },
+  {
+   "unit": "E29",
+   "home": "S29",
+   "busy_from": "2025-11-07T22:01:24",
+   "busy_to": "2025-11-07T22:37:11"
+  },
+  {
+   "unit": "E38",
+   "home": "S38",
+   "busy_from": "2025-11-07T22:03:40",
+   "busy_to": "2025-11-07T22:25:06"
+  },
+  {
+   "unit": "E35",
+   "home": "S35",
+   "busy_from": "2025-11-07T22:05:12",
+   "busy_to": "2025-11-07T22:11:47"
+  },
+  {
+   "unit": "E51",
+   "home": "S51",
+   "busy_from": "2025-11-07T22:21:05",
+   "busy_to": "2025-11-07T22:42:22"
+  },
+  {
+   "unit": "E03",
+   "home": "S3",
+   "busy_from": "2025-11-07T22:21:41",
+   "busy_to": "2025-11-07T22:30:16"
+  },
+  {
+   "unit": "E19",
+   "home": "S19",
+   "busy_from": "2025-11-07T22:26:55",
+   "busy_to": "2025-11-07T22:52:03"
+  },
+  {
+   "unit": "E06",
+   "home": "S6",
+   "busy_from": "2025-11-07T22:32:50",
+   "busy_to": "2025-11-07T22:40:14"
+  },
+  {
+   "unit": "E38",
+   "home": "S38",
+   "busy_from": "2025-11-07T22:33:47",
+   "busy_to": "2025-11-07T22:41:01"
+  },
+  {
+   "unit": "E21",
+   "home": "S21",
+   "busy_from": "2025-11-07T22:34:30",
+   "busy_to": "2025-11-07T22:49:06"
+  },
+  {
+   "unit": "E24",
+   "home": "S24",
+   "busy_from": "2025-11-07T22:35:42",
+   "busy_to": "2025-11-07T22:58:32"
+  },
+  {
+   "unit": "E03",
+   "home": "S3",
+   "busy_from": "2025-11-07T22:40:37",
+   "busy_to": "2025-11-07T22:56:16"
+  },
+  {
+   "unit": "E36",
+   "home": "S36",
+   "busy_from": "2025-11-07T22:45:58",
+   "busy_to": "2025-11-07T22:57:54"
+  },
+  {
+   "unit": "E41",
+   "home": "S41",
+   "busy_from": "2025-11-07T22:46:57",
+   "busy_to": "2025-11-07T22:52:01"
+  },
+  {
+   "unit": "E35",
+   "home": "S35",
+   "busy_from": "2025-11-07T22:57:40",
+   "busy_to": "2025-11-07T23:13:27"
+  },
+  {
+   "unit": "E41",
+   "home": "S41",
+   "busy_from": "2025-11-07T22:59:57",
+   "busy_to": "2025-11-07T23:15:46"
+  },
+  {
+   "unit": "E06",
+   "home": "S6",
+   "busy_from": "2025-11-07T23:03:52",
+   "busy_to": "2025-11-07T23:07:50"
+  },
+  {
+   "unit": "E36",
+   "home": "S36",
+   "busy_from": "2025-11-07T23:03:52",
+   "busy_to": "2025-11-07T23:07:47"
+  },
+  {
+   "unit": "E08",
+   "home": "S8",
+   "busy_from": "2025-11-07T23:07:27",
+   "busy_to": "2025-11-07T23:12:32"
+  },
+  {
+   "unit": "E38",
+   "home": "S38",
+   "busy_from": "2025-11-07T23:17:09",
+   "busy_to": "2025-11-07T23:43:49"
+  },
+  {
+   "unit": "E36",
+   "home": "S36",
+   "busy_from": "2025-11-07T23:18:41",
+   "busy_to": "2025-11-07T23:22:37"
+  },
+  {
+   "unit": "E05",
+   "home": "S5",
+   "busy_from": "2025-11-07T23:19:26",
+   "busy_to": "2025-11-07T23:22:35"
+  },
+  {
+   "unit": "E15",
+   "home": "S15",
+   "busy_from": "2025-11-07T23:20:14",
+   "busy_to": "2025-11-07T23:32:22"
+  },
+  {
+   "unit": "E01",
+   "home": "S1",
+   "busy_from": "2025-11-07T23:25:58",
+   "busy_to": "2025-11-07T23:46:17"
+  },
+  {
+   "unit": "E18",
+   "home": "S18",
+   "busy_from": "2025-11-07T23:34:16",
+   "busy_to": "2025-11-08T04:34:01"
+  },
+  {
+   "unit": "E03",
+   "home": "S3",
+   "busy_from": "2025-11-07T23:34:28",
+   "busy_to": "2025-11-08T00:08:41"
+  },
+  {
+   "unit": "E10",
+   "home": "S10",
+   "busy_from": "2025-11-07T23:35:04",
+   "busy_to": "2025-11-07T23:50:13"
+  },
+  {
+   "unit": "E35",
+   "home": "S35",
+   "busy_from": "2025-11-07T23:53:39",
+   "busy_to": "2025-11-08T00:12:42"
+  },
+  {
+   "unit": "E08",
+   "home": "S8",
+   "busy_from": "2025-11-07T23:54:13",
+   "busy_to": "2025-11-08T00:55:18"
+  },
+  {
+   "unit": "E39",
+   "home": "S39",
+   "busy_from": "2025-11-07T23:57:35",
+   "busy_to": "2025-11-08T00:14:28"
+  }
+ ]
+}

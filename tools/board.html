@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cover Me: San Francisco</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --paper: #f7f5f0; --ink: #1d1d1b; --muted: #6b6a66; --rule: #e3dfd6;
+    --street: #e4e0d7; --major: #d3cec3; --red: #c8102e; --amber: #d99a00; --covered: #1d1d1b;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--paper); color: var(--ink);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-feature-settings: "tnum" 1; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; height: 100%; }
+  #map { width: 100%; height: 100%; display: block; }
+  aside { border-left: 1px solid var(--rule); padding: 28px 28px 20px; display: flex; flex-direction: column; gap: 22px; overflow: hidden; }
+  .eyebrow { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  .count { font-size: 64px; font-weight: 650; line-height: 1; letter-spacing: -0.02em; color: var(--red); }
+  .count-label { font-size: 15px; margin-top: 8px; }
+  .row { display: flex; justify-content: space-between; font-size: 14px; padding: 6px 0; border-top: 1px solid var(--rule); }
+  .row b { font-weight: 600; }
+  .clock { font-size: 34px; font-weight: 600; letter-spacing: -0.01em; }
+  .date { font-size: 14px; color: var(--muted); }
+  #log { list-style: none; margin: 0; padding: 0; font-size: 13px; overflow: hidden; flex: 1; }
+  #log li { display: grid; grid-template-columns: 44px 1fr; gap: 8px; padding: 5px 0; border-top: 1px solid var(--rule); }
+  #log .t { color: var(--muted); }
+  #log .move { color: var(--ink); font-weight: 600; }
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .sq { width: 10px; height: 10px; display: inline-block; }
+  footer { font-size: 11px; color: var(--muted); line-height: 1.5; }
+  .title { position: absolute; left: 28px; top: 22px; }
+  .title h1 { font-size: 20px; margin: 0; font-weight: 650; }
+  .title p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  .wrap { position: relative; }
+</style>
+</head>
+<body>
+<main>
+  <div class="wrap">
+    <div class="title"><h1>Cover Me</h1><p>San Francisco fire engines, replayed from DataSF records</p></div>
+    <svg id="map" xmlns="http://www.w3.org/2000/svg"></svg>
+  </div>
+  <aside>
+    <div>
+      <p class="eyebrow">Beyond 4 minutes now</p>
+      <div class="count" id="beyond">-</div>
+      <div class="count-label">people more than 4 minutes from an engine in quarters right now</div>
+    </div>
+    <div>
+      <div class="row"><span>Engines out</span><b id="out">-</b></div>
+      <div class="row"><span>Engines moving up</span><b id="moving">-</b></div>
+      <div class="row"><span>One engine from beyond</span><b id="amber">-</b></div>
+      <div class="row"><span>Zones beyond</span><b id="zones">-</b></div>
+      <div class="row"><span>Beyond 4 min of free-flow driving</span><b id="pale">-</b></div>
+    </div>
+    <div>
+      <p class="eyebrow">Evening clock</p>
+      <div class="clock" id="clock">-</div>
+      <div class="date" id="date">-</div>
+    </div>
+    <div style="flex:1; display:flex; flex-direction:column; min-height:0">
+      <p class="eyebrow">Event log</p>
+      <ul id="log"></ul>
+    </div>
+    <div class="legend">
+      <span><i class="dot" style="background:var(--red)"></i>beyond</span>
+      <span><i class="dot" style="background:var(--amber)"></i>one engine from beyond</span>
+      <span><i class="dot" style="background:var(--covered);opacity:.25"></i>covered</span>
+      <span><i class="sq" style="background:var(--ink)"></i>engine in quarters</span>
+      <span><i class="sq" style="border:1.5px solid var(--ink)"></i>engine out</span>
+      <span><i style="display:inline-block;width:16px;border-top:2px dashed var(--ink)"></i>engine moving, covers nothing yet</span>
+    </div>
+    <footer id="foot">Waiting for the follower.</footer>
+  </aside>
+</main>
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const svg = document.getElementById("map");
+const fmt = n => (n == null ? "-" : n.toLocaleString("en-US"));
+let zoneEl = {}, stationEl = {}, stationXY = {}, gM = null, proj = null;
+
+function el(name, attrs, parent) {
+  const e = document.createElementNS(NS, name);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+
+async function init() {
+  const [geo, streets] = await Promise.all([
+    fetch("/api/geometry").then(r => r.json()),
+    fetch("/api/streets").then(r => r.json())]);
+  const pts = geo.zones.concat(geo.stations);
+  const lat0 = pts.reduce((a, p) => a + p.lat, 0) / pts.length;
+  const cx = Math.cos(lat0 * Math.PI / 180);
+  const minx = Math.min(...pts.map(p => p.lon)) * cx, maxx = Math.max(...pts.map(p => p.lon)) * cx;
+  const miny = Math.min(...pts.map(p => p.lat)), maxy = Math.max(...pts.map(p => p.lat));
+  const W = 1000, pad = 30, H = W * (maxy - miny) / (maxx - minx);
+  const s = (W - 2 * pad) / (maxx - minx);
+  proj = (lon, lat) => [pad + (lon * cx - minx) * s, pad + 40 + (maxy - lat) * s];
+  svg.setAttribute("viewBox", `0 0 ${W} ${H + 2 * pad + 40}`);
+  svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+  const gS = el("g", {}, svg);
+  if (streets) {
+    const [ox, oy] = streets.origin_lon_lat, sc = streets.scale;
+    for (const [key, stroke, w] of [["minor", "var(--street)", 0.6], ["major", "var(--major)", 1.1]]) {
+      let d = "";
+      for (const [x1, y1, x2, y2] of streets[key]) {
+        const a = proj(ox + x1 / sc, oy + y1 / sc), b = proj(ox + x2 / sc, oy + y2 / sc);
+        d += `M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${b[0].toFixed(1)} ${b[1].toFixed(1)}`;
+      }
+      el("path", {d, stroke, "stroke-width": w, fill: "none"}, gS);
+    }
+  }
+  const gZ = el("g", {}, svg);
+  for (const z of geo.zones.sort((a, b) => b.pop - a.pop)) {
+    const [x, y] = proj(z.lon, z.lat);
+    zoneEl[z.id] = el("circle", {cx: x, cy: y, r: Math.max(1.6, Math.sqrt(z.pop) / 7.5), fill: "var(--covered)", "fill-opacity": 0.16}, gZ);
+  }
+  const gT = el("g", {}, svg);
+  for (const st of geo.stations) {
+    const [x, y] = proj(st.lon, st.lat);
+    const g = el("g", {}, gT);
+    const r = el("rect", {x: x - 5, y: y - 5, width: 10, height: 10, fill: "var(--ink)", stroke: "var(--ink)", "stroke-width": 1.5}, g);
+    const t = el("text", {x: x + 8, y: y + 4, "font-size": 10, fill: "var(--muted)"}, g);
+    t.textContent = st.id.slice(1);
+    if (st.id === "S49") { r.setAttribute("fill", "none"); r.setAttribute("stroke", "var(--major)"); r.setAttribute("stroke-dasharray", "2 2"); }
+    stationEl[st.id] = r;
+    stationXY[st.id] = [x, y];
+  }
+  gM = el("g", {}, svg);
+  poll();
+  setInterval(poll, 1000);
+}
+
+function clockText(c) {
+  if (!c) return ["-", "-"];
+  const d = new Date(c + "Z");
+  const day = d.toLocaleDateString("en-GB", {weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC"});
+  return [c.slice(11, 16), day];
+}
+
+function verb(e) {
+  if (e.kind === "dispatch") return `${e.unit} dispatched${e.call_type ? " · " + e.call_type : ""}`;
+  if (e.kind === "available") return `${e.unit} back in quarters at ${e.station}`;
+  if (e.kind === "move") return `Simulated move-up: ${e.unit} leaves ${e.src} for ${e.station}`;
+  if (e.kind === "arrive") return `${e.unit} arrives at ${e.station}, covering again`;
+  if (e.kind === "start") return "Replay starts";
+  return e.kind;
+}
+
+async function poll() {
+  let s;
+  try { s = await fetch("/api/state").then(r => r.json()); } catch (e) { return; }
+  if (!s) return;
+  document.getElementById("beyond").textContent = fmt(s.people_beyond);
+  document.getElementById("out").textContent = `${s.engines_out} of ${s.units}`;
+  const transit = s.transit || [];
+  document.getElementById("moving").textContent = transit.length
+    ? transit.map(m => `${m.unit} to ${m.dst.slice(1)}, ${(m.arrive_clock || "").slice(11, 16)}`).join("; ")
+    : "none";
+  gM.innerHTML = "";
+  for (const m of transit) {
+    const a = stationXY[m.src], b = stationXY[m.dst];
+    if (!a || !b) continue;
+    el("line", {x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: "var(--ink)", "stroke-width": 2, "stroke-dasharray": "5 4"}, gM);
+    const t = el("text", {x: (a[0] + b[0]) / 2 + 6, y: (a[1] + b[1]) / 2 - 6, "font-size": 11, "font-weight": 600, fill: "var(--ink)"}, gM);
+    t.textContent = m.unit;
+  }
+  document.getElementById("amber").textContent = `${fmt(s.amber_people)} people`;
+  document.getElementById("zones").textContent = `${s.beyond_zones.length} of ${Object.keys(zoneEl).length}`;
+  document.getElementById("pale").textContent = fmt(s.pale_beyond);
+  const [hm, day] = clockText(s.clock);
+  document.getElementById("clock").textContent = hm;
+  document.getElementById("date").textContent = `${day} · replay ${s.speed}x`;
+  const beyond = new Set(s.beyond_zones), amber = new Set(s.amber_zones), ready = new Set(s.ready);
+  for (const id in zoneEl) {
+    const c = zoneEl[id];
+    if (beyond.has(id)) { c.setAttribute("fill", "var(--red)"); c.setAttribute("fill-opacity", 0.85); }
+    else if (amber.has(id)) { c.setAttribute("fill", "var(--amber)"); c.setAttribute("fill-opacity", 0.85); }
+    else { c.setAttribute("fill", "var(--covered)"); c.setAttribute("fill-opacity", 0.16); }
+  }
+  for (const id in stationEl) {
+    if (id === "S49") continue;
+    stationEl[id].setAttribute("fill", ready.has(id) ? "var(--ink)" : "var(--paper)");
+  }
+  const log = document.getElementById("log");
+  log.innerHTML = "";
+  for (const e of s.events) {
+    const li = document.createElement("li");
+    li.innerHTML = `<span class="t"></span><span class="${e.kind === "move" ? "move" : ""}"></span>`;
+    li.children[0].textContent = (e.clock || "").slice(11, 16);
+    li.children[1].textContent = verb(e);
+    log.appendChild(li);
+  }
+  document.getElementById("foot").textContent =
+    `Every figure is one read transaction on the ${s.source}, replay step ${s.seq}. Live door: ${s.H_TICK} TICK hops ` +
+    `plus the AT and SERVES hops from every engine in quarters; fitted travel passes 240 s there. The headline door ` +
+    `(cover door) keeps Engine 13 out by name and is not this count. Free-flow line: ${s.pale_TICK} hops. ` +
+    `Last poll ${Math.round(s.poll_ms)} ms, walk ${Math.round(s.door_statement_ms)} ms.`;
+}
+init();
+</script>
+</body>
+</html>

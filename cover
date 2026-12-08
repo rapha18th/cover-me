@@ -1,0 +1,3 @@
+#!/bin/sh
+# Cover Me: ./cover watch | cascade | move | race | cut | door
+DO_NOT_TRACK=1 exec python3 "$(dirname "$0")/tools/cover.py" "$@"

@@ -41,3 +41,11 @@ Changes made after `PREREGISTERED.md` was committed, newest last. Each entry is 
 - **Change.** `tools/prove_a2.py --final-heldout-once` runs every check that reads no incident row before it creates `results/A2_heldout.started`. Those checks cover the pack CSVs, the loader hash, the pack hashes, the pack's snap check and the Parquet hash. It loads incident rows only after the marker exists.
 - **Reason.** The Gate 2 skeptic found that a failed hash check after the marker would burn the one-shot run with no result. No A2 rule changes.
 - **Rehearsal.** On fit months (Jan to Apr 2026) the registered rule scored no lift. Recall rose by 0.065 (CI 0.059 to 0.071). Precision fell by 0.067 (CI -0.084 to -0.050), wholly below 0. This was recorded before the held-out run (`results/A2_rehearsal.json`).
+
+## 7. The board count is the live door (8 December 2026)
+
+- **Change.** The board's large count is the live door. It runs door one's statement at H_door 50 (48 TICK hops plus AT and SERVES) on the replay's live ready set, with Station 49 excluded by name. Station 13 is not excluded by name on the board. The replay decides whether Engine 13 is in quarters.
+- **Label.** The board reads "Beyond 4 minutes now". It no longer reads "Beyond 4 minutes", and it is not called door one.
+- **What stays.** The headline door one is `cover door` and `results/door.json`: Station 13 out by name, Station 49 out by name, every other engine ready (63,282 beyond). Entry 4's rule that every door-one walk names `S13` and `S49` holds for the headline door. The board's live door is a separate figure and never stands in for it.
+- **Reason.** A live board must show the evening as replayed. Removing Station 13 by name would hide Engine 13's returns and dispatches. The verification of the live loop (`work/g2/VERIFY_LIVE.md`, defect 3) found the board walk named only S49 while this log said every door-one walk names both.
+- **No claim changes.** No registered figure is computed from the board.
