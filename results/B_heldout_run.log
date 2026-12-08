@@ -1,0 +1,36 @@
+# B hop tables: {"stations_all": 45, "zones": 676, "population": 873965, "reaches_rows_122": 7876, "reaches_ticks_min": 0, "reaches_ticks_max": 120, "reaches_rows_le_80": 3555, "backfills_rows": 466, "backfills_ticks_min": 17, "backfills_ticks_max": 120, "backfills_rows_engine_stations": 438, "engine_stations": 44, "population_beyond_all_44_ready": 1548} (2.8 s)
+A1 a = 120.540465 s, k = 0.818278 (n = 48784), from results/A1_fit.json
+busy intervals: {"rows": 113416, "dispatch_null_no_interval": 0, "available_null_capped_3600s": {"fit": 0, "held": 0, "all": 0}, "negative_utc_never_busy": {"fit": 134, "held": 85, "all": 219}, "negative_wall_clock": {"fit": 138, "held": 85, "all": 223}, "negative_wall_clock_starting_in_ambiguous_hour": 4, "zero_length_utc": {"fit": 4, "held": 6, "all": 10}, "positive_length": {"fit": 76317, "held": 36870, "all": 113187}, "dispatch_ambiguous_resolved_pdt": 28, "available_ambiguous_resolved_pst": 31, "longer_than_s": {"3600": 1680, "14400": 78, "86400": 0}, "longer_than_s_wall_clock": {"3600": 1655, "14400": 78, "86400": 0}, "upper_cap": "none", "units": 44, "stations_with_no_unit": [], "units_not_on_an_engine_station": [], "merged_intervals": 113114, "positive_rows_merged_away": 73, "rows_read": 113416}
+  2026-06-29 replayed in 3.9 s: no_move_up 16076798 pm, peak 155916, moves 0  nearest_idle 20283464 pm, peak 271900, moves 262  cover_me 14167179 pm, peak 440372, moves 218
+  2026-07-04 replayed in 4.8 s: no_move_up 9029138 pm, peak 104021, moves 0  nearest_idle 15817269 pm, peak 211926, moves 205  cover_me 15053702 pm, peak 406578, moves 282
+  2026-06-28 replayed in 7.1 s: no_move_up 5334122 pm, peak 102854, moves 0  nearest_idle 9232102 pm, peak 229990, moves 146  cover_me 9965532 pm, peak 329889, moves 171
+  2026-06-30 replayed in 6.3 s: no_move_up 7011002 pm, peak 47513, moves 0  nearest_idle 7984643 pm, peak 124766, moves 124  cover_me 9481818 pm, peak 471739, moves 191
+  2026-07-05 replayed in 6.9 s: no_move_up 8381220 pm, peak 61224, moves 0  nearest_idle 9674641 pm, peak 207777, moves 121  cover_me 6319898 pm, peak 193469, moves 118
+  2026-08-26 replayed in 4.4 s: no_move_up 5026067 pm, peak 31764, moves 0  nearest_idle 13047439 pm, peak 215272, moves 203  cover_me 8338902 pm, peak 212910, moves 179
+  2026-06-07 replayed in 3.6 s: no_move_up 5531455 pm, peak 43995, moves 0  nearest_idle 9129788 pm, peak 211115, moves 104  cover_me 7519852 pm, peak 221701, moves 121
+  2026-07-19 replayed in 4.8 s: no_move_up 7985384 pm, peak 88619, moves 0  nearest_idle 9707363 pm, peak 237203, moves 112  cover_me 8067489 pm, peak 256541, moves 118
+  2026-07-25 replayed in 4.7 s: no_move_up 10014664 pm, peak 79814, moves 0  nearest_idle 11613118 pm, peak 206803, moves 142  cover_me 5587302 pm, peak 87729, moves 87
+  2026-07-17 replayed in 4.8 s: no_move_up 11379378 pm, peak 103199, moves 0  nearest_idle 12324744 pm, peak 177439, moves 173  cover_me 9316264 pm, peak 232419, moves 161
+
+## B HELD-OUT (May to Aug 2026), one shot, simulation
+
+SIMULATION. A moved engine would have answered different calls. Claim B is a simulation and is labelled so everywhere it appears.
+
+| rank | date | peak busy | busy engine-min | no move-up pm | nearest idle pm | Cover Me pm | peak U none / idle / CM | moves idle / CM |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 2026-06-29 | 21 | 10239.4 | 16076798.1 | 20283464.2 | 14167179.0 | 155916 / 271900 / 440372 | 262 / 218 |
+| 2 | 2026-07-04 | 17 | 5455.5 | 9029138.0 | 15817268.5 | 15053701.8 | 104021 / 211926 / 406578 | 205 / 282 |
+| 3 | 2026-06-28 | 17 | 5157.1 | 5334122.1 | 9232102.2 | 9965532.1 | 102854 / 229990 / 329889 | 146 / 171 |
+| 4 | 2026-06-30 | 15 | 5759.4 | 7011002.0 | 7984643.1 | 9481818.3 | 47513 / 124766 / 471739 | 124 / 191 |
+| 5 | 2026-07-05 | 15 | 5080.6 | 8381219.8 | 9674640.8 | 6319898.0 | 61224 / 207777 / 193469 | 121 / 118 |
+| 6 | 2026-08-26 | 15 | 4793.8 | 5026067.2 | 13047438.8 | 8338901.6 | 31764 / 215272 / 212910 | 203 / 179 |
+| 7 | 2026-06-07 | 15 | 4326.1 | 5531455.3 | 9129787.6 | 7519852.5 | 43995 / 211115 / 221701 | 104 / 121 |
+| 8 | 2026-07-19 | 14 | 5876.3 | 7985384.3 | 9707363.0 | 8067489.4 | 88619 / 237203 / 256541 | 112 / 118 |
+| 9 | 2026-07-25 | 14 | 5487.9 | 10014664.4 | 11613118.0 | 5587302.2 | 79814 / 206803 / 87729 | 142 / 87 |
+| 10 | 2026-07-17 | 14 | 5321.3 | 11379378.1 | 12324743.9 | 9316264.3 | 103199 / 177439 / 232419 | 173 / 161 |
+| total | | | | 85769229.5 | 118814570.2 | 93817939.2 | | 1592 / 1646 |
+
+moves per day: nearest idle 159.2, Cover Me 164.6
+Cover Me total lower than both: False; days lower than both: 4 of 10 (needs 7)
+Lift: no lift
+runtime: {"tables_s": 2.790320199999769, "simulation_s": 51.467957199999546, "total_s": 55.50232649999998}
