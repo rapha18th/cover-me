@@ -2,3 +2,4 @@ data/** -text
 packs/** -text
 *.rl binary
 *.parquet binary
+tools/gate_model.py -text
