@@ -8,12 +8,14 @@ Two rows:
     `python tools/cover_prove.py door` (results/door.json, states.s13_out).
 Both rows: frontier-nfa with declined-exhausted=0, 10 timed process runs, median wall under 2,000 ms.
 
-Usage: python tests/ci_smoke.py PATH_TO_RELATE
+Usage: python tests/ci_smoke.py PATH_TO_RELATE [PACK]
+PACK defaults to packs/san-francisco.rl. Every query opens it --read-only; Relate 1.5.0 and 1.6.0 both
+leave the file byte-identical (checked 8 December 2026, results/relate16.json).
 """
 import json, os, subprocess, sys, time
 
 RELATE = sys.argv[1]
-PACK = os.path.join(os.path.dirname(__file__), "..", "packs", "san-francisco.rl")
+PACK = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(__file__), "..", "packs", "san-francisco.rl")
 ENV = dict(os.environ, DO_NOT_TRACK="1")
 # Registered row (PREREGISTERED.md, other Gate 0 facts). Legacy key names; free-flow contour.
 DOOR_ONE = ("MATCH (s:Station:Ready)-[:AT|TICK|SERVES]->{0,82}(z:Zone) WHERE s.id <> 'S13' "

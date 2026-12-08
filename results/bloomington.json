@@ -1,0 +1,83 @@
+{
+ "what": "Bloomington, Indiana: the CI city. Door one at H_door 50 on the pack built from cities/bloomington.yaml.",
+ "label": "Borrowed calibration (DEVIATIONS.md entry 5): San Francisco's A1 fit, a 120.54 s, k 0.8183. No Bloomington run data. Edge zones lose Monroe FPD 25 and Ellettsville 71, which sit just outside the bbox, so edge counts run pessimistic.",
+ "relate": "Relate v1.5.0",
+ "pack_sha256": "9c1b15da43a57f6aeee1e9396b76d0080988d2cb6b0482cfe25476e3310ceda9",
+ "gate": {
+  "pack": "bloomington",
+  "H_door": 50,
+  "rule": {
+   "H_door": 50,
+   "kind": "margin",
+   "flip_H_max": 30
+  },
+  "rule_flip_H_max": 30,
+  "tool": {
+   "gate_check.py": "9a308f291f493dfa5509df431571d6f9821f0719204de548610b62e2f2aa1be7",
+   "gate_model.py": "485be66e476bdff518b97077e5c86dc65c8771cff635ca7de7e6a754efd49f6c"
+  },
+  "no_ballast": {
+   "excess": 0.7961,
+   "flip_H": null,
+   "engages_at_H_door": false,
+   "passes_rule": false
+  },
+  "ballast": {
+   "degree": 1024,
+   "bucket": 10,
+   "excess": 28.8163,
+   "flip_H": 3,
+   "engages_at_H_door": true,
+   "passes_rule": true
+  },
+  "selected": {
+   "ballast": true,
+   "degree": 1024,
+   "flip_H": 3
+  },
+  "passes": true
+ },
+ "build_s": 18.6,
+ "door_one_timing": {
+  "runs": 10,
+  "statement_ms_median": 49.9,
+  "wall_s_median": 0.63,
+  "wall_s_min": 0.545,
+  "wall_s_max": 0.801,
+  "budget_s": 2.0
+ },
+ "expand": "| | | | | | + Expand | 5 | (s:Station:Ready)-[:AT|:TICK|:SERVES*0..50]->(z:Zone), strategy: FrontierNfa [start #0, forward, index-0] [kernel frontier-nfa] [frontier edges=33467 levels=357 endpoints=24677 cells=24677] [frontier-rule budget=0.0000 memo-hits=0 memo-misses=0 representative-proofs=24670 search-proven=0 search-disproven=0 declined-exhausted=0] | 7 | 31 | 49.444 | 49.444 | 33474 | 7 | 33467 | 0 | 0 | 2469/23653 | 0.2x |",
+ "door_one": {
+  "H_door": 50,
+  "excluded": [],
+  "row": {
+   "people_within": 34078,
+   "people_beyond": 65280
+  }
+ },
+ "free_flow_contour": {
+  "hops": 82,
+  "row": {
+   "people_within": 61875,
+   "people_beyond": 37483
+  }
+ },
+ "stations": 7,
+ "zones": 68,
+ "people": 99358,
+ "csv_sha256": {
+  "junction.csv": "21590e339cb8a66d09c8203206c6caab2f6364e208f4e94e1e3b967c3f3f493b",
+  "waypoint.csv": "158c35f601d3221d740afb2126d8c6af418e17b1bcd52d030203db32d8374dd3",
+  "station.csv": "dae1dc58e72be0e4576915679a75b67e2ad3a9323fc88f62fccc6eaea988aa49",
+  "zone.csv": "ee66f59768c1b9c7724dba897ac6f8ca0164932c03fc9c6e6962c2c82226fce0",
+  "tick.csv": "681ef5f38846fc0df27e427d33d20a0628f713153426ed2f8e887dc6dea4db15",
+  "at.csv": "492a68a9c812063cde85a62369a741426ee90a60c505e54bcea4a174ccd0ccd7",
+  "houses.csv": "456e838bdcfe1944eb98a0b6799bf75819067e8ec25269f651c9694f3b77e7d0",
+  "serves.csv": "0788bbff98ff7120797ddbc275988d7005f41ac8cc15d2b6205dcb338663cc29",
+  "seg.csv": "debe3f8c86464f5340108ae38b8e031adf60e3edcdbd2dffb4afe1bc2f7aac53",
+  "snaps.csv": "6e1c18e9ca0bab59ae3b2c22096a3ca9877bb8ff8fa784853c56711374f390a5",
+  "ballast.csv": "695b2f988f738453cd24837864a9d1045a6222ee524853ae98f1ea3a5f371c02",
+  "ballast_sink.csv": "b5faf89e75a3a33c7cc6a52ffe32fc9e9c5e55550950669359ead6610cdea734",
+  "ballast_tick.csv": "7b15337a69f8185491b67a84d3f167cd6170797d0d71d2a9695ed99d16ad321d"
+ }
+}

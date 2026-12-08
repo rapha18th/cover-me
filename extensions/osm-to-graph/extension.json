@@ -1,0 +1,13 @@
+{
+  "kind": "command",
+  "name": "osm-to-graph",
+  "version": "0.1.0",
+  "protocol": "2025-06-18",
+  "flags": [
+    {"kind": "string", "name": "profile", "default": ""},
+    {"kind": "string", "name": "emit-csv", "default": ""}
+  ],
+  "requires-fresh-store": true,
+  "commit": "per-batch",
+  "executable": "osm_to_graph_ext.py"
+}

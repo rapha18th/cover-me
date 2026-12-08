@@ -1,0 +1,290 @@
+{
+ "relate": "Relate v1.5.0",
+ "store": "~/ext_test/sf_ext.rl",
+ "pack": "packs/san-francisco.rl",
+ "pack_sha256": "093f2f2fe6375037e47ed5b99834c370b08e9e622523e6d8c2e892137de5154b",
+ "compare": {
+  "labels": {
+   "match": true,
+   "store": [
+    {
+     "l": "Ballast",
+     "c": 1
+    },
+    {
+     "l": "BallastSink",
+     "c": 1024
+    },
+    {
+     "l": "Junction",
+     "c": 25850
+    },
+    {
+     "l": "Ready",
+     "c": 45
+    },
+    {
+     "l": "Station",
+     "c": 45
+    },
+    {
+     "l": "Waypoint",
+     "c": 81707
+    },
+    {
+     "l": "Zone",
+     "c": 676
+    }
+   ],
+   "pack": [
+    {
+     "l": "Ballast",
+     "c": 1
+    },
+    {
+     "l": "BallastSink",
+     "c": 1024
+    },
+    {
+     "l": "Junction",
+     "c": 25850
+    },
+    {
+     "l": "Ready",
+     "c": 45
+    },
+    {
+     "l": "Station",
+     "c": 45
+    },
+    {
+     "l": "Waypoint",
+     "c": 81707
+    },
+    {
+     "l": "Zone",
+     "c": 676
+    }
+   ]
+  },
+  "rel_types": {
+   "match": true,
+   "store": [
+    {
+     "t": "AT",
+     "c": 45
+    },
+    {
+     "t": "HOUSES",
+     "c": 45
+    },
+    {
+     "t": "SERVES",
+     "c": 676
+    },
+    {
+     "t": "TICK",
+     "c": 140951
+    }
+   ],
+   "pack": [
+    {
+     "t": "AT",
+     "c": 45
+    },
+    {
+     "t": "HOUSES",
+     "c": 45
+    },
+    {
+     "t": "SERVES",
+     "c": 676
+    },
+    {
+     "t": "TICK",
+     "c": 140951
+    }
+   ]
+  },
+  "tick_named": {
+   "match": true,
+   "store": [
+    {
+     "c": 104848
+    }
+   ],
+   "pack": [
+    {
+     "c": 104848
+    }
+   ]
+  },
+  "tick_way_sum": {
+   "match": true,
+   "store": [
+    {
+     "c": 55654118457943
+    }
+   ],
+   "pack": [
+    {
+     "c": 55654118457943
+    }
+   ]
+  },
+  "pop": {
+   "match": true,
+   "store": [
+    {
+     "c": 873965
+    }
+   ],
+   "pack": [
+    {
+     "c": 873965
+    }
+   ]
+  },
+  "junction_latlon": {
+   "match": true,
+   "store": [
+    {
+     "lat": 976051.198021698,
+     "lon": -3164923.656379402,
+     "osmid": 94986044089433
+    }
+   ],
+   "pack": [
+    {
+     "lat": 976051.198021698,
+     "lon": -3164923.656379402,
+     "osmid": 94986044089433
+    }
+   ]
+  },
+  "indexes": {
+   "match": true,
+   "store": 10,
+   "pack": 10
+  },
+  "constraints": {
+   "match": true,
+   "store": 53,
+   "pack": 53
+  },
+  "graph_type": {
+   "match": true,
+   "store": [
+    {
+     "specification": "{\n  (:`Ballast` => {`id` :: STRING NOT NULL}),\n  (:`BallastSink` => {`id` :: STRING NOT NULL}),\n  (:`Junction` => {`id` :: STRING NOT NULL, `lat` :: FLOAT NOT NULL, `loc` :: POINT NOT NULL, `lon` :: FLOAT NOT NULL, `osmid` :: INTEGER NOT NULL}),\n  (:`Station` => {`id` :: STRING NOT NULL, `lat` :: FLOAT NOT NULL, `loc` :: POINT NOT NULL, `lon` :: FLOAT NOT NULL, `name` :: STRING NOT NULL, `snap_m` :: FLOAT NOT NULL}),\n  (:`Waypoint` => {`id` :: STRING NOT NULL, `lat` :: FLOAT NOT NULL, `lon` :: FLOAT NOT NULL}),\n  (:`Zone` => {`id` :: STRING NOT NULL, `lat` :: FLOAT NOT NULL, `loc` :: POINT NOT NULL, `lon` :: FLOAT NOT NULL, `pop` :: INTEGER NOT NULL, `snap_m` :: FLOAT NOT NULL}),\n  (:`Station` =>)-[:`AT` =>]->(:`Junction` =>),\n  (:`Junction` =>)-[:`HOUSES` =>]->(:`Station` =>),\n  (:`Junction` =>)-[:`SERVES` =>]->(:`Zone` =>),\n  ()-[:`TICK` => {`highway` :: STRING, `name` :: STRING, `way` :: INTEGER}]->()\n}"
+    }
+   ],
+   "pack": [
+    {
+     "specification": "{\n  (:`Ballast` => {`id` :: STRING NOT NULL}),\n  (:`BallastSink` => {`id` :: STRING NOT NULL}),\n  (:`Junction` => {`id` :: STRING NOT NULL, `lat` :: FLOAT NOT NULL, `loc` :: POINT NOT NULL, `lon` :: FLOAT NOT NULL, `osmid` :: INTEGER NOT NULL}),\n  (:`Station` => {`id` :: STRING NOT NULL, `lat` :: FLOAT NOT NULL, `loc` :: POINT NOT NULL, `lon` :: FLOAT NOT NULL, `name` :: STRING NOT NULL, `snap_m` :: FLOAT NOT NULL}),\n  (:`Waypoint` => {`id` :: STRING NOT NULL, `lat` :: FLOAT NOT NULL, `lon` :: FLOAT NOT NULL}),\n  (:`Zone` => {`id` :: STRING NOT NULL, `lat` :: FLOAT NOT NULL, `loc` :: POINT NOT NULL, `lon` :: FLOAT NOT NULL, `pop` :: INTEGER NOT NULL, `snap_m` :: FLOAT NOT NULL}),\n  (:`Station` =>)-[:`AT` =>]->(:`Junction` =>),\n  (:`Junction` =>)-[:`HOUSES` =>]->(:`Station` =>),\n  (:`Junction` =>)-[:`SERVES` =>]->(:`Zone` =>),\n  ()-[:`TICK` => {`highway` :: STRING, `name` :: STRING, `way` :: INTEGER}]->()\n}"
+    }
+   ]
+  }
+ },
+ "door_one": {
+  "all_ready": {
+   "H_door": 50,
+   "excluded": [
+    "S49"
+   ],
+   "store": {
+    "people_within": 810955,
+    "people_beyond": 63010
+   },
+   "pack": {
+    "people_within": 810955,
+    "people_beyond": 63010
+   },
+   "match": true,
+   "store_kernel_ok": true,
+   "pack_kernel_ok": true,
+   "store_ms": 306.55449,
+   "pack_ms": 254.543844
+  },
+  "s13_out": {
+   "H_door": 50,
+   "excluded": [
+    "S13",
+    "S49"
+   ],
+   "store": {
+    "people_within": 810683,
+    "people_beyond": 63282
+   },
+   "pack": {
+    "people_within": 810683,
+    "people_beyond": 63282
+   },
+   "match": true,
+   "store_kernel_ok": true,
+   "pack_kernel_ok": true,
+   "store_ms": 228.332723,
+   "pack_ms": 220.708806
+  },
+  "s13_s43_out": {
+   "H_door": 50,
+   "excluded": [
+    "S13",
+    "S43",
+    "S49"
+   ],
+   "store": {
+    "people_within": 776166,
+    "people_beyond": 97799
+   },
+   "pack": {
+    "people_within": 776166,
+    "people_beyond": 97799
+   },
+   "match": true,
+   "store_kernel_ok": true,
+   "pack_kernel_ok": true,
+   "store_ms": 216.848643,
+   "pack_ms": 212.309039
+  }
+ },
+ "csv_vs_results_door_json": {
+  "match": true,
+  "files": [
+   "at.csv",
+   "junction.csv",
+   "seg.csv",
+   "serves.csv",
+   "station.csv",
+   "tick.csv",
+   "zone.csv"
+  ]
+ },
+ "extension_run": {
+  "tool": "osm-to-graph 0.1.0",
+  "host": {
+   "name": "relate",
+   "version": "1.5.0"
+  },
+  "write_calls": 263,
+  "rows_per_call": 1000,
+  "nodes": {
+   "junction.csv": 25850,
+   "waypoint.csv": 81707,
+   "station.csv": 45,
+   "zone.csv": 676,
+   "ballast.csv": 1,
+   "ballast_sink.csv": 1024
+  },
+  "relationships": {
+   "tick.csv": 139927,
+   "at.csv": 45,
+   "houses.csv": 45,
+   "serves.csv": 676,
+   "ballast_tick.csv": 1024
+  },
+  "build_s": 26.4,
+  "self_check_ok": true
+ },
+ "ok": true
+}

@@ -1,0 +1,95 @@
+# Cover Me city profile: Bloomington, Indiana. The CI city (Gate 3): small, every source file in the repo,
+# rebuilt from this profile by tools/osm_to_graph.py on every CI job.
+# Subset YAML read by tools/osm_to_graph.py without PyYAML (see cities/sf.yaml). Paths are relative to the repo root.
+
+name: Bloomington, Indiana
+slug: bloomington
+
+# South, west, north, east. US Census TIGERweb extent of the place "Bloomington city" (GEOID 1805860),
+# 39.121349, -86.591871, 39.221370, -86.471162, rounded outward to 3 decimals.
+bbox: "39.121,-86.592,39.222,-86.471"
+
+osm:
+  overpass_url: https://overpass-api.de/api/interpreter
+  # The San Francisco query, unchanged. Fetched once on 8 December 2026 by Kaggle kernel
+  # thetraveller/bloomington-ci-city-fetch (overpass-api.de, osm_base 2026-12-08T16:08:55Z):
+  # 53,481 nodes, 8,468 ways, 7,791,173 bytes. OpenStreetMap data, ODbL 1.0.
+  query_template: |
+    [out:json][timeout:180];(way["highway"~"^({classes})$"]["access"!~"^(private|no)$"]["area"!="yes"]({bbox}););(._;>;);out body;
+  extract: data/bloomington/osm/bloomington_overpass.json
+  extract_sha256: e76b378c91a15d86c68f319024152395ec2998e68cca707b0a5ae7fa0cb4f321
+
+highway:
+  classes: [motorway, motorway_link, trunk, trunk_link, primary, primary_link, secondary, secondary_link, tertiary, tertiary_link, unclassified, residential, living_street, service]
+  access_drop: [private, "no"]
+  area_drop: ["yes"]
+  keep_motor_vehicle_no_private: true
+
+# San Francisco's table, unchanged.
+DEFAULT_MPH:
+  motorway: 55
+  motorway_link: 30
+  trunk: 40
+  trunk_link: 25
+  primary: 30
+  primary_link: 25
+  secondary: 25
+  secondary_link: 25
+  tertiary: 25
+  tertiary_link: 25
+  unclassified: 25
+  residential: 25
+  living_street: 10
+  service: 15
+
+tick_s: 3
+
+hop:
+  rule: "n = max(1, floor(secs/tick + u))"
+  hash: "u = int(md5('%d:%d:%d' % (way, min(a,b), max(a,b))).hexdigest()[:8], 16) / 2^32"
+  contraction: false
+
+snap:
+  rule: largest_scc_surface
+  exclude_only_classes: [motorway, motorway_link, trunk, trunk_link]
+
+stations:
+  # City of Bloomington open data, "Fire Stations" (data.bloomington.in.gov, dataset ti99-e97f), maintained by
+  # the Bloomington GIS department; licence Open Data Commons PDDL 1.0 (data.gov record 9de59fdf).
+  # Raw export: data/bloomington/fire_stations_source.csv (sha256 5ff5359cbd2f8a18f3a52b5f03caa0d3d398a8534f398912603fd1e941c03d83).
+  # stations.csv keeps the 15 numbered stations of all agencies in Monroe County; "Future Washington Township
+  # Fire Station" has no number and is not built. The bbox keeps 7: Bloomington 1 to 5, Monroe FPD 22, Ellettsville 81.
+  # Monroe FPD 25 (39.2238 N) and Ellettsville 71 (-86.6017) sit just outside the bbox, so zones near the edge
+  # lose them and edge counts run pessimistic. "Bloomnigton" in 5 source rows is the source's spelling, kept as is.
+  file: data/bloomington/stations.csv
+  sha256: 7c524c3a89fa9e9c332d5b69ce9961d4c675a523da7e7e90efd08c25b0a4d662
+  id_prefix: S
+
+population:
+  # US Census Bureau, 2020 Census centers of population by block group, Indiana (public domain):
+  # https://www2.census.gov/geo/docs/reference/cenpop2020/blkgrp/CenPop2020_Mean_BG18.txt
+  kind: census_cenpop_bg
+  file: data/bloomington/cenpop_bg18.txt
+  sha256: 837f23a13730ddb8a82ccb4a69d83922d317c0a69e5ecd7fca43116277f23a0d
+  statefp: "18"
+  countyfp: "105"
+
+door_one:
+  # Borrowed calibration (DEVIATIONS.md entry 5): Bloomington has no engine runs in this repo, so it takes
+  # San Francisco's A1 fit (results/A1_fit.json: a 120.54 s, k 0.8183). Band ±106 s, Claim T's band_s
+  # (results/T_heldout.json, 106.03 s), as DEVIATIONS.md entry 5 directs.
+  # H_TICK = floor((240 - 120.54) / (0.8183 x 3)) = 48, H_door = 50.
+  # The pale free-flow line sits at 240 / 3 = 80 TICK hops, "4 minutes of free-flow driving".
+  H: 50
+  calibration: borrowed
+  excluded_station: none
+
+fan:
+  H2: 122
+
+ballast:
+  on: true
+  sinks: 1024
+
+output:
+  pack: packs/bloomington.rl

@@ -1,0 +1,18 @@
+{
+  "what": "Door-one walks by bound on one Windows laptop under load, frontier (auto) against the forced walker. Transcribed from docs/PROFILE.md, Results by bound; raw evidence work/g1/profile/bench_raw.log. Local timings decide nothing.",
+  "relate": "1.5.0",
+  "timeout_s": 60,
+  "runs_per_row": 3,
+  "rows": [
+    {"H": 10, "engine": "auto", "kernel": "frontier-nfa", "finished": 3},
+    {"H": 10, "engine": "walk", "kernel": "walker", "finished": 3},
+    {"H": 20, "engine": "auto", "kernel": "frontier-nfa", "finished": 3},
+    {"H": 20, "engine": "walk", "kernel": "walker", "finished": 3},
+    {"H": 40, "engine": "auto", "kernel": "frontier-nfa", "finished": 3},
+    {"H": 40, "engine": "walk", "kernel": null, "finished": 0},
+    {"H": 60, "engine": "auto", "kernel": "frontier-nfa", "finished": 3},
+    {"H": 60, "engine": "walk", "kernel": null, "finished": 0},
+    {"H": 82, "engine": "auto", "kernel": "frontier-nfa", "finished": 3},
+    {"H": 82, "engine": "walk", "kernel": null, "finished": 0}
+  ]
+}

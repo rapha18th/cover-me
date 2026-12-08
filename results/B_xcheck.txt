@@ -1,0 +1,13 @@
+Claim B rehearsal cross-check, 8 December 2026. SIMULATION. Fit months only.
+Second implementation: NaiveB (tests/test_prove_b.py) with hop tables rebuilt by scipy on TICK
+alone and busy intervals rebuilt with pandas tz_localize. Compared with results/B_rehearsal.json.
+Fields: uncovered person-ns, peak U, moves.
+
+2025-11-02 no_move_up   MATCH (465349183000000000, 98439, 0)
+2025-11-02 nearest_idle MATCH (453867347476684805, 176497, 94)
+2025-11-02 cover_me     MATCH (301839107819414906, 133840, 76)
+2026-01-31 no_move_up   MATCH (310852341000000000, 64428, 0)
+2026-01-31 nearest_idle MATCH (703907857673094501, 278025, 176)
+2026-01-31 cover_me     MATCH (429771230087658490, 221439, 112)
+
+Rerun: COVER_B_XCHECK=1 [COVER_B_XCHECK_DAY=2026-01-31] python -m unittest tests.test_prove_b.PackCrossCheck -v

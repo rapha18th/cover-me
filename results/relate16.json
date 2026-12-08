@@ -1,0 +1,340 @@
+{
+ "what": "Relate 1.5.0 against 1.6.0 on clones of packs/san-francisco.rl (sha256 093f2f2f...5154b), Windows 11 laptop, one relate process at a time, 8 December 2026.",
+ "binaries": {
+  "1.5.0": "tools/bin/relate.exe (sha256 0d4780e2...f2bc8a)",
+  "1.6.0": "tools/bin16/relate.exe (sha256 1c0d6603...5bf41d19)"
+ },
+ "pack_unchanged_by_read_only_open": true,
+ "rows": {
+  "door50": {
+   "statement": "door one, H_door 50, S13 and S49 out",
+   "1.5.0": {
+    "row": {
+     "people_within": 810683,
+     "people_beyond": 63282
+    },
+    "kernel": "frontier-nfa",
+    "declined_exhausted_0": true,
+    "frontier": {
+     "edges": 181716,
+     "levels": 2193,
+     "endpoints": 140102,
+     "representative_proofs": 140059
+    },
+    "timed5": {
+     "statement_ms_median": 239.5,
+     "wall_s_median": 0.897
+    }
+   },
+   "1.6.0": {
+    "row": {
+     "people_within": 810683,
+     "people_beyond": 63282
+    },
+    "kernel": "frontier-nfa",
+    "declined_exhausted_0": true,
+    "frontier": {
+     "edges": 178957,
+     "levels": 51,
+     "endpoints": 140102,
+     "representative_proofs": 0
+    },
+    "timed5": {
+     "statement_ms_median": 136.4,
+     "wall_s_median": 0.976
+    }
+   },
+   "identical_answer": true
+  },
+  "row82": {
+   "statement": "registered 82-hop row, S13 out",
+   "1.5.0": {
+    "row": {
+     "people_within_4_min": 872417,
+     "people_beyond_4_min": 1548
+    },
+    "kernel": "frontier-nfa",
+    "declined_exhausted_0": true,
+    "frontier": {
+     "edges": 561196,
+     "levels": 3652,
+     "endpoints": 429243,
+     "representative_proofs": 429199
+    },
+    "timed5": {
+     "statement_ms_median": 1022.2,
+     "wall_s_median": 1.702
+    }
+   },
+   "1.6.0": {
+    "row": {
+     "people_within_4_min": 872417,
+     "people_beyond_4_min": 1548
+    },
+    "kernel": "frontier-nfa",
+    "declined_exhausted_0": true,
+    "frontier": {
+     "edges": 541102,
+     "levels": 83,
+     "endpoints": 429243,
+     "representative_proofs": 0
+    },
+    "timed5": {
+     "statement_ms_median": 385.1,
+     "wall_s_median": 1.237
+    }
+   },
+   "identical_answer": true
+  },
+  "row82_all_ready": {
+   "statement": "82 hops, S49 out (all engine stations ready)",
+   "1.5.0": {
+    "row": {
+     "people_within": 872417,
+     "people_beyond": 1548
+    },
+    "kernel": "frontier-nfa",
+    "declined_exhausted_0": true,
+    "frontier": {
+     "edges": 554576,
+     "levels": 3652,
+     "endpoints": 424195,
+     "representative_proofs": 424151
+    },
+    "timed5": {
+     "statement_ms_median": 1003.8,
+     "wall_s_median": 1.7
+    }
+   },
+   "1.6.0": {
+    "row": {
+     "people_within": 872417,
+     "people_beyond": 1548
+    },
+    "kernel": "frontier-nfa",
+    "declined_exhausted_0": true,
+    "frontier": {
+     "edges": 535078,
+     "levels": 83,
+     "endpoints": 424195,
+     "representative_proofs": 0
+    },
+    "timed5": {
+     "statement_ms_median": 370.9,
+     "wall_s_median": 1.208
+    }
+   },
+   "identical_answer": true
+  },
+  "noballast_door50": {
+   "statement": "door one, H_door 50, on work/g0/v4/v4sf3_noballast (copy)",
+   "1.5.0": {
+    "error": "Error: query timed out after 120s",
+    "wall_s": 120.772
+   },
+   "1.6.0": {
+    "row": {
+     "people_within": 810683,
+     "people_beyond": 63282
+    },
+    "kernel": "frontier-nfa",
+    "declined_exhausted_0": true,
+    "frontier": {
+     "edges": 178957,
+     "levels": 51,
+     "endpoints": 140102,
+     "representative_proofs": 0
+    },
+    "statement_ms": 148.4
+   }
+  },
+  "noballast_row82": {
+   "statement": "82-hop row on the no-ballast store (copy)",
+   "1.5.0": {
+    "error": "Error: query timed out after 120s",
+    "wall_s": 121.123
+   },
+   "1.6.0": {
+    "row": {
+     "people_within_4_min": 872417,
+     "people_beyond_4_min": 1548
+    },
+    "kernel": "frontier-nfa",
+    "declined_exhausted_0": true,
+    "frontier": {
+     "edges": 541102,
+     "levels": 83,
+     "endpoints": 429243,
+     "representative_proofs": 0
+    },
+    "statement_ms": 382.4
+   }
+  }
+ },
+ "cut": {
+  "how": "S_CUT from tools/cover.py (Silver Avenue bridge, OSM ways 596914982 and 681479541), then door one (q_door, S49 out) with PROFILE. The relate CLI has no explicit transaction (BEGIN is a parse error), so the cut ran as a committed write on a throwaway clone. The rollback leg needs the live server and was not run on 1.6.0.",
+  "1.5.0": {
+   "way_tick_hops": 4,
+   "closed_written": 4,
+   "before_beyond": 63010,
+   "after_beyond": 66376,
+   "pushed": 3366,
+   "new_zones": [
+    "Z060750230011",
+    "Z060750230012"
+   ],
+   "after_kernel_ok": true,
+   "closed_count_after": 4
+  },
+  "1.6.0": {
+   "way_tick_hops": 4,
+   "closed_written": 4,
+   "before_beyond": 63010,
+   "after_beyond": 66376,
+   "pushed": 3366,
+   "new_zones": [
+    "Z060750230011",
+    "Z060750230012"
+   ],
+   "after_kernel_ok": true,
+   "closed_count_after": 4
+  },
+  "identical": true
+ },
+ "cascade": {
+  "how": "On a throwaway clone: the live graph type, the REACHES fan at 82 hops and the BACKFILLS fan at 122 (statements from tools/cover.py setup_live), S3 made a hole by removing :Ready, no Unit nodes. Then Q_CASCADE for S3 at 48 TICK hops, top 3, under PROFILE. A static-pack check of the statement, not the live evening.",
+  "1.5.0": {
+   "reaches": {
+    "n": 3555,
+    "mx": 80
+   },
+   "backfills": {
+    "n": 466,
+    "mn": 17,
+    "mx": 120
+   },
+   "holes": [
+    {
+     "hole": "S3",
+     "size": 6290
+    }
+   ],
+   "top3": [
+    {
+     "chain": [
+      "S3",
+      "S41"
+     ],
+     "score": 6290,
+     "gain": 6290,
+     "loss": 0,
+     "legs": [
+      35
+     ]
+    },
+    {
+     "chain": [
+      "S3",
+      "S38"
+     ],
+     "score": 6290,
+     "gain": 6290,
+     "loss": 0,
+     "legs": [
+      37
+     ]
+    },
+    {
+     "chain": [
+      "S3",
+      "S5"
+     ],
+     "score": 6290,
+     "gain": 6290,
+     "loss": 0,
+     "legs": [
+      55
+     ]
+    }
+   ],
+   "kernel": "walker, frontier-declined full-enumeration",
+   "statement_ms": 307.3
+  },
+  "1.6.0": {
+   "reaches": {
+    "n": 3555,
+    "mx": 80
+   },
+   "backfills": {
+    "n": 466,
+    "mn": 17,
+    "mx": 120
+   },
+   "holes": [
+    {
+     "hole": "S3",
+     "size": 6290
+    }
+   ],
+   "top3": [
+    {
+     "chain": [
+      "S3",
+      "S41"
+     ],
+     "score": 6290,
+     "gain": 6290,
+     "loss": 0,
+     "legs": [
+      35
+     ]
+    },
+    {
+     "chain": [
+      "S3",
+      "S38"
+     ],
+     "score": 6290,
+     "gain": 6290,
+     "loss": 0,
+     "legs": [
+      37
+     ]
+    },
+    {
+     "chain": [
+      "S3",
+      "S5"
+     ],
+     "score": 6290,
+     "gain": 6290,
+     "loss": 0,
+     "legs": [
+      55
+     ]
+    }
+   ],
+   "kernel": "walker, frontier-declined full-enumeration",
+   "statement_ms": 334.4
+  },
+  "identical_rows": true
+ },
+ "bloomington": {
+  "door_one_H50": {
+   "people_within": 34078,
+   "people_beyond": 65280
+  },
+  "same_on_both": true,
+  "csv_hashes_same_on_both": true,
+  "see": "results/bloomington.json"
+ },
+ "findings": [
+  "Every answer is identical on 1.5.0 and 1.6.0: door one 63,282 beyond, the 82-hop row 872,417 within and 1,548 beyond, the cut, the REACHES and BACKFILLS fans, and the cascade top 3.",
+  "Both versions run door one and the 82-hop row on [kernel frontier-nfa] with declined-exhausted=0 on the ballast pack.",
+  "1.6.0 reports frontier levels equal to the hop bound plus one (51, 83) and representative-proofs=0. 1.5.0 reports 2,193 and 3,652 levels with a representative proof per endpoint.",
+  "Without ballast, 1.5.0 does not finish door one or the 82-hop row inside 120 s. 1.6.0 runs both on the frontier kernel without ballast, with the same rows, in about 150 ms and 380 ms of statement time.",
+  "1.6.0 statement time: door one median 136 ms against 239 ms on 1.5.0; the 82-hop row 385 ms against 1,022 ms. Process wall time is dominated by start-up, about 0.8 s on this laptop.",
+  "The cascade's variable-length BACKFILLS pattern runs on the walker kernel on both versions (frontier-declined full-enumeration), as before.",
+  "The ballast stays in the pack: Cover Me is registered on 1.5.0, where it is required."
+ ]
+}

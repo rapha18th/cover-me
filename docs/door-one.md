@@ -1,6 +1,6 @@
 # Door one
 
-Every figure here comes from `python tools/cover_prove.py door`, which writes `results/door.json`, and from `results/A1_fit.json` and `results/A1_heldout.json`. `tests/test_readme_numbers.py` fails on any number it cannot find there. The move from 80 to 48 hops is a post-registration change, logged in `DEVIATIONS.md`, entry 1.
+Every figure here comes from `python tools/cover_prove.py door`, which writes `results/door.json`, and from `results/A1_fit.json` and `results/A1_heldout.json`. `tests/test_readme_numbers.py` fails on any number it cannot find there. The move from 80 to 48 hops is a post-registration change, set on fit months and logged in `DEVIATIONS.md`, entry 1.
 
 ## Headline
 
@@ -30,6 +30,6 @@ Fitted travel is 238.4 s at 48 hops and 240.8 s at 49. It crosses 240 s at 48.66
 
 - H_TICK = floor((240 - a) / (k x tick_s)). H_door = H_TICK + 2, for the AT and SERVES hops.
 - With engine runs, a and k are fitted by the A1 method.
-- With no incident data, the city borrows San Francisco's a and k, labelled "borrowed calibration", with Claim T's band ("band pending" until T reports).
+- With no incident data, the city borrows San Francisco's a and k, labelled "borrowed calibration", with Claim T's band of ±106 s per run (`results/T_heldout.json`, `band_s`).
 - Every city draws a pale 240 / tick_s hop line: "4 minutes of free-flow driving".
 - Gate: the cost-gate replica must place the frontier flip at flip_H <= H_door - 20. Below H_door 24, a live `PROFILE` replaces that margin: door one must run on `[kernel frontier-nfa]` with declined-exhausted = 0 (`tools/gate_check.py`).

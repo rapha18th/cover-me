@@ -86,3 +86,37 @@ Changes made after `PREREGISTERED.md` was committed, newest last. Each entry is 
 - **Reason.** Entry 5 says a city with engine runs uses its own a and k. Entry 10 had left the choice open. Neon's Gate 2 audit asked for it to be closed.
 - **Effect on claims.** None. Claim T uses hops and the fitted models only, and its held-out result was committed before this change (a7d26d3). The gate check passes at H_door 77 with 1,024 ballast rels (`work/g2/london/gate/out/london_gate.json`).
 - **L0.** `python tools/prove_t.py --rules-only` prints the L0 counts from `data/london/london_pack_summary.json` (fit 50,993, held 28,268). The output is saved as `results/T_rules.txt`. `results/T_heldout.json` is unchanged.
+
+## 13. Claim B tool, silent points and rehearsal (8 December 2026)
+
+- **Tool.** `tools/prove_b.py` implements Claim B. Hop tables come from the pack CSVs by breadth-first search: REACHES over AT, TICK and SERVES, BACKFILLS over AT, TICK and HOUSES, both to 122 hops. The tool refuses unless REACHES has 7,876 rows with ticks 0 to 120 and BACKFILLS has 466 rows with ticks 17 to 120. 438 BACKFILLS rows join two engine stations.
+- **Silent points, fixed before any held-out row.**
+  1. Day bounds are local midnights in `America/Los_Angeles`. 2025-11-02 lasts 25 hours.
+  2. Transit is round((a + k x 3 x ticks) x 1e9) ns.
+  3. Transit arrivals at an instant apply before that instant's availables and dispatches. A policy acting at that instant sees the arrived unit as ready.
+  4. A chain's transit seconds are moves x a + k x 3 x total ticks.
+  5. Peak U(s) is the maximum over the states held during [00:00, 24:00).
+  6. A unit's home is the regex station of its `unit_id`.
+- **Rehearsal.** Fit months only, top 10 fit-month days, a and k from `results/A1_fit.json`. The registered rule scored no lift. Cover Me's total was lower than nearest idle and higher than no move-up. Cover Me was lower than both baselines on 4 of 10 days. This was recorded before the held-out run (`results/B_rehearsal.json`). A second implementation matched two rehearsal days exactly (`results/B_xcheck.txt`).
+- **No rule changes.**
+
+## 14. The Windows extension header keeps the exit code (8 December 2026)
+
+- **Change.** The Gate 3 brief fixed the first line of `extensions/osm-to-graph/windows/osm_to_graph_ext.cmd` as `@python -x -u "%~f0" %* & exit /b`. The shipped line is `@python -x -u "%~f0" %* & call exit /b %%^errorlevel%%`.
+- **Reason.** Relate spawns a `.cmd` through `cmd /c`. Under `cmd /c` the brief's line exited 0 when Python exited 3, so `relate run` reported a refused build as a success. The new line exited 3 for Python's 3 and 0 for Python's 0, and `relate run` then exited 1 on a refusal.
+- **What stays.** The Python body is `osm_to_graph_ext.py` byte for byte (`extensions/osm-to-graph/build_cmd.py --check`). No claim, rule or figure changes.
+
+## 15. Claim B one-shot requires a clean tree (8 December 2026)
+
+- **Change.** `tools/prove_b.py --final-heldout-once` refuses before its marker if `git status --porcelain` shows any uncommitted change under tools, tests, data, results, cities, packs, PREREGISTERED.md or DEVIATIONS.md. The freeze commit it records then holds exactly the code that ran.
+- **Reason.** The Gate 3 skeptic (fix B1) noted that the run recorded HEAD while other edits were in progress. No Claim B rule changes.
+
+## 16. CI, the build gate and the CI city (8 December 2026)
+
+1. `tools/osm_to_graph.py` gates every build with `tools/gate_check.py` at the profile's H_door (50 for San Francisco and Bloomington). Below H_door 24 the gate is a live PROFILE of door one on the built pack. The pinned `tools/gate_check_pack.py` is fixed at H_door 82. It stays in the repo and the build no longer calls it.
+2. CI runs on Relate 1.5.0 and 1.6.0. The registration stays on 1.5.0. On 1.6.0 every answer matches and door one engages the frontier without ballast (`results/relate16.json`). The ballast stays in every pack.
+3. CI builds Bloomington, Indiana, from `cities/bloomington.yaml` on every job and checks its CSV hashes and door one against `results/bloomington.json`. Bloomington borrows San Francisco's calibration (entry 5). Its figures carry no claim.
+
+## 17. Correction to entry 11 (8 December 2026)
+
+- Entry 11 says door one at H_door 50 passed on all three OS in CI run 48079710314. That is inaccurate for Windows. The Windows job stopped at the 82-hop assertion, so door one there had one check run and no 10-run median. Ubuntu and macOS ran both rows, with door one medians of 0.53 s and 0.43 s (`results/ci.json`).

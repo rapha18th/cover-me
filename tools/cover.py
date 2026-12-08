@@ -8,6 +8,7 @@
   python tools/cover.py race      two dispatchers move the same unit; one gets the retryable conflict
   python tools/cover.py cut       close a way inside a managed transaction, re-walk, roll back
   python tools/cover.py door      door one on packs/san-francisco.rl, read-only
+  python tools/cover.py prove     every README figure with its source, from committed results
 
 cascade, move, race and cut talk to the writer and follower that `watch` started (ports 7474 and
 7475). docs/live-loop.md explains every number. Every process sets DO_NOT_TRACK=1.
@@ -1402,6 +1403,183 @@ def cmd_report(a):
     return 0
 
 
+# ---------------------------------------------------------------- prove
+# Source expressions: JSON paths into committed files, or short computations over them. The same text
+# sits in tests/test_readme_numbers.py, which checks that prove prints every README source with its value.
+ENG13 = "door['headline']['engines']['first_out']"
+ENG43 = "door['headline']['engines']['second_out']"
+S49 = "int(door['states']['all_ready']['no_engine_excluded'][0][1:])"
+H = "door['rule']['H_TICK']"
+H1 = "door['rule']['H_TICK'] + 1"
+CAL = "door['calibration']"
+A1P = "A1['evaluation']['predictors']"
+A1D = "A1['evaluation']['paired_mae_differences']"
+A2M = "A2['evaluation']['metrics']"
+A2B = "A2['evaluation']['bootstrap']"
+TP = "T['populations']['primary']['evaluation']"
+TS = "T['populations']['secondary_rounded']['evaluation']"
+TF = "Tfit['fits']['primary']"
+MONTHS = "[m for m in audit['incident']['rows_per_month_DateOfCall'] if '2025-09' <= m <= '2026-08']"
+REDACT = ("[audit['incident']['nulls_per_column_per_month']['Easting_m'][m]['NULL'] / "
+          "audit['incident']['rows_per_month_DateOfCall'][m] for m in " + MONTHS + "]")
+
+# README figures: (label, source). tests/test_readme_numbers.py binds each README figure to one of these.
+PROVE_SOURCES = {
+    "engine out on a call": ENG13,
+    "door one, Engine 13 out": "door['headline']['s13_out']",
+    "door one TICK hops": H,
+    "first TICK hop past 240 s": H1,
+    "fit-month runs": CAL + "['n']",
+    "a (s)": CAL + "['a_s']",
+    "k": CAL + "['k']",
+    "R2, fit months": CAL + "['r2']",
+    "in 10 within 240 s at the line": "door['fit_months']['logistic']['in_10_at_H_TICK']",
+    "band low, people beyond": "door['band']['people_beyond_low']",
+    "band high, people beyond": "door['band']['people_beyond_high']",
+    "frontier edges, Engine 13 out": "int(re.search(r'frontier edges=(\\d+)', door['states']['s13_out']['expand']).group(1))",
+    "statement ms, Engine 13 out": "door['states']['s13_out']['statement_ms']",
+    "walker first timeout, hops": "min(r['H'] for r in profile['rows'] if r['engine'] == 'walk' and r['finished'] == 0)",
+    "bare-pack flip, hops": "pack['gate']['no_ballast']['flip_H']",
+    "ballast degree": "pack['gate']['selected']['degree']",
+    "ballast flip, hops": "pack['gate']['selected']['flip_H']",
+    "pale line H_door": "door['pale_line']['H_door']",
+    "REACHES rows": "live['watch'][0]['setup']['reaches']['rows']",
+    "BACKFILLS rows": "live['watch'][0]['setup']['backfills']['rows']",
+    "cut pushed": "live['loop'][6]['pushed']",
+    "A1 n": "A1['evaluation']['n']",
+    "A1 map MAE": A1P + "['map']['mae_s']",
+    "A1 map MAE CI low": A1P + "['map']['mae_ci95'][0]",
+    "A1 map MAE CI high": A1P + "['map']['mae_ci95'][1]",
+    "A1 free-flow MAE": A1P + "['free_flow']['mae_s']",
+    "A1 ISO/RAND MAE": A1P + "['iso_rand']['mae_s']",
+    "A1 map minus free-flow": A1D + "['map_minus_free_flow']['point_s']",
+    "A1 map minus ISO/RAND": A1D + "['map_minus_iso_rand']['point_s']",
+    "A1 R2": "A1fit['residuals_fit_months']['r2']",
+    "A1 a": "A1['evaluation']['a']",
+    "A1 map within-240": A1P + "['map']['within_240_accuracy']",
+    "A1 free-flow within-240": A1P + "['free_flow']['within_240_accuracy']",
+    "A1 ISO/RAND within-240": A1P + "['iso_rand']['within_240_accuracy']",
+    "A2 n": "A2['evaluation']['n']",
+    "A2 recall gain, points": "100 * (" + A2M + "['live']['recall'] - " + A2M + "['static']['recall'])",
+    "A2 late arrivals caught": A2M + "['live']['true_positives'] - " + A2M + "['static']['true_positives']",
+    "A2 precision change, points": "100 * (" + A2M + "['live']['precision'] - " + A2M + "['static']['precision'])",
+    "A2 added flags": A2M + "['live']['flagged'] - " + A2M + "['static']['flagged']",
+    "A2 added false alarms": "(" + A2M + "['live']['flagged'] - " + A2M + "['static']['flagged']) - (" + A2M
+                             + "['live']['true_positives'] - " + A2M + "['static']['true_positives'])",
+    "A2 precision on added flags": "(" + A2M + "['live']['true_positives'] - " + A2M + "['static']['true_positives']) / ("
+                                   + A2M + "['live']['flagged'] - " + A2M + "['static']['flagged'])",
+    "A2 precision CI low, points": "100 * " + A2B + "['precision_live_minus_static']['ci95'][0]",
+    "A2 precision CI high, points": "100 * " + A2B + "['precision_live_minus_static']['ci95'][1]",
+    "T n": TP + "['n']",
+    "T borrowed MAE": TP + "['predictors']['borrowed']['mae_s']",
+    "T borrowed within-240": TP + "['predictors']['borrowed']['within_240_accuracy']",
+    "T own R2": TF + "['residuals_fit_months']['r2']",
+    "T own MAE": TP + "['predictors']['own']['mae_s']",
+    "T own within-240": TP + "['predictors']['own']['within_240_accuracy']",
+    "T ISO/RAND MAE": TP + "['predictors']['iso_rand']['mae_s']",
+    "T ISO/RAND within-240": TP + "['predictors']['iso_rand']['within_240_accuracy']",
+    "T borrowed minus own": TP + "['paired_mae_differences']['borrowed_minus_own']['point_s']",
+    "T borrowed minus ISO/RAND": TP + "['paired_mae_differences']['borrowed_minus_iso_rand']['point_s']",
+    "T own beats ISO/RAND by": "-" + TP + "['paired_mae_differences']['own_minus_iso_rand']['point_s']",
+    "T band_s": "T['band_s']['band_s']",
+    "T sf_marginal_band_s": "T['band_s']['sf_marginal_band_s']",
+    "LFB redaction, lowest month": "min(" + REDACT + ")",
+    "LFB redaction, highest month": "max(" + REDACT + ")",
+    "T secondary n": TS + "['n']",
+    "T secondary borrowed MAE": TS + "['predictors']['borrowed']['mae_s']",
+    "T secondary own MAE": TS + "['predictors']['own']['mae_s']",
+    "T secondary ISO/RAND MAE": TS + "['predictors']['iso_rand']['mae_s']",
+    "London a": TF + "['a_s']",
+    "London k": TF + "['k']",
+    "London H_TICK": "Tfit['h_tick_own_primary']",
+    "London H_door": "Tfit['h_tick_own_primary'] + 2",
+    "SF band low, TICK hops": "door['band']['band_TICK'][0]",
+    "SF band high, TICK hops": "door['band']['band_TICK'][1]",
+    "stall, writer commit s": "live['watch'][0]['commits']['clock_commit_ms']['max'] / 1000",
+    "stall, follower lag s": "live['watch'][0]['follower_lag_ms']['all']['max'] / 1000",
+    "82-hop Windows CI median s": "ci['runs'][0]['jobs']['windows-latest']['contour_82']['median_wall_s']",
+    "82-hop Windows CI run id": "ci['runs'][0]['run_id']",
+    "fit-month share within 240 s": "door['fit_months']['share_within_240']",
+    "NFPA share": "door['fit_months']['ninety_line']['share']",
+    "pale line TICK hops": "door['pale_line']['H_TICK']",
+    "pale line fitted s": "door['pale_line']['fitted_s']",
+    "pale line people beyond": "door['pale_line']['people_beyond']",
+}
+
+
+def prove_namespace():
+    def rd(rel):
+        with open(os.path.join(REPO, rel), encoding="utf-8") as fh:
+            return fh.read()
+    ld = lambda rel: json.loads(rd(rel))
+    ns = {"door": ld("results/door.json"), "A1": ld("results/A1_heldout.json"), "A1fit": ld("results/A1_fit.json"),
+          "A2": ld("results/A2_heldout.json"), "T": ld("results/T_heldout.json"), "Tfit": ld("results/T_fit.json"),
+          "live": ld("results/live_loop.json"), "pack": ld("packs/san-francisco.pack.json"),
+          "audit": ld("data/london/lfb_audit.json"), "ci": ld("results/ci.json"), "profile": ld("results/profile.json")}
+    import re
+    ns.update({"__builtins__": {}, "re": re, "int": int, "float": float, "min": min, "max": max, "abs": abs})
+    return ns
+
+
+def cmd_prove(a):
+    """Every README figure with its source. Reads committed results; reads no held-out incident row."""
+    ns, bad = prove_namespace(), 0
+    door = ns["door"]
+    print("cover prove: figures from committed results. Claim B: %s" % (
+        "result file present, see results/B_heldout.json" if os.path.exists(os.path.join(REPO, "results", "B_heldout.json"))
+        else "pending"))
+    print("\n# door one (results/door.json, %s)" % ("walked live now" if a.live else "committed"))
+    rows = (("all engines ready", "all_ready"), ("Engine 13 out", "s13_out"), ("Engines 13 and 43 out", "s13_s43_out"),
+            ("pale line, Engine 13 out", "pale_80"))
+    relate = find_relate(a.relate) if a.live else None
+    for label, key in rows:
+        st = door["states"][key]
+        line = "  %-26s H_door %d (%d TICK hops), out %-12s %7d beyond" % (
+            label, st["H_door"], st["H_TICK"], ",".join(st["out"] + st["no_engine_excluded"]), st["people_beyond"])
+        if relate:
+            p = GC.live_profile(relate, PACK_RL, st["H_door"], tuple(st["out"] + st["no_engine_excluded"]))
+            same = p["row"]["people_beyond"] == st["people_beyond"] and p["kernel_ok"]
+            bad += not same
+            line += "; live %d, %s, %s ms: %s" % (p["row"]["people_beyond"], "frontier-nfa" if p["kernel_ok"] else "KERNEL?",
+                                                 round(p["statement_ms"], 1), "agrees" if same else "DIFFERS")
+        print(line)
+    c, r, b = door["calibration"], door["rule"], door["band"]
+    print("  a %.2f s, k %.4f, n %d, R2 %.3f; fitted 240 s crossed at %.2f hops; band %d to %d TICK hops (%d to %d beyond)"
+          % (c["a_s"], c["k"], c["n"], c["r2"], r["crossing_hops"], b["band_TICK"][0], b["band_TICK"][1],
+             b["people_beyond_low"], b["people_beyond_high"]))
+    e = ns["A1"]["evaluation"]; p_ = e["predictors"]; d_ = e["paired_mae_differences"]
+    print("\n# A1 (results/A1_heldout.json): %s" % e["lift"])
+    print("  n %d; MAE map %.1f s, free-flow %.1f s, ISO/RAND %.1f s; paired %.1f s and %.1f s; within-240 %.1f%% / %.1f%% / %.1f%%"
+          % (e["n"], p_["map"]["mae_s"], p_["free_flow"]["mae_s"], p_["iso_rand"]["mae_s"],
+             d_["map_minus_free_flow"]["point_s"], d_["map_minus_iso_rand"]["point_s"],
+             100 * p_["map"]["within_240_accuracy"], 100 * p_["free_flow"]["within_240_accuracy"],
+             100 * p_["iso_rand"]["within_240_accuracy"]))
+    e = ns["A2"]["evaluation"]; m = e["metrics"]
+    print("\n# A2 (results/A2_heldout.json): %s" % e["lift"]["lift"])
+    print("  n %d; recall %.2f%% live vs %.2f%% static; precision %.2f%% live vs %.2f%% static"
+          % (e["n"], 100 * m["live"]["recall"], 100 * m["static"]["recall"], 100 * m["live"]["precision"],
+             100 * m["static"]["precision"]))
+    print("\n# T (results/T_heldout.json), primary and secondary")
+    for pop in ("primary", "secondary_rounded"):
+        e = ns["T"]["populations"][pop]["evaluation"]; p_ = e["predictors"]
+        print("  %-17s n %6d; MAE borrowed %.2f s, own %.2f s, ISO/RAND %.2f s" % (
+            pop, e["n"], p_["borrowed"]["mae_s"], p_["own"]["mae_s"], p_["iso_rand"]["mae_s"]))
+    print("  band_s %.2f s (%s)" % (ns["T"]["band_s"]["band_s"], ns["T"]["band_s"]["label"]))
+    if not a.no_rules:
+        print("\n# T run rules: python tools/prove_t.py --rules-only")
+        out = subprocess.run([sys.executable, os.path.join(HERE, "prove_t.py"), "--rules-only"], env=env(),
+                             capture_output=True, text=True, encoding="utf-8")
+        print(out.stdout.rstrip())
+        with open(os.path.join(REPO, "results", "T_rules.txt"), encoding="utf-8") as fh:
+            same = out.returncode == 0 and fh.read().strip() == out.stdout.strip()
+        bad += not same
+        print("  matches results/T_rules.txt: %s" % ("yes" if same else "NO: " + out.stderr.strip()[-300:]))
+    print("\n# README figures: label, value, source")
+    for label, src in PROVE_SOURCES.items():
+        print("  %s	%r	%s" % (label, eval(src, ns), src))  # noqa: S307  (literal expressions above)
+    return 1 if bad else 0
+
+
 # ---------------------------------------------------------------- main
 
 def main(argv=None):
@@ -1441,12 +1619,16 @@ def main(argv=None):
     q.add_argument("--relate")
     q.add_argument("--live", action="store_true", help="run on the follower instead of the pack")
     q.add_argument("--follower", type=int, default=FOLLOWER_PORT)
+    q = sub.add_parser("prove", help="print every README figure with its source, from committed results")
+    q.add_argument("--live", action="store_true", help="also walk door one on the pack and compare with results/door.json")
+    q.add_argument("--no-rules", action="store_true", help="skip python tools/prove_t.py --rules-only")
+    q.add_argument("--relate")
     a = ap.parse_args(argv)
     os.environ["DO_NOT_TRACK"] = "1"
     if a.cmd == "report" and not a.log:
         a.log = [WATCH_LOG]
     return {"watch": cmd_watch, "cascade": cmd_cascade, "move": cmd_move, "race": cmd_race, "cut": cmd_cut,
-            "door": cmd_door, "report": cmd_report}[a.cmd](a)
+            "door": cmd_door, "report": cmd_report, "prove": cmd_prove}[a.cmd](a)
 
 
 if __name__ == "__main__":

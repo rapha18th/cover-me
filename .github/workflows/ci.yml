@@ -1,5 +1,9 @@
 name: ci
 
+# Every job starts from a fresh checkout with no cache: pack CSVs and the Bloomington pack are rebuilt
+# from the profiles and the tracked extracts. macOS runners are sometimes short of capacity; a job
+# cancelled for that reason is re-run by hand. No step may fail quietly.
+
 on:
   push:
   pull_request:
@@ -8,14 +12,18 @@ on:
 permissions:
   contents: read
 
+env:
+  DO_NOT_TRACK: "1"
+  PYTHONIOENCODING: utf-8
+
 jobs:
-  door-one:
-    name: door-one (${{ matrix.os }}, ${{ matrix.relate }})
+  test:
+    name: test (${{ matrix.os }}, relate ${{ matrix.relate }})
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
-        relate: ["1.5.0"]
+        relate: ["1.5.0", "1.6.0"]
         include:
           - os: ubuntu-latest
             asset: relate-linux-amd64
@@ -24,29 +32,59 @@ jobs:
           - os: windows-latest
             asset: relate-windows-amd64.exe
     runs-on: ${{ matrix.os }}
-    env:
-      DO_NOT_TRACK: "1"
+    timeout-minutes: 40
+    steps:
+      # Pinned files are hash-checked byte for byte, so no line-ending conversion on Windows.
+      - name: Keep line endings as committed
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python packages
+        run: python -m pip install numpy==2.4.6 pandas==3.0.5 pyarrow==23.0.1 scipy==1.18.0
+      - name: Fetch Relate ${{ matrix.relate }} and check its hash against assets.json and the pin
+        shell: bash
+        run: |
+          python tests/ci_relate.py "${{ matrix.relate }}" "${{ matrix.asset }}" bin | tee relate.log
+          echo "RELATE=$(tail -n 1 relate.log | tr -d '\r')" >> "$GITHUB_ENV"
+      - name: Smoke, San Francisco pack (door one at H_door 50 and the 82-hop row, frontier kernel)
+        shell: bash
+        run: python tests/ci_smoke.py "$RELATE"
+      - name: Build the San Francisco pack CSVs from cities/sf.yaml and check their hashes
+        run: python tests/ci_pack_csv.py
+      - name: Unit tests
+        run: python -m unittest discover tests
+      - name: Build Bloomington from cities/bloomington.yaml and run door one
+        shell: bash
+        run: python tests/ci_city.py "$RELATE"
+
+  live-loop:
+    name: live loop (${{ matrix.os }}, relate 1.5.0)
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        include:
+          - os: ubuntu-latest
+            asset: relate-linux-amd64
+          - os: macos-latest
+            asset: relate-darwin-arm64
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install Relate ${{ matrix.relate }} and check its hash
+      - name: Install Python packages
+        run: python -m pip install numpy==2.4.6 pandas==3.0.5 pyarrow==23.0.1 scipy==1.18.0
+      - name: Fetch Relate 1.5.0 and check its hash against assets.json and the pin
         shell: bash
         run: |
-          base=https://github.com/relatedb/relate/releases/download/v${{ matrix.relate }}
-          mkdir -p bin
-          curl -fsSL "$base/assets.json" -o bin/assets.json
-          curl -fsSL "$base/${{ matrix.asset }}" -o "bin/${{ matrix.asset }}"
-          python - <<'EOF'
-          import hashlib, json
-          a = "${{ matrix.asset }}"
-          want = json.load(open("bin/assets.json"))[a]["sha256"]
-          got = hashlib.sha256(open("bin/" + a, "rb").read()).hexdigest()
-          print(a, got)
-          assert got == want, f"sha256 mismatch: {got} != {want}"
-          EOF
-          chmod +x "bin/${{ matrix.asset }}"
-      - name: Door one on the frontier kernel
-        shell: bash
-        run: python tests/ci_smoke.py "bin/${{ matrix.asset }}"
+          python tests/ci_relate.py 1.5.0 "${{ matrix.asset }}" bin | tee relate.log
+          echo "RELATE=$(tail -n 1 relate.log | tr -d '\r')" >> "$GITHUB_ENV"
+      - name: Live loop, writer and follower, 60 s of replay
+        env:
+          COVER_LIVE: "1"
+        run: python -m unittest -v tests/test_cover_live.py

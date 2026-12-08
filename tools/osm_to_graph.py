@@ -3,9 +3,11 @@
 Reads cities/<city>.yaml, fetches the Overpass extract only when the cached file is missing,
 verifies every source hash, builds the street graph with the pinned v4 loader
 (tools/g0_loader_v4.py, imported and configured, never edited), writes the import CSVs,
-runs the pinned cost-gate check (tools/gate_check_pack.py), imports with Relate, sets point
-properties, creates the POINT index and the graph type, adds the ballast, and clones the
-store to a single-file .rl pack with pack.json beside it.
+runs the any-city cost gate (tools/gate_check.py at the profile's H_door, DEVIATIONS.md
+entry 2), imports with Relate, sets point properties, creates the POINT index and the graph
+type, adds the ballast, and clones the store to a single-file .rl pack with pack.json beside it.
+Below H_door 24 the gate is a live PROFILE of door one on the built pack.
+The pinned tools/gate_check_pack.py (fixed at H_DOOR = 82) stays in the repo, unused by the build.
 
 Usage:
   python tools/osm_to_graph.py --profile cities/sf.yaml
@@ -24,9 +26,9 @@ VERSION = "osm_to_graph v0"
 
 # Pinned files (PREREGISTERED.md, Claim T scope and cost gate).
 LOADER = ("g0_loader_v4.py", "ecb1d69f94bf8c2124b6f76850ba0d5481e5c0bddfcf8ab5039d362274d104a0")
-GATE_CHECK = ("gate_check_pack.py", "33e956964a20fb425fdd33410cb73649071b364b71183ff6a98009f4b94a0f48")
 GATE_MODEL = ("gate_model.py", "485be66e476bdff518b97077e5c86dc65c8771cff635ca7de7e6a754efd49f6c")
-GATE_H_DOOR = 82  # gate_check_pack.py fixes H_DOOR = 82
+# The build gates with tools/gate_check.py (H_door from the profile). The pinned
+# tools/gate_check_pack.py is fixed at H_DOOR = 82 and is no longer called here.
 
 # The only rules the v4 loader implements. A profile that names anything else is refused.
 HOP_RULE = "n = max(1, floor(secs/tick + u))"
@@ -151,8 +153,21 @@ def check_profile(p):
         raise Refuse("DEFAULT_MPH has no speed for %s" % missing)
     if p["population"]["kind"] != "census_cenpop_bg":
         raise Refuse("population kind %r is not implemented" % p["population"]["kind"])
-    if p["door_one"]["H"] != GATE_H_DOOR:
-        raise Refuse("tools/gate_check_pack.py is fixed at H_DOOR = %d; profile H = %s" % (GATE_H_DOOR, p["door_one"]["H"]))
+    h = p["door_one"].get("H")
+    if not isinstance(h, int) or h < 1:
+        raise Refuse("door_one.H must be a positive integer; got %r" % (h,))
+
+
+def door_excluded(p):
+    """Stations every door-one walk names as out: door_one.excluded_station (one id or none) plus
+    door_one.no_engine (stations that hold no engine, DEVIATIONS.md entry 4)."""
+    d = p["door_one"]
+    ex = d.get("excluded_station")
+    out = [ex] if isinstance(ex, str) and ex and ex.lower() != "none" else []
+    for x in d.get("no_engine") or []:
+        if x not in out:
+            out.append(x)
+    return tuple(out)
 
 
 def overpass_query(p):
@@ -311,31 +326,51 @@ def csv_manifest(out, names):
 
 # ---------------------------------------------------------------- cost gate
 
+def load_gate_check():
+    spec = importlib.util.spec_from_file_location("gate_check_any_city", os.path.join(TOOLS, "gate_check.py"))
+    G = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(G)
+    return G
+
+
 def gate_check(p, csvdir, work):
-    """Run the pinned tools/gate_check_pack.py on the CSVs. It writes raw/ beside itself, so it
-    runs from a verified copy in the work directory and the repo stays clean."""
-    gdir = os.path.join(work, "gate")
-    os.makedirs(os.path.join(gdir, "raw"), exist_ok=True)
-    for name, sha in (GATE_CHECK, GATE_MODEL):
-        verify(os.path.join(TOOLS, name), sha, name)
-        shutil.copyfile(os.path.join(TOOLS, name), os.path.join(gdir, name))
+    """Any-city cost gate (tools/gate_check.py) at the profile's H_door. gate_check.py hash-checks the
+    pinned tools/gate_model.py; its raw/ files go to the work directory, so the repo stays clean.
+    H_door >= 24: the replica's flip must sit at flip_H <= H_door - 20.
+    H_door <  24: the result is pending until the live PROFILE on the built pack (live_gate)."""
+    G = load_gate_check()
+    verify(os.path.join(TOOLS, GATE_MODEL[0]), GATE_MODEL[1], GATE_MODEL[0])
+    h = int(p["door_one"]["H"])
     b = p["ballast"]
-    degs = [str(int(b["sinks"]))] if b["on"] else []
-    cmd = [sys.executable, os.path.join(gdir, GATE_CHECK[0]), os.path.abspath(csvdir), p["slug"]] + degs
-    r = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
-    if r.returncode != 0:
-        raise Refuse("gate check failed to run: %s" % r.stderr.strip()[-800:])
-    g = json.loads(r.stdout)
-    rule = g["rule_flip_H_max"]
+    rule = G.rule(h)
+    g = {"pack": p["slug"], "H_door": h, "rule": rule, "rule_flip_H_max": rule["flip_H_max"],
+         "tool": {"gate_check.py": sha256_file(os.path.join(TOOLS, "gate_check.py")), "gate_model.py": GATE_MODEL[1]}}
+    if rule["kind"] == "live_profile":
+        g["selected"] = {"ballast": bool(b["on"]), "degree": int(b["sinks"]) if b["on"] else 0, "flip_H": None}
+        g["no_ballast"] = {"flip_H": None}
+        g["passes"] = None
+        g["pending"] = "live PROFILE of door one on the built pack"
+        return g
+    try:
+        r = G.check_pack(csvdir, p["slug"], h, int(b["sinks"]) if b["on"] else None, cache=os.path.join(work, "gate"))
+    except G.Refuse as e:
+        raise Refuse("gate check refused: %s" % e)
+    g["no_ballast"] = r["no_ballast"]
     if b["on"]:
-        sel = next(x for x in g["ballast"] if x["degree"] == int(b["sinks"]))
-    else:
-        sel = g["no_ballast"]
-    flip = sel["flip_H"]
-    g["selected"] = {"ballast": bool(b["on"]), "degree": int(b["sinks"]) if b["on"] else 0, "flip_H": flip}
-    g["passes"] = flip is not None and flip <= rule
-    g["tool"] = {"gate_check_pack.py": GATE_CHECK[1], "gate_model.py": GATE_MODEL[1]}
+        g["ballast"] = r["ballast"]
+    sel = r["ballast"] if b["on"] else r["no_ballast"]
+    g["selected"] = {"ballast": bool(b["on"]), "degree": int(b["sinks"]) if b["on"] else 0, "flip_H": sel["flip_H"]}
+    g["passes"] = bool(r["passes"])
     return g
+
+
+def live_gate(relate, pack, p):
+    """Below H_door 24: door one at H_door must run on [kernel frontier-nfa] with declined-exhausted=0."""
+    G = load_gate_check()
+    try:
+        return G.live_profile(relate, pack, int(p["door_one"]["H"]), door_excluded(p))
+    except G.Refuse as e:
+        raise Refuse("live gate refused: %s" % e)
 
 
 # ---------------------------------------------------------------- Relate
@@ -477,8 +512,9 @@ def main(argv=None):
         print("csv:", json.dumps({k: v["rows"] for k, v in manifest.items()}), flush=True)
 
         gate = gate_check(p, csvdir, work)
-        print("gate:", json.dumps({"no_ballast_flip_H": gate["no_ballast"]["flip_H"], "selected": gate["selected"],
-                                   "rule_flip_H_max": gate["rule_flip_H_max"], "passes": gate["passes"]}), flush=True)
+        print("gate:", json.dumps({"H_door": gate["H_door"], "no_ballast_flip_H": gate["no_ballast"]["flip_H"],
+                                   "selected": gate["selected"], "rule_flip_H_max": gate["rule_flip_H_max"],
+                                   "passes": gate["passes"]}), flush=True)
 
         info = {"tool": VERSION, "profile": {"file": os.path.relpath(p["_path"], REPO).replace("\\", "/"), "sha256": p["_sha256"]},
                 "city": p["name"], "slug": slug, "tick_s": float(p["tick_s"]), "bbox_s_w_n_e": list(p["_bbox"]),
@@ -490,15 +526,16 @@ def main(argv=None):
                           "highway_classes": p["highway"]["classes"], "access_drop": ACCESS_DROP, "area_drop": AREA_DROP,
                           "motor_vehicle_or_vehicle_no_private_ways": "kept", "DEFAULT_MPH": p["DEFAULT_MPH"],
                           "ballast": None},
-                "door_one": {"H": p["door_one"]["H"], "excluded_station": p["door_one"]["excluded_station"]},
+                "door_one": {"H": p["door_one"]["H"], "excluded_station": p["door_one"].get("excluded_station"),
+                             "walk_excludes": list(door_excluded(p))},
                 "fan": {"H2": p["fan"]["H2"]},
                 "counts": counts, "quantisation": quant, "snap": snapinfo, "gate": gate, "csv": manifest}
         if b["on"]:
             info["flags"]["ballast"] = {"used": True, "hub_label": "Ballast", "sink_label": "BallastSink", "hub_nodes": 1,
                                         "sink_nodes": int(b["sinks"]), "rel_type": "TICK", "degree": int(b["sinks"]), "rels_into_hub": 0,
-                                        "why": "cost-gate replica: flip_H %s without ballast (rule <= %d), %s with degree %d"
+                                        "why": "cost-gate replica: flip_H %s without ballast (rule <= %s), %s with degree %d"
                                                % (gate["no_ballast"]["flip_H"], gate["rule_flip_H_max"], gate["selected"]["flip_H"], int(b["sinks"]))}
-        if not gate["passes"]:
+        if gate["passes"] is False:
             info["refused"] = "flip_H %s > H_door - 20 = %d" % (gate["selected"]["flip_H"], gate["rule_flip_H_max"])
             json.dump(info, open(os.path.join(csvdir, "pack.json"), "w"), indent=1)
             raise Refuse("cost gate fails: " + info["refused"] + "; no pack written")
@@ -528,6 +565,13 @@ def main(argv=None):
         os.makedirs(os.path.dirname(out), exist_ok=True)
         relate_run(relate, ["clone", store, out], 600)
         chk = self_check(relate, out, manifest, int(b["sinks"]) if b["on"] else 0)
+        if gate["passes"] is None:
+            lg = live_gate(relate, out, p)
+            gate["live_profile"] = lg
+            gate["passes"] = bool(lg["kernel_ok"])
+            if not gate["passes"]:
+                chk["ok"] = False
+                chk["live_gate"] = "door one at H_door %d left the frontier kernel: %s" % (lg["H_door"], lg["expand"][:200])
         info["checks"] = chk
         if not chk["ok"]:
             os.replace(out, out + ".failed")
