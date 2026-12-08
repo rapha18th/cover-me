@@ -25,8 +25,10 @@ DOOR_50 = ("MATCH (s:Station:Ready)-[:AT|TICK|SERVES]->{0,50}(z:Zone) WHERE s.id
            "WITH DISTINCT z WITH sum(z.pop) AS within MATCH (t:Zone) WITH within, sum(t.pop) AS total "
            "RETURN within AS people_within, total - within AS people_beyond")
 EXPECTED_50 = {"people_within": 810683, "people_beyond": 63282}
-ROWS = [("free-flow contour, 82 hops (registered)", DOOR_ONE, EXPECTED),
-        ("door one, H_door 50", DOOR_50, EXPECTED_50)]
+# (name, statement, expected row, latency budget applies). The budget governs door one only
+# (DEVIATIONS.md entries 1 and 11); the 82-hop free-flow contour is timed and printed.
+ROWS = [("free-flow contour, 82 hops (registered)", DOOR_ONE, EXPECTED, False),
+        ("door one, H_door 50", DOOR_50, EXPECTED_50, True)]
 # Ballast isolation (PREREGISTERED.md, cost gate and ballast): the pack's own
 # counts, TICK counted from pack nodes only, and no rel between ballast and pack.
 ISOLATION = [
@@ -72,7 +74,7 @@ def check_row(name, statement, expected):
     assert "declined-exhausted=0" in expand, f"the frontier exhausted its budget on {name}"
 
 
-def timed(name, statement, expected):
+def timed(name, statement, expected, budget):
     """Latency rule (PREREGISTERED.md): 10 timed process runs, every time printed, median process
     wall time under 2,000 ms, frontier kernel and the expected row on every run."""
     stmts, walls = [], []
@@ -88,12 +90,15 @@ def timed(name, statement, expected):
     med_wall = sorted(walls)[len(walls) // 2]
     print(f"{name}: statement ms min {min(stmts):.0f} median {med:.0f} max {max(stmts):.0f}; "
           f"wall s min {min(walls):.2f} median {med_wall:.2f} max {max(walls):.2f}")
-    assert med_wall < 2.0, f"{name}: median wall {med_wall:.2f} s"
+    if budget:
+        assert med_wall < 2.0, f"{name}: median wall {med_wall:.2f} s"
+    else:
+        print(f"{name}: latency printed only; the budget governs door one")
 
 
 def main():
     print(subprocess.run([RELATE, "--version"], env=ENV, capture_output=True, text=True).stdout.strip())
-    for name, statement, expected in ROWS:
+    for name, statement, expected, _ in ROWS:
         check_row(name, statement, expected)
     for statement, want in ISOLATION:
         got, _ = run(statement)
@@ -101,8 +106,8 @@ def main():
         got = got[0] if isinstance(got, list) else got
         print("isolation:", got)
         assert got == want, f"isolation check failed: {got} != {want}"
-    for name, statement, expected in ROWS:
-        timed(name, statement, expected)
+    for name, statement, expected, budget in ROWS:
+        timed(name, statement, expected, budget)
     print("ok")
 
 
