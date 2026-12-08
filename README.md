@@ -49,7 +49,7 @@ This is the statement `tests/ci_smoke.py` runs, on Relate 1.5.0, the registered 
 
 ## Results
 
-Four claims were registered before any fit. Three held-out results ran once, on May to August 2026. B is pending.
+Four claims were registered before any fit. All four held-out results ran once, on May to August 2026.
 
 ### A1: the map predicts travel. Lift, read narrowly.
 
@@ -71,13 +71,21 @@ London Fire Brigade first-pump runs with exact coordinates, n = 19,810.
 | London's own fit, R² 0.404 | 75.70 s | 76.51% |
 | ISO/RAND straight line | 102.70 s | 67.67% |
 
-The borrowed calibration lost to London's own fit by 30.33 s of MAE and to straight-line ISO/RAND by 3.33 s. London's own fit beat ISO/RAND by 27.00 s. A borrowed-calibration city carries a band of ±106 s per run.
+The borrowed calibration lost to London's own fit by 30.33 s of MAE and to straight-line ISO/RAND by 3.33 s. A borrowed-calibration city carries a band of ±106 s per run.
 
-LFB withholds exact coordinates mostly on residential incidents, 55% to 68% of incidents per month in the window. Primary T leaves those runs out. The required secondary table uses rounded coordinates for all runs, n = 48,171: borrowed 101.52 s, own 68.07 s, ISO/RAND 97.43 s.
+LFB withholds exact coordinates mostly on residential incidents, 55% to 68% per month, so primary T leaves those runs out. The required secondary table uses rounded coordinates for all runs, n = 48,171: borrowed 101.52 s, own 68.07 s, ISO/RAND 97.43 s.
 
-### B: moves help. Simulation.
+### B: Cover Me's move-ups. Simulation. No lift.
 
-B: pending. Its one-shot run comes next.
+SIMULATION. Three policies replayed the recorded dispatches on the 10 busiest held-out days. Coverage is the 80-hop pale line.
+
+| Policy | Uncovered person-minutes, 10 days |
+|---|---|
+| No move-up | 85,769,230 |
+| Nearest idle | 118,814,570 |
+| Cover Me | 93,817,939 |
+
+Cover Me beat the standard nearest-idle move-up by about a fifth. It lost to making no moves. Under Claim B's registered rule an engine in transit covers nobody. Cover Me was lower than both baselines on 4 of 10 days, and lift needed 7. The registered verdict is no lift. A moved engine would have answered different calls.
 
 ## Any city
 
@@ -88,8 +96,6 @@ H_TICK = floor((240 − a) / (k x tick_s)). H_door = H_TICK + 2, for the AT and 
 - Every city draws the pale line at 240 / tick_s hops: "4 minutes of free-flow driving".
 - The gate wants the frontier flip at or below H_door − 20. Below H_door 24, a live `PROFILE` on the frontier kernel replaces the margin.
 
-San Francisco's hop band, 47 to 49 TICK hops, is where its fitted travel crosses 240 s. The ±106 s band is a borrowed calibration's run-time error: `sf_marginal_band_s` in `results/T_heldout.json`, 106.03 s, the larger of the borrowed MAE and the oracle's p95. San Francisco's door uses its own fit.
-
 ## Limits
 
 - Every move-up is simulated. The board replays recorded dispatches. No engine moved.
@@ -99,7 +105,6 @@ San Francisco's hop band, 47 to 49 TICK hops, is where its fitted travel crosses
 - No Relate store latency was measured for London.
 - Cover Me gives no verdict on what SFFD or LFB did or should do.
 - 77.7% of fit-month runs arrived within 240 s, across every call type. NFPA 1710 (2020) sets 240 s for 90% of fire suppression incidents. The two count different things and make no performance judgement.
-- The board's "Beyond 4 minutes now" follows the replay's ready set. It is separate from door one.
 - The pale line is 80 TICK hops: 4 minutes of free-flow driving, 316.9 s fitted. With Engine 13 out, 1,548 people lie beyond it. It is Claim B's registered contour. Door one is 48 hops.
 
 ## Data and licences
@@ -139,4 +144,4 @@ Each one-shot run's code was committed first. The run writes a started marker be
 | A1 | `8f27df9` | `c4047c1` |
 | A2 | `0d5336a` | `1001546` |
 | T | `15382e3` | `a7d26d3` |
-| B | pending | pending |
+| B | `19ca37f` | `177276a` |

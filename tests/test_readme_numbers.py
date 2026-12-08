@@ -39,8 +39,9 @@ def namespace():
     ns = {"door": load("results/door.json"), "A1": load("results/A1_heldout.json"), "A1fit": load("results/A1_fit.json"),
           "A2": load("results/A2_heldout.json"), "T": load("results/T_heldout.json"), "Tfit": load("results/T_fit.json"),
           "live": load("results/live_loop.json"), "pack": load("packs/san-francisco.pack.json"),
-          "audit": load("data/london/lfb_audit.json"), "ci": load("results/ci.json"), "profile": load("results/profile.json")}
-    ns.update({"__builtins__": {}, "re": re, "int": int, "float": float, "min": min, "max": max, "abs": abs})
+          "audit": load("data/london/lfb_audit.json"), "ci": load("results/ci.json"), "profile": load("results/profile.json"),
+          "B": load("results/B_heldout.json")}
+    ns.update({"__builtins__": {}, "re": re, "int": int, "float": float, "min": min, "max": max, "abs": abs, "sum": sum})
     return ns
 
 
@@ -147,6 +148,13 @@ README_SOURCES = {
     "pale line TICK hops": "door['pale_line']['H_TICK']",
     "pale line fitted s": "door['pale_line']['fitted_s']",
     "pale line people beyond": "door['pale_line']['people_beyond']",
+    "B days": "B['lift']['days']",
+    "B coverage, TICK hops": "B['rules']['cover_ticks']",
+    "B no move-up, person-minutes": "B['lift']['total_person_minutes']['no_move_up']",
+    "B nearest idle, person-minutes": "B['lift']['total_person_minutes']['nearest_idle']",
+    "B Cover Me, person-minutes": "B['lift']['total_person_minutes']['cover_me']",
+    "B days lower than both": "B['lift']['days_lower_than_both']",
+    "B days needed": "B['lift']['days_needed']",
 }
 R = README_SOURCES
 
@@ -200,7 +208,6 @@ PROSE = [
     ("README.md", "first-pump runs with exact coordinates", "19,810", R["T n"]),
     ("README.md", "lost to London's own fit by", "30.33", R["T borrowed minus own"]),
     ("README.md", "lost to London's own fit by", "3.33", R["T borrowed minus ISO/RAND"]),
-    ("README.md", "lost to London's own fit by", "27.00", R["T own beats ISO/RAND by"]),
     ("README.md", "lost to London's own fit by", "106", R["T band_s"]),
     ("README.md", "withholds exact coordinates", "55%", R["LFB redaction, lowest month"]),
     ("README.md", "withholds exact coordinates", "68%", R["LFB redaction, highest month"]),
@@ -213,10 +220,6 @@ PROSE = [
     ("README.md", "London's fit gives a =", "75", R["London H_TICK"]),
     ("README.md", "London's fit gives a =", "77", R["London H_door"]),
     ("README.md", "borrows San Francisco's a and k", "106", R["T band_s"]),
-    ("README.md", "hop band, 47 to 49", "47", R["SF band low, TICK hops"]),
-    ("README.md", "hop band, 47 to 49", "49", R["SF band high, TICK hops"]),
-    ("README.md", "hop band, 47 to 49", "106", R["T band_s"]),
-    ("README.md", "hop band, 47 to 49", "106.03", R["T sf_marginal_band_s"]),
     ("README.md", "writer commit stalled", "17.5", R["stall, writer commit s"]),
     ("README.md", "writer commit stalled", "9.7", R["stall, follower lag s"]),
     ("README.md", "free-flow walk once ran", "82", R["pale line H_door"]),
@@ -228,6 +231,12 @@ PROSE = [
     ("README.md", "The pale line is", "316.9", R["pale line fitted s"]),
     ("README.md", "The pale line is", "1,548", R["pale line people beyond"]),
     ("README.md", "The pale line is", "48", R["door one TICK hops"]),
+    ("README.md", "the 10 busiest held-out days", "10", R["B days"]),
+    ("README.md", "Coverage is the 80-hop pale line", "80", R["B coverage, TICK hops"]),
+    ("README.md", "| Uncovered person-minutes, 10 days |", "10", R["B days"]),
+    ("README.md", "lower than both baselines on", "4", R["B days lower than both"]),
+    ("README.md", "lower than both baselines on", "10", R["B days"]),
+    ("README.md", "lower than both baselines on", "7", R["B days needed"]),
 
     ("docs/door-one.md", "Engine 13", "13", ENG13),
     ("docs/door-one.md", "Engines 13 and 43", "43", ENG43),
@@ -236,6 +245,7 @@ PROSE = [
     ("docs/results.md", "Engine 13", "13", ENG13),
     ("docs/results.md", "Engines 13 and 43", "43", ENG43),
     ("docs/results.md", "Station 49 holds no engine", "49", S49),
+    ("docs/results.md", "pale line of every ready engine", "80", "B['rules']['cover_ticks']"),
     ("docs/door-one.md", "The move from 80 to 48 hops", "80", "door['pale_line']['H_TICK']"),
     ("docs/door-one.md", "The move from 80 to 48 hops", "48", H),
     ("docs/door-one.md", "San Franciscans live where", "63,282", "door['headline']['s13_out']"),
@@ -285,6 +295,9 @@ ROWS = [
      [R["T borrowed MAE"], R["T borrowed within-240"]]),
     ("README.md", "| London's own fit, R²", [R["T own R2"], R["T own MAE"], R["T own within-240"]]),
     ("README.md", "| ISO/RAND straight line |", [R["T ISO/RAND MAE"], R["T ISO/RAND within-240"]]),
+    ("README.md", "| No move-up |", [R["B no move-up, person-minutes"]]),
+    ("README.md", "| Nearest idle |", [R["B nearest idle, person-minutes"]]),
+    ("README.md", "| Cover Me |", [R["B Cover Me, person-minutes"]]),
     ("docs/door-one.md", "| All 44 engines ready |", ["door['headline']['all_ready']"]),
     ("docs/door-one.md", "| Engine 13 out |", ["door['headline']['s13_out']"]),
     ("docs/door-one.md", "| Engines 13 and 43 out |", ["door['headline']['s13_s43_out']"]),
@@ -428,12 +441,58 @@ RESULTS_MD = [
      _rule_rows("T['rules_counts']['primary']", ("L1", "L2", "L3", "L4", "L5", "L6", "L7", "L8"), ", primary")),
 ]
 
-FMT = {"d": "{:d}", ",": "{:,}", "f2": "{:.2f}", "f3": "{:.3f}", "f4": "{:.4f}", "f6": "{:.6f}"}
+B_DAYS = load("results/B_heldout.json")["days"]  # row labels are written from the result file
+BD = "B['days'][%d]"
+MONTHS_EN = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+             "November", "December")
+
+
+def day_label(date):
+    y, m, d = (int(x) for x in date.split("-"))
+    return "%d %s %d" % (d, MONTHS_EN[m - 1], y)
+
+
+B_DAY_ROWS = [(day_label(day["date"]),
+               [("B['ranking_top'][%d]['rank']" % i, "d"), (BD % i + "['peak_busy_units']", "d"),
+                (BD % i + "['no_move_up']['uncovered_person_minutes']", ",1"),
+                (BD % i + "['nearest_idle']['uncovered_person_minutes']", ",1"),
+                (BD % i + "['cover_me']['uncovered_person_minutes']", ",1"),
+                (BD % i + "['nearest_idle']['moves']", "d"), (BD % i + "['cover_me']['moves']", "d")])
+              for i, day in enumerate(B_DAYS)]
+BT = "B['lift']['total_person_minutes']"
+B_MOVES = "sum(d['%s']['moves'] for d in B['days'])"
+B_TOTAL_ROWS = [
+    ("uncovered person-minutes, no move-up", [(BT + "['no_move_up']", ",1")]),
+    ("uncovered person-minutes, nearest idle", [(BT + "['nearest_idle']", ",1")]),
+    ("uncovered person-minutes, Cover Me", [(BT + "['cover_me']", ",1")]),
+    ("moves, nearest idle", [(B_MOVES % "nearest_idle", ",")]),
+    ("moves, Cover Me", [(B_MOVES % "cover_me", ",")]),
+    ("moves per day, nearest idle", [(B_MOVES % "nearest_idle" + " / B['lift']['days']", "f1")]),
+    ("moves per day, Cover Me", [(B_MOVES % "cover_me" + " / B['lift']['days']", "f1")]),
+    ("days Cover Me is lower than both baselines", [("B['lift']['days_lower_than_both']", "d")]),
+    ("days lift needs", [("B['lift']['days_needed']", "d")]),
+    ("days replayed", [("B['lift']['days']", "d")]),
+    ("held-out days ranked", [("B['ranking_days_considered']", "d")]),
+]
+RESULTS_MD += [
+    ("Claim B held-out, per day", "SIMULATION. `results/B_heldout.json`, one shot. Days rank by peak busy engines, then "
+                                  "busy engine-minutes. Each policy column is uncovered person-minutes: people beyond "
+                                  "the 80-hop pale line of every ready engine, integrated over the day. A moved engine "
+                                  "would have answered different calls.",
+     ["Day", "Rank", "Peak busy engines", "No move-up", "Nearest idle", "Cover Me", "Moves, nearest idle",
+      "Moves, Cover Me"], B_DAY_ROWS),
+    ("Claim B held-out, totals", "SIMULATION. Lift needs Cover Me strictly lower than both baselines in total and on "
+                                 "enough days. Verdict: no lift.", ["Quantity", "Value"], B_TOTAL_ROWS),
+]
+
+FMT = {"d": "{:d}", ",1": "{:,.1f}", "f1": "{:.1f}", ",": "{:,}", "f2": "{:.2f}", "f3": "{:.3f}", "f4": "{:.4f}", "f6": "{:.6f}"}
 
 
 def render(v, fmt):
     if fmt[0] == "%":
         return ("{:.%df}%%" % int(fmt[1:])).format(100 * v)
+    if fmt in ("d", ",") and float(v) != int(v):
+        raise ValueError("integer format for %r" % v)
     if fmt in ("d", ","):
         return FMT[fmt].format(int(v))
     return FMT[fmt].format(v)
@@ -444,7 +503,7 @@ def results_md(ns):
     L = ["# Results", "",
          "Full tables. Every figure comes from a committed result file, through the source key bound to it in "
          "`tests/test_readme_numbers.py`. `python tools/cover.py prove` prints the headline figures. Rehearsal files "
-         "are fit-month dress rehearsals and are not cited. Claim B is pending.", ""]
+         "are fit-month dress rehearsals and are not cited. Claim B is a simulation.", ""]
     for title, intro, header, rows in RESULTS_MD:
         L += ["## " + title, "", intro, "", "| " + " | ".join(header) + " |", "|" + "---|" * len(header)]
         for lbl, cols in rows:
@@ -576,7 +635,7 @@ class Numbers(unittest.TestCase):
         """Neon's Gate 1 and Gate 2 copy rules, as phrases that must not appear."""
         text = read("README.md")
         low = text.lower()
-        for phrase in ("A2_rehearsal", "T_rehearsal", "A1_rehearsal", "transfers usefully", "beats straight-line",
+        for phrase in ("B_rehearsal", "moves help", "move-ups help", "A2_rehearsal", "T_rehearsal", "A1_rehearsal", "transfers usefully", "beats straight-line",
                        "stall is fixed", "fixed the stall", "—", "genuinely", "truly", " real "):
             self.assertNotIn(phrase.lower(), low, phrase)
         self.assertNotIn("door one", " ".join(l for l in text.splitlines() if "Beyond 4 minutes now" in l
@@ -585,8 +644,39 @@ class Numbers(unittest.TestCase):
         a2 = [l for l in text.splitlines() if "+7.15" in l]
         self.assertTrue(a2 and all("−8.72" in l for l in a2), "A2 recall without the precision drop")
         for must in ("simulated", "Windows laptop", "unproven", "No Relate store latency was measured for London",
-                     "SFFD or LFB", "no performance judgement", "B: pending"):
+                     "SFFD or LFB", "no performance judgement", "SIMULATION"):
             self.assertIn(must, text)
+
+    def test_claim_b_copy(self):
+        """Claim B's README paragraph says what the one-shot result file says."""
+        B, text = self.ns["B"], read("README.md")
+        sec = text[text.index("### B:"):text.index("## Any city")]
+        self.assertTrue(B["simulation"])
+        self.assertEqual(B["mode"], "final-heldout-once")
+        self.assertEqual(B["lift"]["lift"], "no lift")
+        self.assertFalse(B["lift"]["total_lower_than_both"])
+        self.assertIn("No lift", sec)
+        self.assertIn("The registered verdict is no lift.", sec)
+        self.assertTrue(sec.split("\n\n")[1].startswith("SIMULATION."))
+        self.assertIn(B["stated_limit"], sec)
+        self.assertEqual([d["date"] for d in B["days"]], [d["date"] for d in B["ranking_top"]])
+        self.assertEqual(B["lift"]["days"], len(B["days"]))
+        t = B["lift"]["total_person_minutes"]
+        lower = [d for d in B["days"] if d["cover_me"]["uncovered_person_minutes"]
+                 < min(d["no_move_up"]["uncovered_person_minutes"], d["nearest_idle"]["uncovered_person_minutes"])]
+        self.assertEqual(len(lower), B["lift"]["days_lower_than_both"])
+        for k in t:
+            self.assertAlmostEqual(t[k], sum(d[k]["uncovered_person_minutes"] for d in B["days"]), delta=0.01)
+        # "beat the standard nearest-idle move-up by about a fifth. It lost to making no moves."
+        self.assertIn("about a fifth", sec)
+        self.assertEqual(round(1 - t["cover_me"] / t["nearest_idle"], 1), 0.2)
+        self.assertIn("lost to making no moves", sec)
+        self.assertGreater(t["cover_me"], t["no_move_up"])
+        row = [l for l in text.splitlines() if l.startswith("| B |")]
+        self.assertEqual(len(row), 1)
+        frozen = re.findall(r"`([0-9a-f]{7})`", row[0])
+        self.assertEqual(len(frozen), 2)
+        self.assertTrue(B["provenance"]["freeze_commit"].startswith(frozen[0]))
 
     def test_readme_figures_in_cover_prove(self):
         code, out = prove_output()

@@ -1504,6 +1504,13 @@ PROVE_SOURCES = {
     "pale line TICK hops": "door['pale_line']['H_TICK']",
     "pale line fitted s": "door['pale_line']['fitted_s']",
     "pale line people beyond": "door['pale_line']['people_beyond']",
+    "B days": "B['lift']['days']",
+    "B coverage, TICK hops": "B['rules']['cover_ticks']",
+    "B no move-up, person-minutes": "B['lift']['total_person_minutes']['no_move_up']",
+    "B nearest idle, person-minutes": "B['lift']['total_person_minutes']['nearest_idle']",
+    "B Cover Me, person-minutes": "B['lift']['total_person_minutes']['cover_me']",
+    "B days lower than both": "B['lift']['days_lower_than_both']",
+    "B days needed": "B['lift']['days_needed']",
 }
 
 
@@ -1515,9 +1522,10 @@ def prove_namespace():
     ns = {"door": ld("results/door.json"), "A1": ld("results/A1_heldout.json"), "A1fit": ld("results/A1_fit.json"),
           "A2": ld("results/A2_heldout.json"), "T": ld("results/T_heldout.json"), "Tfit": ld("results/T_fit.json"),
           "live": ld("results/live_loop.json"), "pack": ld("packs/san-francisco.pack.json"),
-          "audit": ld("data/london/lfb_audit.json"), "ci": ld("results/ci.json"), "profile": ld("results/profile.json")}
+          "audit": ld("data/london/lfb_audit.json"), "ci": ld("results/ci.json"), "profile": ld("results/profile.json"),
+          "B": ld("results/B_heldout.json")}
     import re
-    ns.update({"__builtins__": {}, "re": re, "int": int, "float": float, "min": min, "max": max, "abs": abs})
+    ns.update({"__builtins__": {}, "re": re, "int": int, "float": float, "min": min, "max": max, "abs": abs, "sum": sum})
     return ns
 
 
@@ -1525,9 +1533,7 @@ def cmd_prove(a):
     """Every README figure with its source. Reads committed results; reads no held-out incident row."""
     ns, bad = prove_namespace(), 0
     door = ns["door"]
-    print("cover prove: figures from committed results. Claim B: %s" % (
-        "result file present, see results/B_heldout.json" if os.path.exists(os.path.join(REPO, "results", "B_heldout.json"))
-        else "pending"))
+    print("cover prove: figures from committed results.")
     print("\n# door one (results/door.json, %s)" % ("walked live now" if a.live else "committed"))
     rows = (("all engines ready", "all_ready"), ("Engine 13 out", "s13_out"), ("Engines 13 and 43 out", "s13_s43_out"),
             ("pale line, Engine 13 out", "pale_80"))
@@ -1565,6 +1571,20 @@ def cmd_prove(a):
         print("  %-17s n %6d; MAE borrowed %.2f s, own %.2f s, ISO/RAND %.2f s" % (
             pop, e["n"], p_["borrowed"]["mae_s"], p_["own"]["mae_s"], p_["iso_rand"]["mae_s"]))
     print("  band_s %.2f s (%s)" % (ns["T"]["band_s"]["band_s"], ns["T"]["band_s"]["label"]))
+    B = ns["B"]; lf = B["lift"]; t = lf["total_person_minutes"]
+    print("\n# B (results/B_heldout.json): %s. %s" % (lf["lift"], B["label"]))
+    print("  %d days; uncovered person-minutes: no move-up %.1f (B['lift']['total_person_minutes']['no_move_up']), "
+          "nearest idle %.1f (...['nearest_idle']), Cover Me %.1f (...['cover_me'])"
+          % (lf["days"], t["no_move_up"], t["nearest_idle"], t["cover_me"]))
+    print("  Cover Me lower than both on %d of %d days (B['lift']['days_lower_than_both']); lift needs %d "
+          "(B['lift']['days_needed']); total lower than both: %s" % (lf["days_lower_than_both"], lf["days"],
+                                                                     lf["days_needed"], lf["total_lower_than_both"]))
+    for d in B["days"]:
+        print("  %s peak %2d busy: no move-up %12.1f, nearest idle %12.1f (%3d moves), Cover Me %12.1f (%3d moves)" % (
+            d["date"], d["peak_busy_units"], d["no_move_up"]["uncovered_person_minutes"],
+            d["nearest_idle"]["uncovered_person_minutes"], d["nearest_idle"]["moves"],
+            d["cover_me"]["uncovered_person_minutes"], d["cover_me"]["moves"]))
+    print("  stated limit: %s" % B["stated_limit"])
     if not a.no_rules:
         print("\n# T run rules: python tools/prove_t.py --rules-only")
         out = subprocess.run([sys.executable, os.path.join(HERE, "prove_t.py"), "--rules-only"], env=env(),

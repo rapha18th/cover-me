@@ -1,6 +1,6 @@
 # Results
 
-Full tables. Every figure comes from a committed result file, through the source key bound to it in `tests/test_readme_numbers.py`. `python tools/cover.py prove` prints the headline figures. Rehearsal files are fit-month dress rehearsals and are not cited. Claim B is pending.
+Full tables. Every figure comes from a committed result file, through the source key bound to it in `tests/test_readme_numbers.py`. `python tools/cover.py prove` prints the headline figures. Rehearsal files are fit-month dress rehearsals and are not cited. Claim B is a simulation.
 
 ## Door one
 
@@ -171,3 +171,38 @@ Seconds of MAE.
 | L6, primary | 869 | 28,957 | 594 | 20,440 |
 | L7, primary | 0 | 28,957 | 0 | 20,440 |
 | L8, primary | 427 | 28,530 | 630 | 19,810 |
+
+## Claim B held-out, per day
+
+SIMULATION. `results/B_heldout.json`, one shot. Days rank by peak busy engines, then busy engine-minutes. Each policy column is uncovered person-minutes: people beyond the 80-hop pale line of every ready engine, integrated over the day. A moved engine would have answered different calls.
+
+| Day | Rank | Peak busy engines | No move-up | Nearest idle | Cover Me | Moves, nearest idle | Moves, Cover Me |
+|---|---|---|---|---|---|---|---|
+| 29 June 2026 | 1 | 21 | 16,076,798.1 | 20,283,464.2 | 14,167,179.0 | 262 | 218 |
+| 4 July 2026 | 2 | 17 | 9,029,138.0 | 15,817,268.5 | 15,053,701.8 | 205 | 282 |
+| 28 June 2026 | 3 | 17 | 5,334,122.1 | 9,232,102.2 | 9,965,532.1 | 146 | 171 |
+| 30 June 2026 | 4 | 15 | 7,011,002.0 | 7,984,643.1 | 9,481,818.3 | 124 | 191 |
+| 5 July 2026 | 5 | 15 | 8,381,219.8 | 9,674,640.8 | 6,319,898.0 | 121 | 118 |
+| 26 August 2026 | 6 | 15 | 5,026,067.2 | 13,047,438.8 | 8,338,901.6 | 203 | 179 |
+| 7 June 2026 | 7 | 15 | 5,531,455.3 | 9,129,787.6 | 7,519,852.5 | 104 | 121 |
+| 19 July 2026 | 8 | 14 | 7,985,384.3 | 9,707,363.0 | 8,067,489.4 | 112 | 118 |
+| 25 July 2026 | 9 | 14 | 10,014,664.4 | 11,613,118.0 | 5,587,302.2 | 142 | 87 |
+| 17 July 2026 | 10 | 14 | 11,379,378.1 | 12,324,743.9 | 9,316,264.3 | 173 | 161 |
+
+## Claim B held-out, totals
+
+SIMULATION. Lift needs Cover Me strictly lower than both baselines in total and on enough days. Verdict: no lift.
+
+| Quantity | Value |
+|---|---|
+| uncovered person-minutes, no move-up | 85,769,229.5 |
+| uncovered person-minutes, nearest idle | 118,814,570.2 |
+| uncovered person-minutes, Cover Me | 93,817,939.2 |
+| moves, nearest idle | 1,592 |
+| moves, Cover Me | 1,646 |
+| moves per day, nearest idle | 159.2 |
+| moves per day, Cover Me | 164.6 |
+| days Cover Me is lower than both baselines | 4 |
+| days lift needs | 7 |
+| days replayed | 10 |
+| held-out days ranked | 123 |
