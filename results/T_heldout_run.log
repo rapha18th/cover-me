@@ -1,0 +1,63 @@
+# Claim T run rules (counts only)
+
+### primary
+
+| rule | fit sequential | fit independent | fit remaining | held sequential | held independent | held remaining |
+|---|---|---|---|---|---|---|
+| L0 | 50993 | 50993 | 87787 | 28268 | 28268 | 52905 |
+| L1 | 371 | 371 | 87416 | 306 | 306 | 52599 |
+| L2 | 695 | 697 | 86721 | 533 | 533 | 52066 |
+| L3 | 2812 | 2840 | 83909 | 2286 | 2338 | 49780 |
+| L4 | 0 | 2 | 83909 | 0 | 5 | 49780 |
+| L5 | 54083 | 56765 | 29826 | 28746 | 30665 | 21034 |
+| L6 | 869 | 1587 | 28957 | 594 | 1084 | 20440 |
+| L7 | 0 | 0 | 28957 | 0 | 0 | 20440 |
+| L8 | 427 | 453 | 28530 | 630 | 677 | 19810 |
+
+### secondary_rounded
+
+| rule | fit sequential | fit independent | fit remaining | held sequential | held independent | held remaining |
+|---|---|---|---|---|---|---|
+| L0 | 50993 | 50993 | 87787 | 28268 | 28268 | 52905 |
+| L1 | 371 | 371 | 87416 | 306 | 306 | 52599 |
+| L2 | 695 | 697 | 86721 | 533 | 533 | 52066 |
+| L3 | 2812 | 2840 | 83909 | 2286 | 2338 | 49780 |
+| L4 | 0 | 2 | 83909 | 0 | 5 | 49780 |
+| L5r | 0 | 371 | 83909 | 0 | 306 | 49780 |
+| L6 | 1426 | 1587 | 82483 | 938 | 1084 | 48842 |
+| L7r | 0 | 0 | 82483 | 0 | 0 | 48842 |
+| L8r | 540 | 569 | 81943 | 671 | 715 | 48171 |
+
+## CLAIM T HELD-OUT primary (May to Aug 2026), one shot
+
+n = 19810; borrowed a = 120.5405 s, k = 0.818278; own a = 97.6896 s, k = 0.631714
+
+| predictor | MAE s | 95% CI | within-240 accuracy | 95% CI |
+|---|---|---|---|---|
+| borrowed | 106.03 | 104.86 to 107.26 | 0.6701 | 0.6636 to 0.6767 |
+| own | 75.70 | 74.50 to 77.01 | 0.7651 | 0.7588 to 0.7709 |
+| iso_rand | 102.70 | 101.22 to 104.26 | 0.6767 | 0.6703 to 0.6831 |
+
+| paired difference | point s | 95% CI | reading |
+|---|---|---|---|
+| MAE_borrowed - MAE_own | 30.33 | 29.39 to 31.22 | above 0 |
+| MAE_borrowed - MAE_iso_rand | 3.33 | 1.70 to 4.88 | above 0 |
+| MAE_own - MAE_iso_rand | -27.00 | -28.00 to -26.02 | below 0 |
+
+band_s = 106.03 s (London borrowed MAE); SF marginal band = 106.03 s; powered (n >= 2,000)
+
+## CLAIM T HELD-OUT secondary_rounded (May to Aug 2026), one shot
+
+n = 48171; borrowed a = 120.5405 s, k = 0.818278; own a = 94.9725 s, k = 0.631065
+
+| predictor | MAE s | 95% CI | within-240 accuracy | 95% CI |
+|---|---|---|---|---|
+| borrowed | 101.52 | 100.80 to 102.28 | 0.6629 | 0.6588 to 0.6670 |
+| own | 68.07 | 67.34 to 68.82 | 0.7724 | 0.7688 to 0.7762 |
+| iso_rand | 97.43 | 96.57 to 98.29 | 0.6715 | 0.6673 to 0.6758 |
+
+| paired difference | point s | 95% CI | reading |
+|---|---|---|---|
+| MAE_borrowed - MAE_own | 33.45 | 32.89 to 34.03 | above 0 |
+| MAE_borrowed - MAE_iso_rand | 4.09 | 3.07 to 5.09 | above 0 |
+| MAE_own - MAE_iso_rand | -29.35 | -29.96 to -28.77 | below 0 |

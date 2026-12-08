@@ -1,0 +1,381 @@
+{
+ "claim": "T",
+ "mode": "final-heldout-once",
+ "rules_counts": {
+  "primary": {
+   "fit": {
+    "pr1_rows": 87787,
+    "rules": {
+     "L1": {
+      "sequential": 371,
+      "independent": 371,
+      "remaining": 87416
+     },
+     "L2": {
+      "sequential": 695,
+      "independent": 697,
+      "remaining": 86721
+     },
+     "L3": {
+      "sequential": 2812,
+      "independent": 2840,
+      "remaining": 83909
+     },
+     "L4": {
+      "sequential": 0,
+      "independent": 2,
+      "remaining": 83909
+     },
+     "L5": {
+      "sequential": 54083,
+      "independent": 56765,
+      "remaining": 29826
+     },
+     "L6": {
+      "sequential": 869,
+      "independent": 1587,
+      "remaining": 28957
+     },
+     "L7": {
+      "sequential": 0,
+      "independent": 0,
+      "remaining": 28957
+     },
+     "L8": {
+      "sequential": 427,
+      "independent": 453,
+      "remaining": 28530
+     }
+    },
+    "survivors": 28530
+   },
+   "held": {
+    "pr1_rows": 52905,
+    "rules": {
+     "L1": {
+      "sequential": 306,
+      "independent": 306,
+      "remaining": 52599
+     },
+     "L2": {
+      "sequential": 533,
+      "independent": 533,
+      "remaining": 52066
+     },
+     "L3": {
+      "sequential": 2286,
+      "independent": 2338,
+      "remaining": 49780
+     },
+     "L4": {
+      "sequential": 0,
+      "independent": 5,
+      "remaining": 49780
+     },
+     "L5": {
+      "sequential": 28746,
+      "independent": 30665,
+      "remaining": 21034
+     },
+     "L6": {
+      "sequential": 594,
+      "independent": 1084,
+      "remaining": 20440
+     },
+     "L7": {
+      "sequential": 0,
+      "independent": 0,
+      "remaining": 20440
+     },
+     "L8": {
+      "sequential": 630,
+      "independent": 677,
+      "remaining": 19810
+     }
+    },
+    "survivors": 19810
+   }
+  },
+  "secondary_rounded": {
+   "fit": {
+    "pr1_rows": 87787,
+    "rules": {
+     "L1": {
+      "sequential": 371,
+      "independent": 371,
+      "remaining": 87416
+     },
+     "L2": {
+      "sequential": 695,
+      "independent": 697,
+      "remaining": 86721
+     },
+     "L3": {
+      "sequential": 2812,
+      "independent": 2840,
+      "remaining": 83909
+     },
+     "L4": {
+      "sequential": 0,
+      "independent": 2,
+      "remaining": 83909
+     },
+     "L5r": {
+      "sequential": 0,
+      "independent": 371,
+      "remaining": 83909
+     },
+     "L6": {
+      "sequential": 1426,
+      "independent": 1587,
+      "remaining": 82483
+     },
+     "L7r": {
+      "sequential": 0,
+      "independent": 0,
+      "remaining": 82483
+     },
+     "L8r": {
+      "sequential": 540,
+      "independent": 569,
+      "remaining": 81943
+     }
+    },
+    "survivors": 81943
+   },
+   "held": {
+    "pr1_rows": 52905,
+    "rules": {
+     "L1": {
+      "sequential": 306,
+      "independent": 306,
+      "remaining": 52599
+     },
+     "L2": {
+      "sequential": 533,
+      "independent": 533,
+      "remaining": 52066
+     },
+     "L3": {
+      "sequential": 2286,
+      "independent": 2338,
+      "remaining": 49780
+     },
+     "L4": {
+      "sequential": 0,
+      "independent": 5,
+      "remaining": 49780
+     },
+     "L5r": {
+      "sequential": 0,
+      "independent": 306,
+      "remaining": 49780
+     },
+     "L6": {
+      "sequential": 938,
+      "independent": 1084,
+      "remaining": 48842
+     },
+     "L7r": {
+      "sequential": 0,
+      "independent": 0,
+      "remaining": 48842
+     },
+     "L8r": {
+      "sequential": 671,
+      "independent": 715,
+      "remaining": 48171
+     }
+    },
+    "survivors": 48171
+   }
+  }
+ },
+ "populations": {
+  "primary": {
+   "evaluation": {
+    "n": 19810,
+    "borrowed_a_k": [
+     120.54046460624146,
+     0.818277771057677
+    ],
+    "own_a_k": [
+     97.6896076715639,
+     0.6317141268656353
+    ],
+    "seed": 20261207,
+    "replicates": 2000,
+    "predictors": {
+     "borrowed": {
+      "mae_s": 106.0300446737176,
+      "mae_ci95": [
+       104.8618844823375,
+       107.25552560149076
+      ],
+      "within_240_accuracy": 0.6701161029782938,
+      "accuracy_ci95": [
+       0.663602978293791,
+       0.6767301867743564
+      ]
+     },
+     "own": {
+      "mae_s": 75.70395483188186,
+      "mae_ci95": [
+       74.50208090457383,
+       77.0058900445225
+      ],
+      "within_240_accuracy": 0.7650681474003028,
+      "accuracy_ci95": [
+       0.7587582029278143,
+       0.7708732963149925
+      ]
+     },
+     "iso_rand": {
+      "mae_s": 102.69920453382693,
+      "mae_ci95": [
+       101.21657220254865,
+       104.26367504764941
+      ],
+      "within_240_accuracy": 0.6767289247854619,
+      "accuracy_ci95": [
+       0.6703180212014134,
+       0.6831398283695104
+      ]
+     }
+    },
+    "paired_mae_differences": {
+     "borrowed_minus_own": {
+      "point_s": 30.32608984183574,
+      "ci95": [
+       29.389307238796828,
+       31.220866580523772
+      ],
+      "reading": "above 0"
+     },
+     "borrowed_minus_iso_rand": {
+      "point_s": 3.330840139890668,
+      "ci95": [
+       1.7003529544312965,
+       4.877245375950906
+      ],
+      "reading": "above 0"
+     },
+     "own_minus_iso_rand": {
+      "point_s": -26.99524970194507,
+      "ci95": [
+       -28.0016123205635,
+       -26.02117469676942
+      ],
+      "reading": "below 0"
+     }
+    },
+    "observed_within_240_share": 0.47370015143866734
+   },
+   "band_and_floors": {
+    "n": 19810,
+    "underpowered": false,
+    "band_s": 106.0300446737176,
+    "band_source": "London borrowed MAE",
+    "sf_marginal_band_s": 106.0300446737176,
+    "label": "powered (n >= 2,000)"
+   }
+  },
+  "secondary_rounded": {
+   "evaluation": {
+    "n": 48171,
+    "borrowed_a_k": [
+     120.54046460624146,
+     0.818277771057677
+    ],
+    "own_a_k": [
+     94.97247206659173,
+     0.6310648812005469
+    ],
+    "seed": 20261207,
+    "replicates": 2000,
+    "predictors": {
+     "borrowed": {
+      "mae_s": 101.51943429411273,
+      "mae_ci95": [
+       100.7980563726591,
+       102.28079746103907
+      ],
+      "within_240_accuracy": 0.6628884598617425,
+      "accuracy_ci95": [
+       0.6587781030080339,
+       0.6670408544560005
+      ]
+     },
+     "own": {
+      "mae_s": 68.07279380010559,
+      "mae_ci95": [
+       67.33510738808563,
+       68.81895451303102
+      ],
+      "within_240_accuracy": 0.772352660314297,
+      "accuracy_ci95": [
+       0.7687820472898632,
+       0.7761521454817213
+      ]
+     },
+     "iso_rand": {
+      "mae_s": 97.42679983312084,
+      "mae_ci95": [
+       96.56643976680547,
+       98.28961826158466
+      ],
+      "within_240_accuracy": 0.6714620829959934,
+      "accuracy_ci95": [
+       0.6673309667642358,
+       0.675822590355193
+      ]
+     }
+    },
+    "paired_mae_differences": {
+     "borrowed_minus_own": {
+      "point_s": 33.44664049400714,
+      "ci95": [
+       32.8920561995465,
+       34.03063826866459
+      ],
+      "reading": "above 0"
+     },
+     "borrowed_minus_iso_rand": {
+      "point_s": 4.0926344609918885,
+      "ci95": [
+       3.074971996691741,
+       5.091718239484817
+      ],
+      "reading": "above 0"
+     },
+     "own_minus_iso_rand": {
+      "point_s": -29.354006033015253,
+      "ci95": [
+       -29.964459637823886,
+       -28.765795244480877
+      ],
+      "reading": "below 0"
+     }
+    },
+    "observed_within_240_share": 0.48780386539619275
+   },
+   "band_and_floors": null
+  }
+ },
+ "provenance": {
+  "runs_parquet_sha256": "233a915bc05bb8b6819ebb5d0d2ec0215da684533ad391a38db118671fba080e",
+  "pack_summary_sha256": "3e34b987c328f8770a3d103745743fea8078232ca71f000765830853e1f799be",
+  "a1_fit_sha256": "6d619b2da943f928acba83aebb016ed241c915acd9a2e3a91de459aa7ade4de1",
+  "numpy": "2.4.6",
+  "pandas": "3.0.5",
+  "python": "3.12.10"
+ },
+ "band_s": {
+  "n": 19810,
+  "underpowered": false,
+  "band_s": 106.0300446737176,
+  "band_source": "London borrowed MAE",
+  "sf_marginal_band_s": 106.0300446737176,
+  "label": "powered (n >= 2,000)"
+ }
+}
