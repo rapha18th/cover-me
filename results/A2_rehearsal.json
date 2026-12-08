@@ -1,0 +1,441 @@
+{
+ "label": "REHEARSAL. Fit months only (2026-01 to 2026-04). A1's a and k were fitted on all fit months, so a and k are in-sample here. Not the held-out result.",
+ "claim": "A2",
+ "mode": "rehearsal",
+ "evaluation": {
+  "n": 27636,
+  "a_s": 120.54046460624146,
+  "k": 0.818277771057677,
+  "seed": 20261207,
+  "replicates": 2000,
+  "flag_rule": "a + k x 3 x min_ready_TICK_hops > 240.0 s; hops over the full graph, no cap",
+  "flag_hop_threshold_derived": 49,
+  "outcome_rule": "observed travel > 240.0 s",
+  "metrics": {
+   "live": {
+    "n": 27636,
+    "flagged": 2309,
+    "late": 6072,
+    "true_positives": 1110,
+    "flag_rate": 0.08355044145317701,
+    "recall": 0.18280632411067194,
+    "precision": 0.48072758770030316
+   },
+   "static": {
+    "n": 27636,
+    "flagged": 1310,
+    "late": 6072,
+    "true_positives": 718,
+    "flag_rate": 0.04740193949920394,
+    "recall": 0.11824769433465086,
+    "precision": 0.5480916030534351
+   }
+  },
+  "bootstrap": {
+   "flag_rate_live": {
+    "ci95": [
+     0.08032909972499638,
+     0.08680706325083225
+    ],
+    "omitted_replicates": 0
+   },
+   "flag_rate_static": {
+    "ci95": [
+     0.04486901143436098,
+     0.049862498190765665
+    ],
+    "omitted_replicates": 0
+   },
+   "recall_live": {
+    "ci95": [
+     0.1721614365163773,
+     0.19232825638088133
+    ],
+    "omitted_replicates": 0
+   },
+   "recall_static": {
+    "ci95": [
+     0.1100657321234875,
+     0.12609664784271313
+    ],
+    "omitted_replicates": 0
+   },
+   "precision_live": {
+    "ci95": [
+     0.45935212462186537,
+     0.5006425658332295
+    ],
+    "omitted_replicates": 0
+   },
+   "precision_static": {
+    "ci95": [
+     0.5215679171888054,
+     0.5733673117221313
+    ],
+    "omitted_replicates": 0
+   },
+   "recall_live_minus_static": {
+    "ci95": [
+     0.058726220016542596,
+     0.0706975779507579
+    ],
+    "omitted_replicates": 0
+   },
+   "precision_live_minus_static": {
+    "ci95": [
+     -0.08425524035909725,
+     -0.050379637418219075
+    ],
+    "omitted_replicates": 0
+   }
+  },
+  "lift": {
+   "recall_diff_ci95": [
+    0.058726220016542596,
+    0.0706975779507579
+   ],
+   "recall_condition_wholly_above_0": true,
+   "precision_diff_ci95": [
+    -0.08425524035909725,
+    -0.050379637418219075
+   ],
+   "precision_condition_not_wholly_below_0": false,
+   "lift": "no lift"
+  },
+  "readiness": {
+   "incidents_with_no_ready_station": 0,
+   "ready_stations_p0_p5_p50_p95_p100": [
+    25.0,
+    36.0,
+    41.0,
+    44.0,
+    44.0
+   ],
+   "mean_ready_stations": 40.51849037487335,
+   "incidents_where_nearest_static_station_not_ready": 2835,
+   "incidents_flagged_live_only": 999
+  },
+  "hops": {
+   "static_min_p50": 27.0,
+   "static_min_max": 140,
+   "hop_cap": "none"
+  }
+ },
+ "rules_counts": {
+  "fit": {
+   "incidents": 67726,
+   "first_engine_incidents": 58903,
+   "rules": {
+    "D0": {
+     "sequential": 8823,
+     "independent": 8823,
+     "remaining": 58903
+    },
+    "D1": {
+     "sequential": 0,
+     "independent": 0,
+     "remaining": 58903
+    },
+    "D2": {
+     "sequential": 0,
+     "independent": 0,
+     "remaining": 58903
+    },
+    "D3": {
+     "sequential": 18,
+     "independent": 18,
+     "remaining": 58885
+    },
+    "D4": {
+     "sequential": 2717,
+     "independent": 2717,
+     "remaining": 56168,
+     "not_evaluable": 18
+    },
+    "D5": {
+     "sequential": 1,
+     "independent": 1,
+     "remaining": 56167
+    },
+    "D6": {
+     "sequential": 10,
+     "independent": 11,
+     "remaining": 56157,
+     "not_evaluable": 0
+    }
+   },
+   "a2_population": 56157,
+   "audit_definition_a2_survivors": 56181
+  },
+  "held": {
+   "incidents": 32918,
+   "first_engine_incidents": 28250,
+   "rules": {
+    "D0": {
+     "sequential": 4668,
+     "independent": 4668,
+     "remaining": 28250
+    },
+    "D1": {
+     "sequential": 0,
+     "independent": 0,
+     "remaining": 28250
+    },
+    "D2": {
+     "sequential": 0,
+     "independent": 0,
+     "remaining": 28250
+    },
+    "D3": {
+     "sequential": 0,
+     "independent": 0,
+     "remaining": 28250
+    },
+    "D4": {
+     "sequential": 1253,
+     "independent": 1253,
+     "remaining": 26997,
+     "not_evaluable": 0
+    },
+    "D5": {
+     "sequential": 1,
+     "independent": 1,
+     "remaining": 26996
+    },
+    "D6": {
+     "sequential": 9,
+     "independent": 12,
+     "remaining": 26987,
+     "not_evaluable": 0
+    }
+   },
+   "a2_population": 26987,
+   "audit_definition_a2_survivors": 26996
+  },
+  "rehearsal_jan_apr_2026": {
+   "first_engine_incidents": 28965,
+   "a2_population": 27636
+  }
+ },
+ "busy_intervals": {
+  "rows": 113416,
+  "dispatch_null_no_interval": 0,
+  "available_null_capped_3600s": {
+   "fit": 0,
+   "held": 0,
+   "all": 0
+  },
+  "negative_utc_never_busy": {
+   "fit": 134,
+   "held": 85,
+   "all": 219
+  },
+  "negative_wall_clock": {
+   "fit": 138,
+   "held": 85,
+   "all": 223
+  },
+  "negative_wall_clock_starting_in_ambiguous_hour": 4,
+  "zero_length_utc": {
+   "fit": 4,
+   "held": 6,
+   "all": 10
+  },
+  "positive_length": {
+   "fit": 76317,
+   "held": 36870,
+   "all": 113187
+  },
+  "dispatch_ambiguous_resolved_pdt": 28,
+  "available_ambiguous_resolved_pst": 31,
+  "longer_than_s": {
+   "3600": 1680,
+   "14400": 78,
+   "86400": 0
+  },
+  "longer_than_s_wall_clock": {
+   "3600": 1655,
+   "14400": 78,
+   "86400": 0
+  },
+  "upper_cap": "none",
+  "units": 44,
+  "station_units": {
+   "1": [
+    "E01"
+   ],
+   "2": [
+    "E02"
+   ],
+   "3": [
+    "E03"
+   ],
+   "4": [
+    "E04"
+   ],
+   "5": [
+    "E05"
+   ],
+   "6": [
+    "E06"
+   ],
+   "7": [
+    "E07"
+   ],
+   "8": [
+    "E08"
+   ],
+   "9": [
+    "E09"
+   ],
+   "10": [
+    "E10"
+   ],
+   "11": [
+    "E11"
+   ],
+   "12": [
+    "E12"
+   ],
+   "13": [
+    "E13"
+   ],
+   "14": [
+    "E14"
+   ],
+   "15": [
+    "E15"
+   ],
+   "16": [
+    "E16"
+   ],
+   "17": [
+    "E17"
+   ],
+   "18": [
+    "E18"
+   ],
+   "19": [
+    "E19"
+   ],
+   "20": [
+    "E20"
+   ],
+   "21": [
+    "E21"
+   ],
+   "22": [
+    "E22"
+   ],
+   "23": [
+    "E23"
+   ],
+   "24": [
+    "E24"
+   ],
+   "25": [
+    "E25"
+   ],
+   "26": [
+    "E26"
+   ],
+   "28": [
+    "E28"
+   ],
+   "29": [
+    "E29"
+   ],
+   "31": [
+    "E31"
+   ],
+   "32": [
+    "E32"
+   ],
+   "33": [
+    "E33"
+   ],
+   "34": [
+    "E34"
+   ],
+   "35": [
+    "E35"
+   ],
+   "36": [
+    "E36"
+   ],
+   "37": [
+    "E37"
+   ],
+   "38": [
+    "E38"
+   ],
+   "39": [
+    "E39"
+   ],
+   "40": [
+    "E40"
+   ],
+   "41": [
+    "E41"
+   ],
+   "42": [
+    "E42"
+   ],
+   "43": [
+    "E43"
+   ],
+   "44": [
+    "E44"
+   ],
+   "48": [
+    "E48"
+   ],
+   "51": [
+    "E51"
+   ]
+  },
+  "stations_with_no_unit": [],
+  "units_not_on_an_engine_station": []
+ },
+ "provenance": {
+  "parquet_sha256": "0651cf516e840c7f81d4000c454c9062b1fb365af06f99ea827bdde9d9d5adb8",
+  "loader_sha256": "ecb1d69f94bf8c2124b6f76850ba0d5481e5c0bddfcf8ab5039d362274d104a0",
+  "pack_csv_sha256": {
+   "junction.csv": "fd5406ade7ec5513c8f7457d7745c741f4e76996036c309b70fb3f39ee089560",
+   "seg.csv": "152fefb4b5fb0abad64075ed2133315352f19625708d8a714ebebed143f7f0d0",
+   "tick.csv": "b299bad6c602bca3debf170c7c91e58f429eecfba3fc5795781a656bcebe038f",
+   "station.csv": "5dca3789857e591d56775ac75ad68cd245d990160586cfeac68c5f768930bb4d",
+   "at.csv": "de92013d1f0e712b6d49dd9e1239f68badc5387b3a907aaca757638080152f0a",
+   "zone.csv": "5c63363b790b1f66ce22f94d1ca0bd4e7bc897ca71b24507c60b853898cf4dfb",
+   "serves.csv": "ed444a471b39aa40fea64d2fe7e9c0a2205610d916f76734aac536a89b042369"
+  },
+  "pack_snap": {
+   "junctions": 25850,
+   "largest_scc": 24984,
+   "snap_eligible": 24358,
+   "snap_verified": {
+    "stations": 45,
+    "zones": 676
+   }
+  },
+  "numpy": "2.4.6",
+  "pandas": "3.0.5",
+  "python": "3.12.10",
+  "first_engine": {
+   "duplicates_removed": 0,
+   "onscene_ties": 13,
+   "ties_resolved_by": {
+    "response_dttm": 12,
+    "unit_sequence": 1,
+    "call_number": 0,
+    "unit_id": 0,
+    "unresolved": 0
+   }
+  },
+  "a1_fit": {
+   "a_s": 120.54046460624146,
+   "k": 0.818277771057677,
+   "n": 48784
+  }
+ }
+}

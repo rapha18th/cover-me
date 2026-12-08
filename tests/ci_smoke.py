@@ -1,4 +1,12 @@
-"""CI smoke: door one on packs/san-francisco.rl (3 s ticks, loader v4, ballast, graph type, point index), on the frontier kernel, with the expected row.
+"""CI smoke: door one on packs/san-francisco.rl (3 s ticks, loader v4, ballast, graph type, point index), on the frontier kernel, with the expected rows.
+
+Two rows:
+  - the registered 82-hop row (80 TICK hops + AT + SERVES). Its legacy keys say "4_min"; it is Claim B's
+    free-flow contour, 240 s of free-flow hop time (DEVIATIONS.md, entry 1). Kept as registered.
+  - door one at H_door 50 (48 TICK hops + AT + SERVES), Station 13 out. Station 49 holds no engine and is
+    excluded explicitly: the pack labels it Station:Ready. Expected values come from
+    `python tools/cover_prove.py door` (results/door.json, states.s13_out).
+Both rows: frontier-nfa with declined-exhausted=0, 10 timed process runs, median wall under 2,000 ms.
 
 Usage: python tests/ci_smoke.py PATH_TO_RELATE
 """
@@ -7,10 +15,18 @@ import json, os, subprocess, sys, time
 RELATE = sys.argv[1]
 PACK = os.path.join(os.path.dirname(__file__), "..", "packs", "san-francisco.rl")
 ENV = dict(os.environ, DO_NOT_TRACK="1")
+# Registered row (PREREGISTERED.md, other Gate 0 facts). Legacy key names; free-flow contour.
 DOOR_ONE = ("MATCH (s:Station:Ready)-[:AT|TICK|SERVES]->{0,82}(z:Zone) WHERE s.id <> 'S13' "
             "WITH DISTINCT z WITH sum(z.pop) AS within MATCH (t:Zone) WITH within, sum(t.pop) AS total "
             "RETURN within AS people_within_4_min, total - within AS people_beyond_4_min")
 EXPECTED = {"people_within_4_min": 872417, "people_beyond_4_min": 1548}
+# Door one at H_door 50 (DEVIATIONS.md, entry 1); same text as tools/gate_check.py door_statement(50, ("S13", "S49")).
+DOOR_50 = ("MATCH (s:Station:Ready)-[:AT|TICK|SERVES]->{0,50}(z:Zone) WHERE s.id <> 'S13' AND s.id <> 'S49' "
+           "WITH DISTINCT z WITH sum(z.pop) AS within MATCH (t:Zone) WITH within, sum(t.pop) AS total "
+           "RETURN within AS people_within, total - within AS people_beyond")
+EXPECTED_50 = {"people_within": 810683, "people_beyond": 63282}
+ROWS = [("free-flow contour, 82 hops (registered)", DOOR_ONE, EXPECTED),
+        ("door one, H_door 50", DOOR_50, EXPECTED_50)]
 # Ballast isolation (PREREGISTERED.md, cost gate and ballast): the pack's own
 # counts, TICK counted from pack nodes only, and no rel between ballast and pack.
 ISOLATION = [
@@ -33,42 +49,60 @@ def run(statement):
     return json.loads(out.stdout), wall
 
 
+def first_row(data):
+    rows = data if isinstance(data, list) else data.get("data", data)
+    return rows[0] if isinstance(rows, list) else rows
+
+
+def expand_of(prof):
+    plan = prof["plan"]["args"]["string-representation"]
+    return next(line for line in plan.splitlines() if "+ Expand" in line)
+
+
+def check_row(name, statement, expected):
+    data, wall = run(statement)
+    row = first_row(data)
+    print(f"{name}:", row, f"wall {wall:.2f} s")
+    assert row == expected, f"{name} returned {row}, expected {expected}"
+    prof, _ = run("PROFILE " + statement)
+    expand = expand_of(prof)
+    print("expand:", " ".join(expand.split())[:400])
+    assert "[kernel frontier-nfa]" in expand, f"{name} left the frontier kernel"
+    assert "frontier-declined" not in expand, f"the frontier declined {name}"
+    assert "declined-exhausted=0" in expand, f"the frontier exhausted its budget on {name}"
+
+
+def timed(name, statement, expected):
+    """Latency rule (PREREGISTERED.md): 10 timed process runs, every time printed, median process
+    wall time under 2,000 ms, frontier kernel and the expected row on every run."""
+    stmts, walls = [], []
+    for i in range(10):
+        d, w = run("PROFILE " + statement)
+        stmts.append(d["timings"]["elapsed_ms"]); walls.append(w)
+        line = expand_of(d)
+        assert "[kernel frontier-nfa]" in line and "declined-exhausted=0" in line, f"{name} run {i} left the frontier"
+        got = first_row(d)
+        assert got == expected, f"{name} run {i} returned {got}"
+        print(f"{name} run {i}: statement {stmts[-1]:.0f} ms, wall {w:.2f} s")
+    med = sorted(stmts)[len(stmts) // 2]
+    med_wall = sorted(walls)[len(walls) // 2]
+    print(f"{name}: statement ms min {min(stmts):.0f} median {med:.0f} max {max(stmts):.0f}; "
+          f"wall s min {min(walls):.2f} median {med_wall:.2f} max {max(walls):.2f}")
+    assert med_wall < 2.0, f"{name}: median wall {med_wall:.2f} s"
+
+
 def main():
     print(subprocess.run([RELATE, "--version"], env=ENV, capture_output=True, text=True).stdout.strip())
-    data, wall = run(DOOR_ONE)
-    rows = data if isinstance(data, list) else data.get("data", data)
-    row = rows[0] if isinstance(rows, list) else rows
-    print("door one:", row, f"wall {wall:.2f} s")
-    assert row == EXPECTED, f"door one returned {row}, expected {EXPECTED}"
-
-    prof, _ = run("PROFILE " + DOOR_ONE)
-    plan = prof["plan"]["args"]["string-representation"]
-    expand = next(line for line in plan.splitlines() if "+ Expand" in line)
-    print("expand:", " ".join(expand.split())[:400])
-    assert "[kernel frontier-nfa]" in expand, "door one left the frontier kernel"
-    assert "frontier-declined" not in expand, "the frontier declined door one"
-    assert "declined-exhausted=0" in expand, "the frontier exhausted its budget"
-
+    for name, statement, expected in ROWS:
+        check_row(name, statement, expected)
     for statement, want in ISOLATION:
         got, _ = run(statement)
         got = got if isinstance(got, dict) and "data" not in got else got.get("data", got)
         got = got[0] if isinstance(got, list) else got
         print("isolation:", got)
         assert got == want, f"isolation check failed: {got} != {want}"
-    # Latency rule (PREREGISTERED.md): 10 timed process runs, every time printed,
-    # median process wall time under 2,000 ms, frontier kernel on every run.
-    stmts, walls = [], []
-    for i in range(10):
-        d, w = run("PROFILE " + DOOR_ONE)
-        stmts.append(d["timings"]["elapsed_ms"]); walls.append(w)
-        line = next(l for l in d["plan"]["args"]["string-representation"].splitlines() if "+ Expand" in l)
-        assert "[kernel frontier-nfa]" in line and "declined-exhausted=0" in line, f"run {i} left the frontier"
-        print(f"run {i}: statement {stmts[-1]:.0f} ms, wall {w:.2f} s")
-    med = sorted(stmts)[len(stmts) // 2]
-    print(f"statement ms min {min(stmts):.0f} median {med:.0f} max {max(stmts):.0f}; "
-          f"wall s min {min(walls):.2f} median {sorted(walls)[5]:.2f} max {max(walls):.2f}")
-    med_wall = sorted(walls)[len(walls) // 2]
-    assert med_wall < 2.0, f"median door-one wall {med_wall:.2f} s"
+    for name, statement, expected in ROWS:
+        timed(name, statement, expected)
     print("ok")
 
 

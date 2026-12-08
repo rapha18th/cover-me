@@ -1,6 +1,7 @@
 """cover prove: the measured claims of PREREGISTERED.md.
 
-Subcommand a1 implements Claim A1 and the run rules it depends on.
+Subcommand a1 implements Claim A1 and the run rules it depends on. Subcommand door prints every
+door-one figure (DEVIATIONS.md, entry 1) and writes results/door.json.
 
   python tools/cover_prove.py a1 --rules-only
       Drop rules D0 to D7 per split, sequential and independent counts. Counts only.
@@ -10,6 +11,15 @@ Subcommand a1 implements Claim A1 and the run rules it depends on.
       results/A1_rehearsal.json. Reads no held-out travel.
   python tools/cover_prove.py a1 --final-heldout-once
       The one-shot held-out evaluation. Refuses if results/A1_heldout.json exists.
+  python tools/cover_prove.py door
+      Door one at H_door 50 and its states, the band and the pale 80-hop line, by Relate queries on
+      packs/san-francisco.rl (--read-only), with a BFS cross-check on the pack CSVs. Fit-month
+      statistics come from fit-month rows only: the Parquet is read with a received_dttm < 2026-05-01
+      filter, so no held-out row is loaded.
+
+Pack CSVs: by default .cache/pack-csv/san-francisco inside the repo (gitignored). When a file is
+missing they are emitted from cities/sf.yaml by tools/osm_to_graph.py --emit-csv, and every file is
+checked against the sha256 in packs/san-francisco.pack.json.
 
 Exit code 3 on refusal.
 
@@ -38,7 +48,10 @@ PARQUET_SHA = "0651cf516e840c7f81d4000c454c9062b1fb365af06f99ea827bdde9d9d5adb8"
 LOADER = os.path.join(HERE, "g0_loader_v4.py")
 LOADER_SHA = "ecb1d69f94bf8c2124b6f76850ba0d5481e5c0bddfcf8ab5039d362274d104a0"
 PACK_JSON = os.path.join(REPO, "packs", "san-francisco.pack.json")
-DEFAULT_PACK_CSV = os.path.normpath(os.path.join(REPO, "..", "work", "g0", "v4", "csv3"))
+DEFAULT_PACK_CSV = os.path.join(REPO, ".cache", "pack-csv", "san-francisco")
+PROFILE_YAML = os.path.join(REPO, "cities", "sf.yaml")
+OSM_TO_GRAPH = os.path.join(HERE, "osm_to_graph.py")
+PACK_RL = os.path.join(REPO, "packs", "san-francisco.rl")
 RESULTS = os.path.join(REPO, "results")
 PACK_FILES = ("junction.csv", "seg.csv", "tick.csv", "station.csv", "at.csv", "zone.csv", "serves.csv")
 
@@ -95,6 +108,19 @@ def load_loader():
     return mod
 
 
+def ensure_pack_csv(pack_csv):
+    """Emit the pack CSVs from cities/sf.yaml when any is missing. Hashes are checked by check_pack_csv."""
+    if all(os.path.exists(os.path.join(pack_csv, n)) for n in PACK_FILES):
+        return False
+    import subprocess
+    work = os.path.join(REPO, ".cache", "osm-work")
+    cmd = [sys.executable, OSM_TO_GRAPH, "--profile", PROFILE_YAML, "--emit-csv", pack_csv, "--work", work]
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=3600)
+    if r.returncode != 0:
+        raise Refuse("osm_to_graph --emit-csv failed: %s" % r.stderr.strip()[-800:])
+    return True
+
+
 def check_pack_csv(pack_csv):
     manifest = json.load(open(PACK_JSON, encoding="utf-8"))["csv"]
     out = {}
@@ -103,11 +129,15 @@ def check_pack_csv(pack_csv):
     return out
 
 
-def load_runs():
+def load_runs(fit_only=False):
+    """All rows, or with fit_only only rows with received_dttm before 2026-05-01 (no held-out row is loaded)."""
     check_sha(PARQUET, PARQUET_SHA, "engine Parquet")
     cols = ["call_number", "unit_id", "incident_number", "unit_type", "received_dttm", "dispatch_dttm",
             "response_dttm", "on_scene_dttm", "available_dttm", "unit_sequence_in_call_dispatch", "case_location"]
-    d = pd.read_parquet(PARQUET, columns=cols)
+    filters = [("received_dttm", "<", HELD_START)] if fit_only else None
+    d = pd.read_parquet(PARQUET, columns=cols, filters=filters)
+    if fit_only and (d.received_dttm >= HELD_START).any():
+        raise Refuse("the fit-only read returned a held-out row")
     if set(d.unit_type.unique()) != {"ENGINE"}:
         raise Refuse("unit_type other than ENGINE in the Parquet")
     return d.drop(columns=["unit_type"])
@@ -596,6 +626,7 @@ def rules_text(ct):
 # ---------------------------------------------------------------- main
 
 def prepare(pack_csv):
+    ensure_pack_csv(pack_csv)
     loader = load_loader()
     hashes = check_pack_csv(pack_csv)
     pack = Pack(pack_csv, loader)
@@ -676,6 +707,269 @@ def run_a1(args):
     return 0
 
 
+# ---------------------------------------------------------------- fit months only
+
+def prepare_fit_months(pack_csv):
+    """prepare() restricted to fit months. The Parquet is read with a received_dttm filter, so no
+    held-out row is loaded. Fit-month rule flags equal prepare()'s: incidents never span the split
+    and a fit run's prior row is always a fit-month row. The regression test checks the result."""
+    ensure_pack_csv(pack_csv)
+    loader = load_loader()
+    hashes = check_pack_csv(pack_csv)
+    pack = Pack(pack_csv, loader)
+    d = load_runs(fit_only=True)
+    d["split"] = split_of(d.received_dttm)
+    if (d.split != "fit").any():
+        raise Refuse("a non-fit row reached the fit-month preparation")
+    f, inc, info = rule_flags(d, pack)
+    prov = {"parquet_sha256": PARQUET_SHA, "loader_sha256": LOADER_SHA, "pack_csv_sha256": hashes,
+            "pack_snap": pack.counts, "numpy": np.__version__, "pandas": pd.__version__, "python": sys.version.split()[0],
+            "first_engine": info, "rows_read": len(d), "read_filter": "received_dttm < %s" % HELD_START.date()}
+    return pack, f, inc, prov
+
+
+def refit_a1(pack_csv=DEFAULT_PACK_CSV):
+    """The A1 fit recomputed in memory from fit months only. Returns (g, a, k, residuals, pack, prov)."""
+    pack, f, inc, prov = prepare_fit_months(pack_csv)
+    g, a, k, res = fit_block(f, pack)
+    return g, a, k, res, pack, prov
+
+
+# ---------------------------------------------------------------- door one (DEVIATIONS.md, entry 1)
+
+H_DOOR = 50                 # 48 TICK hops plus AT and SERVES
+ATTACH_HOPS = 2             # AT and SERVES
+PALE_TICK = 80              # Claim B's registered free-flow contour
+DOOR_OUT = ("S13",)
+SECOND_OUT = "S43"
+NO_ENGINE = ("S49",)        # labelled Station:Ready in the pack, but holds no engine (PREREGISTERED.md, Stations)
+BUCKET_W, BUCKET_MIN_N, NINETY = 5, 100, 0.90
+
+
+def h_tick(a, k, within_s=WITHIN_S, tick_s=TICK_S):
+    """Any-city rule: H_TICK = floor((240 - a) / (k x tick_s))."""
+    return int(math.floor((within_s - a) / (k * tick_s)))
+
+
+def crossing(a, k, within_s=WITHIN_S, tick_s=TICK_S):
+    return (within_s - a) / (k * tick_s)
+
+
+def crossing_bootstrap(g, reps=REPLICATES):
+    """95% interval of the crossing; a and k refitted per replicate on fit-month incidents."""
+    g = bootstrap_order(g)
+    x = TICK_S * g.hops.to_numpy(dtype=float)
+    y = g.travel_s.to_numpy(dtype=float)
+    vals = []
+    for idx in bootstrap_indices(len(y), reps=reps):
+        a, k = fit_ak(x[idx], y[idx])
+        vals.append(crossing(a, k))
+    return ci(vals)
+
+
+def logistic_fit(hops, within, tol=1e-12, it=100):
+    """logit P(within) = b0 + b1 x hops by iteratively reweighted least squares."""
+    X = np.column_stack([np.ones(len(hops)), np.asarray(hops, dtype=float)])
+    y = np.asarray(within, dtype=float)
+    b = np.zeros(2)
+    for _ in range(it):
+        p = 1 / (1 + np.exp(-(X @ b)))
+        w = p * (1 - p)
+        step = np.linalg.solve(X.T @ (X * w[:, None]), X.T @ (y - p))
+        b = b + step
+        if np.max(np.abs(step)) < tol:
+            break
+    else:
+        raise Refuse("logistic fit did not converge")
+    return float(b[0]), float(b[1])
+
+
+def contiguous_bucket_line(hops, within, width=BUCKET_W, min_n=BUCKET_MIN_N, share=NINETY):
+    """Upper bound of the last bucket in the run from 0 hops in which every bucket has n >= min_n
+    and a share within 240 s >= share. None if the first bucket fails."""
+    hops = np.asarray(hops); within = np.asarray(within, dtype=bool)
+    line, lo = None, 0
+    while True:
+        m = (hops >= lo) & (hops < lo + width)
+        if int(m.sum()) < min_n or within[m].mean() < share:
+            return line
+        line = lo + width - 1
+        lo += width
+
+
+def zone_hops(pack):
+    """TICK hops from every engine station's junction to every zone's junction (BFS on tick.csv)."""
+    zones, zj = [], {}
+    with open(os.path.join(pack.dir, "serves.csv"), newline="", encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            zj[r[":END_ID"]] = int(r[":START_ID"][1:])
+    with open(os.path.join(pack.dir, "zone.csv"), newline="", encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            zones.append((r["id:ID"], int(r["pop:int"])))
+    D = np.array([[pack.hops(s, zj[z]) for z, _ in zones] for s in pack.engine_stations], dtype=np.int32)
+    return ["S%d" % s for s in pack.engine_stations], zones, D
+
+
+def bfs_beyond(stations, zones, D, h_tick_max, out=()):
+    """People and zones beyond h_tick_max TICK hops of every engine station not in out."""
+    keep = [i for i, s in enumerate(stations) if s not in out]
+    b = D[keep].min(0) > h_tick_max
+    pop = np.array([p for _, p in zones])
+    return int(pop[b].sum()), int(b.sum())
+
+
+def find_relate(arg=None):
+    import shutil
+    cands = [arg, os.environ.get("RELATE"),
+             os.path.join(os.path.dirname(REPO), "tools", "bin", "relate.exe"),
+             os.path.join(os.path.dirname(REPO), "tools", "bin", "relate"), shutil.which("relate")]
+    for c in cands:
+        if c and os.path.exists(c):
+            return c
+    raise Refuse("no relate binary: pass --relate or set RELATE")
+
+
+def run_door(args):
+    import subprocess
+    sys.path.insert(0, HERE)
+    import gate_check as GC
+    fitjson = json.load(open(os.path.join(RESULTS, "A1_fit.json"), encoding="utf-8"))
+    heldjson = json.load(open(os.path.join(RESULTS, "A1_heldout.json"), encoding="utf-8"))
+    a, k, n = fitjson["a_s"], fitjson["k"], fitjson["n"]
+    relate = find_relate(args.relate)
+    pack_sha = sha256_file(args.pack)
+    ver = subprocess.run([relate, "--version"], env=dict(os.environ, DO_NOT_TRACK="1"), capture_output=True,
+                         text=True, timeout=60).stdout.strip().splitlines()[0]
+
+    # fit months: refit, statistics at the line, the 90% line
+    g, ra, rk, res, pack, prov = refit_a1(args.pack_csv)
+    refit_ok = (ra, rk, len(g)) == (a, k, n)
+    if not refit_ok:
+        raise Refuse("in-memory refit (a=%r, k=%r, n=%d) does not match A1_fit.json" % (ra, rk, len(g)))
+    hops = g.hops.to_numpy()
+    within = g.travel_s.to_numpy(dtype=float) <= WITHIN_S
+    ht = h_tick(a, k)
+    if ht + ATTACH_HOPS != args.h_door:
+        raise Refuse("H_TICK %d + 2 != --h-door %d" % (ht, args.h_door))
+    cx = crossing(a, k)
+    cx_ci = crossing_bootstrap(g)
+    band_tick = [int(math.floor(cx_ci[0])), int(math.floor(cx_ci[1]))]
+    b0, b1 = logistic_fit(hops, within)
+    p_line = 1 / (1 + math.exp(-(b0 + b1 * ht)))
+    ninety_logistic = (math.log(NINETY / (1 - NINETY)) - b0) / b1
+    ninety_bucket = contiguous_bucket_line(hops, within)
+    ninety_ticks = sorted({int(ninety_bucket), int(math.floor(ninety_logistic))})
+    near = (hops >= band_tick[0]) & (hops <= band_tick[1])
+    print("fit months: n %d, a %.4f, k %.6f, refit matches A1_fit.json" % (len(g), a, k), flush=True)
+
+    # BFS on the pack CSVs, for the cross-check
+    stations, zones, D = zone_hops(pack)
+    total = int(sum(p for _, p in zones))
+
+    walks = [("all_ready", args.h_door, ()), ("s13_out", args.h_door, DOOR_OUT),
+             ("s13_s43_out", args.h_door, DOOR_OUT + (SECOND_OUT,)),
+             ("band_low", band_tick[1] + ATTACH_HOPS, DOOR_OUT), ("band_high", band_tick[0] + ATTACH_HOPS, DOOR_OUT),
+             ("pale_80", PALE_TICK + ATTACH_HOPS, DOOR_OUT)]
+    walks += [("ninety_%d" % t, t + ATTACH_HOPS, DOOR_OUT) for t in ninety_ticks]
+    S = {}
+    for key, hd, out in walks:
+        p = GC.live_profile(relate, args.pack, hd, out + NO_ENGINE)
+        row = p["row"]
+        bp, bz = bfs_beyond(stations, zones, D, hd - ATTACH_HOPS, out)
+        st = {"H_door": hd, "H_TICK": hd - ATTACH_HOPS, "out": list(out), "no_engine_excluded": list(NO_ENGINE),
+              "people_within": row["people_within"],
+              "people_beyond": row["people_beyond"], "share_beyond": row["people_beyond"] / total,
+              "zones_beyond_bfs": bz, "bfs_people_beyond": bp, "bfs_match": bp == row["people_beyond"],
+              "kernel_frontier_nfa": "[kernel frontier-nfa]" in p["expand"],
+              "declined_exhausted_0": "declined-exhausted=0" in p["expand"], "kernel_ok": p["kernel_ok"],
+              "statement_ms": p["statement_ms"], "wall_s": p["wall_s"], "expand": p["expand"]}
+        if row["people_within"] + row["people_beyond"] != total:
+            raise Refuse("%s: within + beyond != %d" % (key, total))
+        if not st["bfs_match"]:
+            raise Refuse("%s: Relate %d beyond, BFS %d" % (key, row["people_beyond"], bp))
+        if not st["kernel_ok"]:
+            raise Refuse("%s: door one left the frontier kernel: %s" % (key, p["expand"][:200]))
+        S[key] = st
+        print("%-12s H_door %3d out %-8s beyond %7d within %7d bfs %7d %s %s ms" % (
+            key, hd, ",".join(out) or "-", row["people_beyond"], row["people_within"], bp,
+            "frontier-nfa" if st["kernel_ok"] else "KERNEL?", p["statement_ms"]), flush=True)
+
+    hm = heldjson["evaluation"]["predictors"]
+    nin = {str(t): {"H_TICK": t, "people_beyond": S["ninety_%d" % t]["people_beyond"],
+                    "share_beyond": S["ninety_%d" % t]["share_beyond"]} for t in ninety_ticks}
+    o = {
+        "claim": "door one", "deviation": "DEVIATIONS.md, entry 1", "basis": "fit months only for every fitted figure",
+        "pack": {"file": "packs/san-francisco.rl", "sha256": pack_sha, "relate": ver, "read_only": True},
+        "pack_csv": {"sha256": prov["pack_csv_sha256"], "source": "cities/sf.yaml via tools/osm_to_graph.py --emit-csv"},
+        "calibration": {"a_s": a, "k": k, "n": n, "tick_s": TICK_S, "r2": res["r2"], "refit_matches_A1_fit": refit_ok,
+                        "fit_window": "2025-09-01 to 2026-04-30", "rows_read": prov["rows_read"], "read_filter": prov["read_filter"]},
+        "rule": {"within_s": WITHIN_S, "H_TICK": ht, "H_door": args.h_door, "attach_hops": ATTACH_HOPS,
+                 "crossing_hops": cx, "fitted_s_at_H_TICK": a + k * TICK_S * ht,
+                 "fitted_s_at_H_TICK_plus_1": a + k * TICK_S * (ht + 1), "free_flow_s_per_hop": TICK_S,
+                 "minutes": WITHIN_S / 60},
+        "population": {"total": total, "zones": len(zones), "engine_stations": len(stations)},
+        "headline": {"all_ready": S["all_ready"]["people_beyond"], "s13_out": S["s13_out"]["people_beyond"],
+                     "s13_s43_out": S["s13_s43_out"]["people_beyond"], "s13_out_share": S["s13_out"]["share_beyond"],
+                     "added_by_s13": S["s13_out"]["people_beyond"] - S["all_ready"]["people_beyond"],
+                     "added_by_s43_after_s13": S["s13_s43_out"]["people_beyond"] - S["s13_out"]["people_beyond"],
+                     "engines": {"first_out": 13, "second_out": 43},
+                     "note": "added_* are differences of two measured walks"},
+        "band": {"crossing_ci95_hops": cx_ci, "replicates": REPLICATES, "seed": SEED, "band_TICK": band_tick,
+                 "band_H_door": [band_tick[0] + ATTACH_HOPS, band_tick[1] + ATTACH_HOPS],
+                 "people_beyond_low": S["band_low"]["people_beyond"], "people_beyond_high": S["band_high"]["people_beyond"],
+                 "method": "a and k refitted on 2,000 bootstrap replicates of fit-month incidents, seed 20261207; "
+                           "band = floor of each bound; S13 out"},
+        "pale_line": {"H_TICK": PALE_TICK, "H_door": PALE_TICK + ATTACH_HOPS, "free_flow_s": PALE_TICK * TICK_S,
+                      "fitted_s": a + k * TICK_S * PALE_TICK, "people_beyond": S["pale_80"]["people_beyond"],
+                      "label": "4 minutes of free-flow driving; Claim B's registered contour"},
+        "fit_months": {"n": int(len(g)), "share_within_240": float(within.mean()),
+                       "logistic": {"b0": b0, "b1": b1, "p_within_at_H_TICK": p_line, "in_10_at_H_TICK": int(round(10 * p_line))},
+                       "runs_in_band": {"hops": band_tick, "n": int(near.sum()), "share_within_240": float(within[near].mean())},
+                       "ninety_line": {"share": NINETY, "bucket_rule_H_TICK": ninety_bucket, "logistic_H_TICK": ninety_logistic,
+                                       "H_TICK_used": ninety_ticks, "s13_out": nin,
+                                       "share_beyond_min": min(v["share_beyond"] for v in nin.values()),
+                                       "share_beyond_max": max(v["share_beyond"] for v in nin.values())}},
+        "A1_heldout": {"n": heldjson["evaluation"]["n"], "mae_map_s": hm["map"]["mae_s"],
+                       "mae_free_flow_s": hm["free_flow"]["mae_s"], "mae_iso_rand_s": hm["iso_rand"]["mae_s"],
+                       "within_240_accuracy_map": hm["map"]["within_240_accuracy"],
+                       "within_240_accuracy_free_flow": hm["free_flow"]["within_240_accuracy"],
+                       "source": "results/A1_heldout.json, published; no held-out row is read here"},
+        "states": S,
+    }
+    write_json(os.path.join(RESULTS, "door.json"), o)
+    print(door_text(o))
+    return 0
+
+
+def door_text(o):
+    c, r, h, b, pl, fm = o["calibration"], o["rule"], o["headline"], o["band"], o["pale_line"], o["fit_months"]
+    n9, ho = fm["ninety_line"], o["A1_heldout"]
+    L = ["", "# Door one: H_door %d = %d TICK hops + AT + SERVES (%s)" % (r["H_door"], r["H_TICK"], o["pack"]["relate"]),
+         "calibration: a = %.4f s, k = %.6f, n = %d, R2 = %.4f, refit matches A1_fit.json: %s"
+         % (c["a_s"], c["k"], c["n"], c["r2"], c["refit_matches_A1_fit"]),
+         "fitted travel: %.1f s at %d hops, %.1f s at %d; crossing %.2f hops (95%% %.2f to %.2f)"
+         % (r["fitted_s_at_H_TICK"], r["H_TICK"], r["fitted_s_at_H_TICK_plus_1"], r["H_TICK"] + 1, r["crossing_hops"],
+            b["crossing_ci95_hops"][0], b["crossing_ci95_hops"][1]),
+         "all ready: %d beyond" % h["all_ready"],
+         "S13 out: %d beyond (%.1f%%), %d more than all ready" % (h["s13_out"], 100 * h["s13_out_share"], h["added_by_s13"]),
+         "S13 and S43 out: %d beyond, measured; S43 adds %d" % (h["s13_s43_out"], h["added_by_s43_after_s13"]),
+         "band (S13 out): %d at %d TICK hops to %d at %d TICK hops"
+         % (b["people_beyond_low"], b["band_TICK"][1], b["people_beyond_high"], b["band_TICK"][0]),
+         "pale %d-hop line (S13 out): %d beyond; %.1f s fitted, %d s free-flow"
+         % (pl["H_TICK"], pl["people_beyond"], pl["fitted_s"], pl["free_flow_s"]),
+         "fit months: %.1f%% within 240 s; P(within) at %d hops %.4f (about %d in 10); runs at %d to %d hops %.1f%% (n %d)"
+         % (100 * fm["share_within_240"], r["H_TICK"], fm["logistic"]["p_within_at_H_TICK"], fm["logistic"]["in_10_at_H_TICK"],
+            fm["runs_in_band"]["hops"][0], fm["runs_in_band"]["hops"][1], 100 * fm["runs_in_band"]["share_within_240"],
+            fm["runs_in_band"]["n"]),
+         "90%% line: bucket rule %s hops, logistic %.2f hops; S13 out beyond %.1f%% to %.1f%%"
+         % (n9["bucket_rule_H_TICK"], n9["logistic_H_TICK"], 100 * n9["share_beyond_min"], 100 * n9["share_beyond_max"]),
+         "A1 held-out: MAE %.1f s map, %.1f s free-flow; within-240 accuracy %.1f%% map, %.1f%% free-flow"
+         % (ho["mae_map_s"], ho["mae_free_flow_s"], 100 * ho["within_240_accuracy_map"], 100 * ho["within_240_accuracy_free_flow"]),
+         "every walk: frontier-nfa, declined-exhausted=0, BFS agrees",
+         "wrote results/door.json"]
+    return "\n".join(L)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="cover_prove")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -686,8 +980,15 @@ def main(argv=None):
     m.add_argument("--final-heldout-once", action="store_true")
     p.add_argument("--pack-csv", default=DEFAULT_PACK_CSV)
     p.add_argument("--results", default=RESULTS)
+    q = sub.add_parser("door")
+    q.add_argument("--pack", default=PACK_RL)
+    q.add_argument("--pack-csv", default=DEFAULT_PACK_CSV)
+    q.add_argument("--relate")
+    q.add_argument("--h-door", type=int, default=H_DOOR)
     args = ap.parse_args(argv)
     try:
+        if args.cmd == "door":
+            return run_door(args)
         return run_a1(args)
     except Refuse as e:
         print("REFUSED: %s" % e, file=sys.stderr)
