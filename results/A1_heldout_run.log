@@ -1,0 +1,32 @@
+# A1 rules (counts only)
+{"duplicates_removed": 0, "onscene_ties": 13, "ties_resolved_by": {"response_dttm": 12, "unit_sequence": 1, "call_number": 0, "unit_id": 0, "unresolved": 0}}
+| rule | fit sequential | fit independent | fit remaining | held sequential | held independent | held remaining |
+|---|---|---|---|---|---|---|
+| D0 | 8823 | 8823 | 58903 | 4668 | 4668 | 28250 |
+| D1 | 0 | 0 | 58903 | 0 | 0 | 28250 |
+| D2 | 0 | 0 | 58903 | 0 | 0 | 28250 |
+| D3 | 18 | 18 | 58885 | 0 | 0 | 28250 |
+| D4 | 2717 | 2717 | 56168 | 1253 | 1253 | 26997 |
+| D5 | 1 | 1 | 56167 | 1 | 1 | 26996 |
+| D6 | 10 | 11 | 56157 | 9 | 12 | 26987 |
+| D7 | 7373 | 8213 | 48784 | 3354 | 3705 | 23633 |
+fit: incidents 67726, first engines 58903, A1 48784, A1 before D6 48793 (D6 removes 9), audit-definition A1 48818 / A2 56181, travel-ambiguous 18, gap-ambiguous 31, D4 not evaluable 18, D6 not evaluable 0, fq {"ambiguous_gap": 31, "gap_le_600": 8130, "no_prior": 32, "overlap": 20, "pass": 50690}
+held: incidents 32918, first engines 28250, A1 23633, A1 before D6 23641 (D6 removes 8), audit-definition A1 23641 / A2 26996, travel-ambiguous 0, gap-ambiguous 0, D4 not evaluable 0, D6 not evaluable 0, fq {"gap_le_600": 3689, "overlap": 16, "pass": 24545}
+
+## A1 HELD-OUT (May to Aug 2026), one shot
+
+n = 23633, a = 120.5405 s, k = 0.818278
+
+| predictor | MAE s | 95% CI | within-240 accuracy | 95% CI |
+|---|---|---|---|---|
+| map | 65.42 | 64.33 to 66.59 | 0.8019 | 0.7964 to 0.8069 |
+| free_flow | 106.03 | 104.71 to 107.48 | 0.7939 | 0.7883 to 0.7990 |
+| iso_rand | 102.36 | 101.04 to 103.81 | 0.7893 | 0.7837 to 0.7944 |
+
+| paired difference | point s | 95% CI | wholly below 0 |
+|---|---|---|---|
+| MAE_map - MAE_free_flow | -40.61 | -41.41 to -39.80 | True |
+| MAE_map - MAE_iso_rand | -36.94 | -37.76 to -36.09 | True |
+
+Lift: lift
+Nulls in evaluated rows: {"travel_s": 0, "hops": 0, "d_miles": 0, "lat": 0, "lon": 0}
