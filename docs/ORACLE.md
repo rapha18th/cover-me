@@ -103,6 +103,8 @@ Held-out population, from the same file: 32,918 incidents, 28,250 first-engine i
 
 The calibrated map misses the clock by about 65 s on a typical held-out run. Free-flow misses by about 106 s. ISO/RAND misses by about 102 s. The map is about 41 s closer than free-flow and about 37 s closer than ISO/RAND. Both confidence intervals sit wholly below zero. A1 shows lift as registered.
 
-The fit has two parts. The intercept a is about 2 minutes, a fixed cost on every run that hop count does not see. The slope k is 0.818, so each second of hop time adds about 0.82 s of observed travel. Hop count carries the signal. The calibration turns it into minutes.
+The fit has two parts. The intercept a is about 2 minutes, a fixed cost on every run that hop count does not see. The slope k is 0.818, so each second of hop time adds about 0.82 s of observed travel. On the fit months the model explains 13.2% of the variance in travel time (R² = 0.132), and its residual MAE is 66.70 s (`results/A1_fit.json`). Most of the gain over the two baselines comes from the intercept, which removes a fixed bias of about 2 minutes. Hop count accounts for the part of the variance the model explains. Much of each run's travel time depends on things the street graph does not hold.
+
+Under this calibration, 240 s of predicted travel is (240 - 120.54) / (0.8183 × 3) = 48.7 TICK hops. Door one's 80 TICK hops are 4 minutes of free-flow hop time, which this calibration predicts as about 5.3 minutes of driving. Door one's contour is a free-flow contour, not a calibrated 4-minute arrival.
 
 The within-240 call improves less. The map is right on 80.2% of runs, against 79.4% for free-flow and 78.9% for ISO/RAND. The accuracy intervals of map and free-flow overlap. The lift rule uses MAE only, so this decides nothing. It is reported as measured.

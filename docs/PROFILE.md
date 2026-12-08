@@ -153,6 +153,7 @@ The latency budget is decided in GitHub-hosted CI (`PREREGISTERED.md`, "Latency 
 
 | Run | Commit | Ubuntu median wall | Windows median wall | macOS median wall | Max of 30 runs | Plan check |
 |---|---|---|---|---|---|---|
-| 48009523525 (authoritative) | `5e27b02` | 1.03 s | 1.30 s | 0.65 s | 1.32 s | `[kernel frontier-nfa]`, declined-exhausted = 0 on every timed run; six ballast isolation counts match |
+| 48009523525 (authoritative for Gate 0) | `5e27b02` | 1.03 s | 1.30 s | 0.65 s | 1.32 s | `[kernel frontier-nfa]`, declined-exhausted = 0 on every timed run; six ballast isolation counts match |
+| 48018214311 (Gate 1, reads `packs/san-francisco.rl`) | `0f33b49` | 1.15 s | 1.17 s | 0.89 s | 1.86 s | `[kernel frontier-nfa]`, declined-exhausted = 0 on every timed run; six ballast isolation counts match; logs in `work/g1/ci/` |
 
 The budget is a median under 2,000 ms on every OS. Run 48009523525 meets it. Its raw logs are archived in `work/g0/ci/`. The median is the upper median of 10 runs, `sorted(walls)[5]`.
