@@ -1,36 +1,103 @@
 {
-  "what": "GitHub Actions timings of tests/ci_smoke.py, read from the job logs with gh run view --log",
-  "budget": {"median_wall_s_below": 2.0, "median": "upper median of 10 runs, sorted(walls)[5]",
-             "applies_to": "door one, H_door 50 (DEVIATIONS.md, entry 11)"},
-  "runs": [
-    {
-      "run_id": 48079710314,
-      "commit": "e521e7898427f93334751d0f9a756d7e5b6db85c",
-      "relate": "1.5.0",
-      "conclusion": "failure",
-      "note": "The 82-hop free-flow contour missed the 2 s median on Windows. This run led to DEVIATIONS.md entry 11.",
-      "jobs": {
-        "windows-latest": {
-          "job_id": 147524107682,
-          "conclusion": "failure",
-          "contour_82": {"wall_s": [2.17, 2.02, 2.38, 2.27, 2.19, 1.55, 1.63, 1.52, 1.52, 1.47],
-                         "statement_ms": [1303, 1149, 1189, 1150, 798, 731, 773, 721, 723, 684],
-                         "median_wall_s": 2.02, "min_wall_s": 1.47, "max_wall_s": 2.38},
-          "door_one_single_wall_s": 1.14
-        },
-        "macos-latest": {
-          "job_id": 147524107212,
-          "conclusion": "success",
-          "contour_82": {"median_wall_s": 0.80, "min_wall_s": 0.73, "max_wall_s": 0.93},
-          "door_one": {"median_wall_s": 0.43, "min_wall_s": 0.41, "max_wall_s": 0.46}
-        },
-        "ubuntu-latest": {
-          "job_id": 147524107699,
-          "conclusion": "success",
-          "contour_82": {"median_wall_s": 0.89, "min_wall_s": 0.85, "max_wall_s": 0.94},
-          "door_one": {"median_wall_s": 0.53, "min_wall_s": 0.52, "max_wall_s": 0.55}
-        }
-      }
+ "what": "GitHub Actions timings of tests/ci_smoke.py, read from the job logs with gh run view --log",
+ "budget": {
+  "median_wall_s_below": 2.0,
+  "median": "upper median of 10 runs, sorted(walls)[5]",
+  "applies_to": "door one, H_door 50 (DEVIATIONS.md, entry 11)"
+ },
+ "runs": [
+  {
+   "run_id": 48079710314,
+   "commit": "e521e7898427f93334751d0f9a756d7e5b6db85c",
+   "relate": "1.5.0",
+   "conclusion": "failure",
+   "note": "The 82-hop free-flow contour missed the 2 s median on Windows. This run led to DEVIATIONS.md entry 11.",
+   "jobs": {
+    "windows-latest": {
+     "job_id": 147524107682,
+     "conclusion": "failure",
+     "contour_82": {
+      "wall_s": [
+       2.17,
+       2.02,
+       2.38,
+       2.27,
+       2.19,
+       1.55,
+       1.63,
+       1.52,
+       1.52,
+       1.47
+      ],
+      "statement_ms": [
+       1303,
+       1149,
+       1189,
+       1150,
+       798,
+       731,
+       773,
+       721,
+       723,
+       684
+      ],
+      "median_wall_s": 2.02,
+      "min_wall_s": 1.47,
+      "max_wall_s": 2.38
+     },
+     "door_one_single_wall_s": 1.14
+    },
+    "macos-latest": {
+     "job_id": 147524107212,
+     "conclusion": "success",
+     "contour_82": {
+      "median_wall_s": 0.8,
+      "min_wall_s": 0.73,
+      "max_wall_s": 0.93
+     },
+     "door_one": {
+      "median_wall_s": 0.43,
+      "min_wall_s": 0.41,
+      "max_wall_s": 0.46
+     }
+    },
+    "ubuntu-latest": {
+     "job_id": 147524107699,
+     "conclusion": "success",
+     "contour_82": {
+      "median_wall_s": 0.89,
+      "min_wall_s": 0.85,
+      "max_wall_s": 0.94
+     },
+     "door_one": {
+      "median_wall_s": 0.53,
+      "min_wall_s": 0.52,
+      "max_wall_s": 0.55
+     }
     }
-  ]
+   }
+  }
+ ],
+ "gate3_green_run": {
+  "run_id": 48144685187,
+  "commit": "b41cee8",
+  "jobs": 8,
+  "conclusion": "success",
+  "matrix": "relate 1.5.0 and 1.6.0 x ubuntu, macos, windows; live loop on ubuntu and macos (1.5.0)",
+  "logs": "work/g3/ci/ (owner's archive)"
+ },
+ "gate3_failed_runs": [
+  {
+   "run_id": 48138727428,
+   "commit": "177276a",
+   "cause": "tools/gate_model.py stored with LF; its pin is on CRLF bytes",
+   "fix": "5100b68"
+  },
+  {
+   "run_id": 48141932421,
+   "commit": "5100b68",
+   "cause": "Windows: os.path.relpath across drives C: and D:; Linux and macOS: A1 refit differs in the last bits",
+   "fix": "b41cee8, DEVIATIONS 18"
+  }
+ ]
 }

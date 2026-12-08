@@ -60,11 +60,12 @@ jobs:
         run: python tests/ci_city.py "$RELATE"
 
   live-loop:
-    name: live loop (${{ matrix.os }}, relate 1.5.0)
+    name: live loop (${{ matrix.os }}, relate ${{ matrix.relate }})
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest]
+        relate: ["1.5.0", "1.6.0"]
         include:
           - os: ubuntu-latest
             asset: relate-linux-amd64
@@ -79,10 +80,10 @@ jobs:
           python-version: "3.12"
       - name: Install Python packages
         run: python -m pip install numpy==2.4.6 pandas==3.0.5 pyarrow==23.0.1 scipy==1.18.0
-      - name: Fetch Relate 1.5.0 and check its hash against assets.json and the pin
+      - name: Fetch Relate ${{ matrix.relate }} and check its hash against assets.json and the pin
         shell: bash
         run: |
-          python tests/ci_relate.py 1.5.0 "${{ matrix.asset }}" bin | tee relate.log
+          python tests/ci_relate.py "${{ matrix.relate }}" "${{ matrix.asset }}" bin | tee relate.log
           echo "RELATE=$(tail -n 1 relate.log | tr -d '\r')" >> "$GITHUB_ENV"
       - name: Live loop, writer and follower, 60 s of replay
         env:
