@@ -1,11 +1,11 @@
-"""CI smoke: door one on the San Francisco pack (3 s ticks, loader v4, with ballast), on the frontier kernel, with the expected row.
+"""CI smoke: door one on packs/san-francisco.rl (3 s ticks, loader v4, ballast, graph type, point index), on the frontier kernel, with the expected row.
 
 Usage: python tests/ci_smoke.py PATH_TO_RELATE
 """
 import json, os, subprocess, sys, time
 
 RELATE = sys.argv[1]
-PACK = os.path.join(os.path.dirname(__file__), "fixtures", "cover_sf_t3.rl")
+PACK = os.path.join(os.path.dirname(__file__), "..", "packs", "san-francisco.rl")
 ENV = dict(os.environ, DO_NOT_TRACK="1")
 DOOR_ONE = ("MATCH (s:Station:Ready)-[:AT|TICK|SERVES]->{0,82}(z:Zone) WHERE s.id <> 'S13' "
             "WITH DISTINCT z WITH sum(z.pop) AS within MATCH (t:Zone) WITH within, sum(t.pop) AS total "
