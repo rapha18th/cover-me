@@ -1511,6 +1511,16 @@ PROVE_SOURCES = {
     "B Cover Me, person-minutes": "B['lift']['total_person_minutes']['cover_me']",
     "B days lower than both": "B['lift']['days_lower_than_both']",
     "B days needed": "B['lift']['days_needed']",
+    "B Cover Me above no move-up": "B['lift']['total_person_minutes']['cover_me'] / B['lift']['total_person_minutes']['no_move_up'] - 1",
+    "B Cover Me below nearest idle": "1 - B['lift']['total_person_minutes']['cover_me'] / B['lift']['total_person_minutes']['nearest_idle']",
+    "B transit a (s)": "B['provenance']['a1_fit']['a_s']",
+    "B transit minutes": "B['provenance']['a1_fit']['a_s'] / 60",
+    "door one statement ms, laptop median": "relate16['rows']['door50']['1.5.0']['timed5']['statement_ms_median']",
+    "SF oracle p95 s, registered": "float(re.search(r'SF oracle p95 = ([0-9.]+) s', prereg).group(1))",
+    "follower visible under ms, registered": "float(re.search(r'visible on the follower in under ([0-9]+) ms', prereg).group(1))",
+    "door recount about s, registered": "float(re.search(r'door one recounts in about ([0-9.]+) s', prereg).group(1))",
+    "door recount up to s, registered": "float(re.search(r'up to ([0-9.]+) s after the writer', prereg).group(1))",
+    "London Overpass extract MB": "lmanifest['merged']['bytes'] / 1e6",
 }
 
 
@@ -1523,7 +1533,8 @@ def prove_namespace():
           "A2": ld("results/A2_heldout.json"), "T": ld("results/T_heldout.json"), "Tfit": ld("results/T_fit.json"),
           "live": ld("results/live_loop.json"), "pack": ld("packs/san-francisco.pack.json"),
           "audit": ld("data/london/lfb_audit.json"), "ci": ld("results/ci.json"), "profile": ld("results/profile.json"),
-          "B": ld("results/B_heldout.json")}
+          "B": ld("results/B_heldout.json"), "relate16": ld("results/relate16.json"),
+          "lmanifest": ld("data/london/london_overpass_manifest.json"), "prereg": rd("PREREGISTERED.md")}
     import re
     ns.update({"__builtins__": {}, "re": re, "int": int, "float": float, "min": min, "max": max, "abs": abs, "sum": sum})
     return ns

@@ -40,7 +40,8 @@ def namespace():
           "A2": load("results/A2_heldout.json"), "T": load("results/T_heldout.json"), "Tfit": load("results/T_fit.json"),
           "live": load("results/live_loop.json"), "pack": load("packs/san-francisco.pack.json"),
           "audit": load("data/london/lfb_audit.json"), "ci": load("results/ci.json"), "profile": load("results/profile.json"),
-          "B": load("results/B_heldout.json")}
+          "B": load("results/B_heldout.json"), "relate16": load("results/relate16.json"),
+          "lmanifest": load("data/london/london_overpass_manifest.json"), "prereg": read("PREREGISTERED.md")}
     ns.update({"__builtins__": {}, "re": re, "int": int, "float": float, "min": min, "max": max, "abs": abs, "sum": sum})
     return ns
 
@@ -155,6 +156,16 @@ README_SOURCES = {
     "B Cover Me, person-minutes": "B['lift']['total_person_minutes']['cover_me']",
     "B days lower than both": "B['lift']['days_lower_than_both']",
     "B days needed": "B['lift']['days_needed']",
+    "B Cover Me above no move-up": "B['lift']['total_person_minutes']['cover_me'] / B['lift']['total_person_minutes']['no_move_up'] - 1",
+    "B Cover Me below nearest idle": "1 - B['lift']['total_person_minutes']['cover_me'] / B['lift']['total_person_minutes']['nearest_idle']",
+    "B transit a (s)": "B['provenance']['a1_fit']['a_s']",
+    "B transit minutes": "B['provenance']['a1_fit']['a_s'] / 60",
+    "door one statement ms, laptop median": "relate16['rows']['door50']['1.5.0']['timed5']['statement_ms_median']",
+    "SF oracle p95 s, registered": "float(re.search(r'SF oracle p95 = ([0-9.]+) s', prereg).group(1))",
+    "follower visible under ms, registered": "float(re.search(r'visible on the follower in under ([0-9]+) ms', prereg).group(1))",
+    "door recount about s, registered": "float(re.search(r'door one recounts in about ([0-9.]+) s', prereg).group(1))",
+    "door recount up to s, registered": "float(re.search(r'up to ([0-9.]+) s after the writer', prereg).group(1))",
+    "London Overpass extract MB": "lmanifest['merged']['bytes'] / 1e6",
 }
 R = README_SOURCES
 
@@ -169,15 +180,17 @@ PROSE = [
     ("README.md", "That figure is door one", "0.818", R["k"]),
     ("README.md", "That figure is door one", "0.13", R["R2, fit months"]),
     ("README.md", "That figure is door one", "6", R["in 10 within 240 s at the line"]),
+    ("README.md", "That figure is door one", "47", R["SF band low, TICK hops"]),
+    ("README.md", "That figure is door one", "49", R["SF band high, TICK hops"]),
     ("README.md", "That figure is door one", "53,461", R["band low, people beyond"]),
     ("README.md", "That figure is door one", "65,852", R["band high, people beyond"]),
     ("README.md", "is 48 TICK hops plus", "48", R["door one TICK hops"]),
-    ("README.md", "frontier edges in", "181,716", R["frontier edges, Engine 13 out"]),
-    ("README.md", "frontier edges in", "279", R["statement ms, Engine 13 out"]),
+    ("README.md", "frontier edges", "181,716", R["frontier edges, Engine 13 out"]),
+    ("README.md", "Its median statement time", "239.5", R["door one statement ms, laptop median"]),
     ("README.md", "From 40 hops up", "40", R["walker first timeout, hops"]),
     ("README.md", "the gate flips at", "90", R["bare-pack flip, hops"]),
-    ("README.md", "TICK edges to sinks", "1,024", R["ballast degree"]),
-    ("README.md", "The flip moves to", "4", R["ballast flip, hops"]),
+    ("README.md", "TICK edges to", "1,024", R["ballast degree"]),
+    ("README.md", "moves the flip to", "4", R["ballast flip, hops"]),
     ("README.md", "REACHES from each station", "82", R["pale line H_door"]),
     ("README.md", "REACHES from each station", "3,555", R["REACHES rows"]),
     ("README.md", "REACHES from each station", "466", R["BACKFILLS rows"]),
@@ -190,12 +203,11 @@ PROSE = [
     ("README.md", "held-out runs, the map's MAE", "102.4", R["A1 ISO/RAND MAE"]),
     ("README.md", "held-out runs, the map's MAE", "−40.6", R["A1 map minus free-flow"]),
     ("README.md", "held-out runs, the map's MAE", "−36.9", R["A1 map minus ISO/RAND"]),
-    ("README.md", "residual error stays near", "0.13", R["A1 R2"]),
-    ("README.md", "residual error stays near", "65", R["A1 map MAE"]),
-    ("README.md", "residual error stays near", "120.5", R["A1 a"]),
-    ("README.md", "residual error stays near", "80.2%", R["A1 map within-240"]),
-    ("README.md", "residual error stays near", "79.4%", R["A1 free-flow within-240"]),
-    ("README.md", "residual error stays near", "78.9%", R["A1 ISO/RAND within-240"]),
+    ("README.md", "Most of the gain comes from", "0.13", R["A1 R2"]),
+    ("README.md", "Most of the gain comes from", "120.5", R["A1 a"]),
+    ("README.md", "Most of the gain comes from", "80.2%", R["A1 map within-240"]),
+    ("README.md", "Most of the gain comes from", "79.4%", R["A1 free-flow within-240"]),
+    ("README.md", "Most of the gain comes from", "78.9%", R["A1 ISO/RAND within-240"]),
     ("README.md", "held-out incidents, live readiness", "26,987", R["A2 n"]),
     ("README.md", "held-out incidents, live readiness", "+7.15", R["A2 recall gain, points"]),
     ("README.md", "held-out incidents, live readiness", "408", R["A2 late arrivals caught"]),
@@ -208,7 +220,21 @@ PROSE = [
     ("README.md", "first-pump runs with exact coordinates", "19,810", R["T n"]),
     ("README.md", "lost to London's own fit by", "30.33", R["T borrowed minus own"]),
     ("README.md", "lost to London's own fit by", "3.33", R["T borrowed minus ISO/RAND"]),
-    ("README.md", "lost to London's own fit by", "106", R["T band_s"]),
+    ("README.md", "lost to London's own fit by", "27.00", R["T own beats ISO/RAND by"]),
+    ("README.md", "San Francisco carries two bands", "47", R["SF band low, TICK hops"]),
+    ("README.md", "San Francisco carries two bands", "49", R["SF band high, TICK hops"]),
+    ("README.md", "San Francisco carries two bands", "53,461", R["band low, people beyond"]),
+    ("README.md", "San Francisco carries two bands", "65,852", R["band high, people beyond"]),
+    ("README.md", "San Francisco carries two bands", "47.25", R["SF oracle p95 s, registered"]),
+    ("README.md", "San Francisco carries two bands", "106.03", R["T sf_marginal_band_s"]),
+    ("README.md", "visible on the follower in under", "150", R["follower visible under ms, registered"]),
+    ("README.md", "visible on the follower in under", "1.1", R["door recount about s, registered"]),
+    ("README.md", "visible on the follower in under", "2.6", R["door recount up to s, registered"]),
+    ("README.md", "Cover Me lost to making no moves", "9.4%", R["B Cover Me above no move-up"]),
+    ("README.md", "Cover Me lost to making no moves", "21%", R["B Cover Me below nearest idle"]),
+    ("README.md", "zero coverage in transit", "120.5", R["B transit a (s)"]),
+    ("README.md", "zero coverage in transit", "2", R["B transit minutes"]),
+    ("README.md", "MB Overpass extract", "181", R["London Overpass extract MB"]),
     ("README.md", "withholds exact coordinates", "55%", R["LFB redaction, lowest month"]),
     ("README.md", "withholds exact coordinates", "68%", R["LFB redaction, highest month"]),
     ("README.md", "withholds exact coordinates", "48,171", R["T secondary n"]),
@@ -667,16 +693,41 @@ class Numbers(unittest.TestCase):
         self.assertEqual(len(lower), B["lift"]["days_lower_than_both"])
         for k in t:
             self.assertAlmostEqual(t[k], sum(d[k]["uncovered_person_minutes"] for d in B["days"]), delta=0.01)
-        # "beat the standard nearest-idle move-up by about a fifth. It lost to making no moves."
-        self.assertIn("about a fifth", sec)
-        self.assertEqual(round(1 - t["cover_me"] / t["nearest_idle"], 1), 0.2)
-        self.assertIn("lost to making no moves", sec)
+        # The loss to no move-up comes first and carries its percentage; the scorer's blind spot is stated.
         self.assertGreater(t["cover_me"], t["no_move_up"])
+        loss = sec.index("lost to making no moves")
+        self.assertIn("%.1f%% above no move-up" % (100 * (t["cover_me"] / t["no_move_up"] - 1)), sec)
+        self.assertIn("%d%% below the standard nearest-idle" % round(100 * (1 - t["cover_me"] / t["nearest_idle"])), sec)
+        self.assertLess(loss, sec.index("below the standard nearest-idle"))
+        self.assertIn("scores the end state only and ignores coverage lost in transit", sec)
+        self.assertNotIn("about a fifth", sec)
         row = [l for l in text.splitlines() if l.startswith("| B |")]
         self.assertEqual(len(row), 1)
         frozen = re.findall(r"`([0-9a-f]{7})`", row[0])
         self.assertEqual(len(frozen), 2)
         self.assertTrue(B["provenance"]["freeze_commit"].startswith(frozen[0]))
+
+    def test_registered_follower_copy(self):
+        """The follower latency copy is PREREGISTERED.md's measured wording, verbatim."""
+        copy = re.search(r'The README and film use the measured wording: "(.*?)"', self.ns["prereg"]).group(1)
+        self.assertIn(copy, read("README.md"))
+
+    def test_band_reconciliation(self):
+        """San Francisco's per-run band is max(band_s, oracle p95), as PREREGISTERED.md, Claim T, Band fixes."""
+        b, p95 = self.ns["T"]["band_s"], ev(R["SF oracle p95 s, registered"], self.ns)
+        self.assertEqual(p95, 47.25)
+        self.assertEqual(b["sf_marginal_band_s"], max(b["band_s"], p95))
+        text = read("README.md")
+        self.assertIn("max(band_s, oracle p95 47.25 s) = 106.03 s", text)
+        self.assertIn("Tier 0", text)
+
+    def test_london_offline(self):
+        """The README names what reproduces London from the repo and what does not."""
+        text = read("README.md")
+        for f in ("data/london/london_runs.parquet", "cities/london.yaml", "thetraveller/london-osm-fetch"):
+            self.assertIn(f, text)
+        self.assertTrue(os.path.exists(os.path.join(REPO, "data", "london", "london_runs.parquet")))
+        self.assertIn(self.ns["lmanifest"]["merged"]["sha256"], read("cities/london.yaml"))
 
     def test_readme_figures_in_cover_prove(self):
         code, out = prove_output()
