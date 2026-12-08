@@ -17,7 +17,7 @@ osm:
     [out:json][timeout:180];(way["highway"~"^({classes})$"]["access"!~"^(private|no)$"]["area"!="yes"]({bbox}););(._;>;);out body;
   tiled: true
   extract_manifest: data/london/london_overpass_manifest.json
-  extract_sha256: PENDING
+  extract_sha256: 9046c6625e38ffccb585af567bd55629310be602d43cfc7043e76513e4c741ea
 
 highway:
   classes: [motorway, motorway_link, trunk, trunk_link, primary, primary_link, secondary, secondary_link, tertiary, tertiary_link, unclassified, residential, living_street, service]
@@ -86,6 +86,9 @@ population:
     out_sr: 27700
   estimates:
     # Latest ONS mid-year LSOA estimates published before 8 December 2026: mid-2025, published 1 December 2026.
+    # Verified 8 December 2026: the dataset page reads "Release date: 01 December 2026" and lists the edition
+    # "Mid-2025 including revised mid-2022 to mid-2024 (Dec 2026)". Page:
+    # https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/lowersuperoutputareamidyearpopulationestimatesnationalstatistics
     source: ONS Lower layer Super Output Area population estimates, mid-2022 to mid-2025 (broad age), Accredited Official Statistics
     url: https://www.ons.gov.uk/file?uri=/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/lowersuperoutputareamidyearpopulationestimatesnationalstatistics/mid2025includingrevisedmid2022tomid2024dec2026/sapelsoabroadage202222025.xlsx
     sheet: Mid-2025 LSOA 2021
@@ -98,12 +101,18 @@ runs:
   source: data/london/lfb_firstpump_2025-09_2026-08.parquet
   sha256: 82588d23a067548fadd2962b16ae67b0608154a9de8f610b34c444a274d7558d
   table: data/london/london_runs.parquet
-  table_sha256: PENDING
+  table_sha256: 233a915bc05bb8b6819ebb5d0d2ec0215da684533ad391a38db118671fba080e
   rules: [L0, L1, L2, L3, L4, L5, L6, L7, L8]
 
 door_one:
   # No London latency figure is set until a Greater London 3 s pack is benchmarked (PREREGISTERED.md).
-  H: PENDING
+  # H_door for the borrowed calibration (DEVIATIONS.md entry 5): SF a 120.54 s, k 0.8183,
+  # H_TICK = floor((240 - 120.54) / (0.8183 x 3)) = 48, H_door = 50.
+  # London's own fit-month a and k (results/T_fit.json: 97.69 s, 0.6317) give H_TICK 75, H_door 77.
+  # Entry 5 names the own fit for a city with engine runs. Which H London's door uses is open (DEVIATIONS.md entry 10).
+  H: 50
+  calibration: borrowed
+  gate: flip_H 12 with ballast 1024 (limit 30 at H_door 50, 57 at 77); no ballast never flips; 512 flips at 82 (work/g2/london/gate/out/london_gate.json)
 
 ballast:
   on: true

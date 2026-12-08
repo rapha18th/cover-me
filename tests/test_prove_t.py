@@ -88,7 +88,7 @@ class Guard(Base):
     def test_marker_or_result_refuses_and_marker_first(self):
         res = os.path.join(self.dir, "results")
         os.makedirs(res)
-        with mock.patch.object(pt, "RESULTS", res):
+        with mock.patch.object(pt, "RESULTS", res), mock.patch.object(pt, "preflight_final", lambda r: None):
             with self.assertRaises(pt.Refuse):  # no T_fit.json yet
                 pt.guard_final(True, res)
             self.assertFalse(os.path.exists(os.path.join(res, pt.STARTED_FILE)))
@@ -112,10 +112,77 @@ class Guard(Base):
         def fake_inputs():
             seen["marker_at_first_read"] = os.path.exists(os.path.join(res, pt.STARTED_FILE))
             raise pt.Refuse("stop")
-        with mock.patch.object(pt, "RESULTS", res), mock.patch.object(pt, "load_inputs", fake_inputs):
+        with mock.patch.object(pt, "RESULTS", res), mock.patch.object(pt, "load_inputs", fake_inputs),                 mock.patch.object(pt, "preflight_final", lambda r: None):
             rc = pt.main(["--final-heldout-once", "--results", res])
         self.assertEqual(rc, 3)
         self.assertTrue(seen.get("marker_at_first_read"))
+
+    def _preflight_env(self, res, runs_sha, summary_sha, summary=True, a1=True):
+        summ = os.path.join(self.dir, "summary.json")
+        if summary:
+            _w(summ, "{}")
+        a1p = os.path.join(res, "A1_fit.json")
+        if a1:
+            _w(a1p, json.dumps({"a_s": pt.SF_A, "k": pt.SF_K}))
+        fit = {"fits": {p: {"a_s": 1.0, "k": 1.0, "n": 1} for p in pt.POPS}}
+        _w(os.path.join(res, "T_fit.json"), json.dumps(fit))
+        return [mock.patch.object(pt, "RESULTS", res), mock.patch.object(pt, "RUNS", self.runs),
+                mock.patch.object(pt, "SUMMARY", summ), mock.patch.object(pt, "A1_FIT", a1p),
+                mock.patch.object(pt, "RUNS_SHA", runs_sha), mock.patch.object(pt, "SUMMARY_SHA", summary_sha)]
+
+    def _guard_under(self, patches, res):
+        for p in patches:
+            p.start()
+        try:
+            return pt.main(["--final-heldout-once", "--results", res])
+        finally:
+            for p in reversed(patches):
+                p.stop()
+
+    def test_preflight_failures_leave_no_marker(self):
+        """Pending pin, wrong hash, missing file: each refuses before the started marker exists."""
+        res = os.path.join(self.dir, "results"); os.makedirs(res)
+        runs_sha = pt.sha256_file(self.runs)
+        cases = [("PENDING", "PENDING", True), (runs_sha, "0" * 64, True), ("0" * 64, "x", True), (runs_sha, "x", False)]
+        for rs, ss, have_summary in cases:
+            patches = self._preflight_env(res, rs, ss, summary=have_summary)
+            summ_path = os.path.join(self.dir, "summary.json")
+            if not have_summary and os.path.exists(summ_path):
+                os.remove(summ_path)
+            loads = []
+            patches.append(mock.patch.object(pt, "load_inputs", lambda: loads.append(1)))
+            rc = self._guard_under(patches, res)
+            self.assertEqual(rc, 3, (rs, ss, have_summary))
+            self.assertEqual(loads, [])
+            self.assertFalse(os.path.exists(os.path.join(res, pt.STARTED_FILE)), (rs, ss, have_summary))
+
+    def test_preflight_bad_a1_leaves_no_marker(self):
+        res = os.path.join(self.dir, "results"); os.makedirs(res)
+        patches = self._preflight_env(res, pt.sha256_file(self.runs), None)
+        _w(os.path.join(res, "A1_fit.json"), json.dumps({"a_s": 1.0, "k": 1.0}))
+        summ = os.path.join(self.dir, "summary.json")
+        patches[-1] = mock.patch.object(pt, "SUMMARY_SHA", pt.sha256_file(summ))
+        loads = []
+        patches.append(mock.patch.object(pt, "load_inputs", lambda: loads.append(1)))
+        rc = self._guard_under(patches, res)
+        self.assertEqual(rc, 3)
+        self.assertEqual(loads, [])
+        self.assertFalse(os.path.exists(os.path.join(res, pt.STARTED_FILE)))
+
+    def test_preflight_pass_then_marker_then_load(self):
+        res = os.path.join(self.dir, "results"); os.makedirs(res)
+        patches = self._preflight_env(res, pt.sha256_file(self.runs), None)
+        summ = os.path.join(self.dir, "summary.json")
+        patches[-1] = mock.patch.object(pt, "SUMMARY_SHA", pt.sha256_file(summ))
+        seen = {}
+
+        def fake_inputs():
+            seen["marker"] = os.path.exists(os.path.join(res, pt.STARTED_FILE))
+            raise pt.Refuse("stop")
+        patches.append(mock.patch.object(pt, "load_inputs", fake_inputs))
+        rc = self._guard_under(patches, res)
+        self.assertEqual(rc, 3)
+        self.assertTrue(seen.get("marker"))
 
     def test_fit_refuses_when_frozen(self):
         res = os.path.join(self.dir, "results")
@@ -174,6 +241,18 @@ class Model(Base):
         rc = pt.rules_counts(pt.load_meta(self.runs, sha=None))
         self.assertEqual(rc["primary"]["fit"]["rules"]["L5"]["sequential"], 9)
         self.assertEqual(rc["primary"]["fit"]["survivors"], 51)
+
+
+class KernelTravelSilence(unittest.TestCase):
+    def test_pack_kernel_forms_no_travel_aggregate(self):
+        """The pack kernel only compares TravelTimeSeconds with 10 and 1,200 and copies it. No statistic."""
+        import re
+        body = open(os.path.join(os.path.dirname(pt.HERE), "tools", "london", "london_pack_body.py"), encoding="utf-8").read()
+        lines = [l for l in body.splitlines() if re.search(r"TravelTimeSeconds|travel_s|\btt\b", l)]
+        self.assertTrue(lines)
+        for l in lines:
+            code = l.split("#")[0]
+            self.assertIsNone(re.search(r"\.(mean|median|sum|std|var|quantile|describe|min|max)\(|percentile|pstats|S\[", code), l)
 
 
 if __name__ == "__main__":

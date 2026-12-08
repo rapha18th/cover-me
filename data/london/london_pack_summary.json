@@ -1,0 +1,1733 @@
+{
+ "label": "London pack and Claim T run table. Counts and hashes only. No travel statistic.",
+ "inputs": {
+  "parquet_sha256": "82588d23a067548fadd2962b16ae67b0608154a9de8f610b34c444a274d7558d",
+  "lfb_audit_sha256": "147def6f2664dbe338a568e41c5081f7942027a7241f18e7fcd61f859285b177",
+  "loader_sha256": "ecb1d69f94bf8c2124b6f76850ba0d5481e5c0bddfcf8ab5039d362274d104a0",
+  "vincenty_sha256": "372b310d437ab6f1043e8fa981b9321f8f924725e9221a0d6f00cbe8c8459f83",
+  "vincenty_source": "tools/cover_prove.py vincenty_m, byte copy",
+  "extract": {
+   "endpoints": [
+    "https://overpass-api.de/api/interpreter",
+    "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+    "https://overpass.private.coffee/api/interpreter"
+   ],
+   "grid": [
+    6,
+    6
+   ],
+   "n_tiles": 36,
+   "osm_base_range": [
+    "2026-12-08T13:21:58Z",
+    "2026-12-08T14:53:36Z"
+   ],
+   "conflicts_first_kept": {
+    "node": 0,
+    "way": 0
+   },
+   "bbox_s_w_n_e": [
+    51.2868,
+    -0.5103,
+    51.6919,
+    0.334
+   ],
+   "query_template": "[out:json][timeout:180];(way[\"highway\"~\"^({classes})$\"][\"access\"!~\"^(private|no)$\"][\"area\"!=\"yes\"]({bbox}););(._;>;);out body;"
+  },
+  "extract_merged_sha256": "9046c6625e38ffccb585af567bd55629310be602d43cfc7043e76513e4c741ea",
+  "extract_merged_bytes": 180975925,
+  "extract_gz_sha256": "fd1f3b04e9d97d032d7261e0b1531b21b3e71a507f910ba02c35cb81fd734ec5",
+  "tiles": [
+   [
+    "51.2868,-0.5103,51.354317,-0.369583",
+    "9622c3a55241f974bd2a6076995308daffb04835df556c8c92ea8152a638160e",
+    "2026-12-08T13:21:58Z"
+   ],
+   [
+    "51.2868,-0.369583,51.354317,-0.228867",
+    "166cc8b6d1afc9ff4d6476abf3bcfec60230d4ec1105e7e0d3b1ff9ec4fb7c31",
+    "2026-12-08T13:21:58Z"
+   ],
+   [
+    "51.2868,-0.228867,51.354317,-0.08815",
+    "dfde01180a51aaaf5fad8f19047de0dbc10d7713e99cfab17a3446de33e7ad4b",
+    "2026-12-08T13:23:59Z"
+   ],
+   [
+    "51.2868,-0.08815,51.354317,0.052567",
+    "c43d5d0a39095818b6cbc5b9703f397383d51d53351194d0a7d6ca932073ee8c",
+    "2026-12-08T13:23:59Z"
+   ],
+   [
+    "51.2868,0.052567,51.354317,0.193283",
+    "fd24f25cfcd1a34bca306181bff507f999c71f6fd38b6ca3976d4bdd94167552",
+    "2026-12-08T13:37:08Z"
+   ],
+   [
+    "51.2868,0.193283,51.354317,0.334",
+    "b9a0356418b8dcedf3fc8a10509a5fe9124419a1aa810ef891a587d88791832d",
+    "2026-12-08T13:38:12Z"
+   ],
+   [
+    "51.354317,-0.5103,51.421833,-0.369583",
+    "3d39ddd8b2e565fc3ff3d9fb40a7400d6afaed6eb49b11339c0c6e95f088fe12",
+    "2026-12-08T13:48:27Z"
+   ],
+   [
+    "51.354317,-0.369583,51.421833,-0.228867",
+    "970eb38af1c308b030a5a8ece8c9009a61ddb8ee079619a3756dbf2ec90d68d0",
+    "2026-12-08T13:49:33Z"
+   ],
+   [
+    "51.354317,-0.228867,51.421833,-0.08815",
+    "a7c3842238c4bc6680cb1d23130046b7661eeb762911fa6cacca8612bf6708e9",
+    "2026-12-08T13:51:36Z"
+   ],
+   [
+    "51.354317,-0.08815,51.421833,0.052567",
+    "b38fe9fa8a017647dff5ddab998d42c9ebdcdad949ae4f82a7e20f9470ddf89b",
+    "2026-12-08T13:51:36Z"
+   ],
+   [
+    "51.354317,0.052567,51.421833,0.193283",
+    "b4c9b77a2619785bc61076a3aa791bc45b894c36bf4066b4266a9956e06faab5",
+    "2026-12-08T13:51:36Z"
+   ],
+   [
+    "51.354317,0.193283,51.421833,0.334",
+    "b76d62ccd0b86914001d1520541d34008cfa96655b4d2d27efac7027642cb473",
+    "2026-12-08T13:53:38Z"
+   ],
+   [
+    "51.421833,-0.5103,51.48935,-0.369583",
+    "bdc0007c36080d7e9d8afcc2df2fb050640a07cf3d5ecee0e77b85cb4d4375f7",
+    "2026-12-08T13:53:38Z"
+   ],
+   [
+    "51.421833,-0.369583,51.48935,-0.228867",
+    "5deaeecbbe7dd690a590058d7d5114ae2cc93a24420fb42c47e24c41c0812a58",
+    "2026-12-08T13:57:42Z"
+   ],
+   [
+    "51.421833,-0.228867,51.48935,-0.08815",
+    "f061bd4409b7da521510a6a15651323ca71546db8e46dcc81f5f9e49b7dca573",
+    "2026-12-08T14:00:47Z"
+   ],
+   [
+    "51.421833,-0.08815,51.48935,0.052567",
+    "939966630e6a609442e6f4abfa140446dbc339509f5dd0e11fc1032400d00368",
+    "2026-12-08T14:01:48Z"
+   ],
+   [
+    "51.421833,0.052567,51.48935,0.193283",
+    "7e52229165d6c1eccd712ae7839e6420839c14437dea7bdd3461b33fcd723b80",
+    "2026-12-08T14:01:48Z"
+   ],
+   [
+    "51.421833,0.193283,51.48935,0.334",
+    "10c3848afd84c30d389c55c2af0f7b1b97f9e9593ae82603a84be28a62d2d2a8",
+    "2026-12-08T14:02:50Z"
+   ],
+   [
+    "51.48935,-0.5103,51.556867,-0.369583",
+    "e981b376394cc72b08d5b163b6448138bd1d5f6c19e7d1700ad89a4bb9f9433e",
+    "2026-12-08T14:03:51Z"
+   ],
+   [
+    "51.48935,-0.369583,51.556867,-0.228867",
+    "efab40ad57793b4db6c3bb563708519ce602fbfdd74f57af0a2b4692c8090e3e",
+    "2026-12-08T14:05:51Z"
+   ],
+   [
+    "51.48935,-0.228867,51.556867,-0.08815",
+    "06ba6e837b394c5cd2fdea4eb640fe3dc856e66a9a343df5239309ebddd2926b",
+    "2026-12-08T14:05:51Z"
+   ],
+   [
+    "51.48935,-0.08815,51.556867,0.052567",
+    "5d1e1feded9a2d7bd8f39de5d51e85ff65dfd5822de3bb17ab8009dbca21f9ce",
+    "2026-12-08T14:06:55Z"
+   ],
+   [
+    "51.48935,0.052567,51.556867,0.193283",
+    "c6f797ef12e7cc6ecaf04000abbbd4ac9b8363529f3f4de670109cc9295bde17",
+    "2026-12-08T14:07:55Z"
+   ],
+   [
+    "51.48935,0.193283,51.556867,0.334",
+    "ce229c97dca634824c4772658121421361735364499fa67d8b3bd82a0fee4f00",
+    "2026-12-08T14:08:54Z"
+   ],
+   [
+    "51.556867,-0.5103,51.624383,-0.369583",
+    "b19636473fa2889067c84e104f5f21a4b3bb77586991171f43dc460c5c639e8e",
+    "2026-12-08T14:08:54Z"
+   ],
+   [
+    "51.556867,-0.369583,51.624383,-0.228867",
+    "d21be7a1254447a8a26ea2d82730d2af8bdf51df07e49122c5779178815db124",
+    "2026-12-08T14:09:55Z"
+   ],
+   [
+    "51.556867,-0.228867,51.624383,-0.08815",
+    "67aa16b1f8557fa3018363d5a3f8534184497319b9c6944f7a7ad104bc63cecf",
+    "2026-12-08T14:10:57Z"
+   ],
+   [
+    "51.556867,-0.08815,51.624383,0.052567",
+    "fef829098aa5bbf7b1150a04a1e4444b86403b85ba5c9096e21785be0f1d7f55",
+    "2026-12-08T14:13:58Z"
+   ],
+   [
+    "51.556867,0.052567,51.624383,0.193283",
+    "314abc2ab3129466634f88d39425685fbd903a06b40e584d66ee71e32333e050",
+    "2026-12-08T14:18:00Z"
+   ],
+   [
+    "51.556867,0.193283,51.624383,0.334",
+    "ec0a3648b103b67b9499f0f61fcf56c3247cdf634647a8af50f3c040892c205f",
+    "2026-12-08T14:19:01Z"
+   ],
+   [
+    "51.624383,-0.5103,51.6919,-0.369583",
+    "4f8abf1f5ab76593c7445c44850477e1c48262516676de22f1bb9eba183041ec",
+    "2026-12-08T14:21:05Z"
+   ],
+   [
+    "51.624383,-0.369583,51.6919,-0.228867",
+    "f469830f319947bbebf6c3afc044767e0cb83276a2859193ee779620ce1412a4",
+    "2026-12-08T14:25:05Z"
+   ],
+   [
+    "51.624383,-0.228867,51.6919,-0.08815",
+    "d67fe6317ff639c50d70ecd997e3a3f6f10c7f2e7d2e094cadd4b5821101456e",
+    "2026-12-08T14:48:28Z"
+   ],
+   [
+    "51.624383,-0.08815,51.6919,0.052567",
+    "d9a0272c632f8a5d221801ec7ba6a9fc164fa4dddd8afd0269b20db7025edab0",
+    "2026-12-08T14:48:28Z"
+   ],
+   [
+    "51.624383,0.052567,51.6919,0.193283",
+    "b704a5fbcdb010117c7ba9a3ff3d76608f334a4561862e99aa3ba9d797b40c26",
+    "2026-12-08T14:52:34Z"
+   ],
+   [
+    "51.624383,0.193283,51.6919,0.334",
+    "de69c337d39b8ae603728f74a1e229a02325ee7a5bf5fc51e8d92b54033d5bdf",
+    "2026-12-08T14:53:36Z"
+   ]
+  ]
+ },
+ "transform": {
+  "pyproj": "3.8.0",
+  "proj": "9.8.1",
+  "network_enabled": false,
+  "from_crs_description": "unavailable until proj_trans is called",
+  "best_available_description": "Inverse of British National Grid + OSGB36 to WGS 84 (6) (with axis order normalized for visualization)",
+  "best_available_definition": "proj=pipeline step inv proj=tmerc lat_0=49 lon_0=-2 k=0.9996012717 x_0=400000 y_0=-100000 ellps=airy step proj=push v_3 step proj=cart ellps=airy step proj=helmert x=446.448 y=-125.157 z=542.06 rx=0.15 ry=0.247 rz=0.842 s=-20.489 convention=position_vector step inv proj=cart ellps=WGS84 step proj=pop v_3 step proj=unitconvert xy_in=rad xy_out=deg",
+  "available": [
+   [
+    "Inverse of British National Grid + OSGB36 to WGS 84 (6) (with axis order normalized for visualization)",
+    "proj=pipeline step inv proj=tmerc lat_0=49 lon_0=-2 k=0.9996012717 x_0=400000 y_0=-100000 ellps=airy step proj=push v_3 step proj=cart ellps=airy step proj=helmert x=446.448 y=-125.157 z=542.06 rx=0.15 ry=0.247 rz=0.842 s=-20.489 convention=position_vector step inv proj=cart ellps=WGS84 step proj=pop v_3 step proj=unitconvert xy_in=rad xy_out=deg"
+   ],
+   [
+    "Inverse of British National Grid + OSGB36 to WGS 84 (1) (with axis order normalized for visualization)",
+    "proj=pipeline step inv proj=tmerc lat_0=49 lon_0=-2 k=0.9996012717 x_0=400000 y_0=-100000 ellps=airy step proj=push v_3 step proj=cart ellps=airy step proj=helmert x=375 y=-111 z=431 step inv proj=cart ellps=WGS84 step proj=pop v_3 step proj=unitconvert xy_in=rad xy_out=deg"
+   ],
+   [
+    "Inverse of British National Grid + OSGB36 to WGS 84 (2) (with axis order normalized for visualization)",
+    "proj=pipeline step inv proj=tmerc lat_0=49 lon_0=-2 k=0.9996012717 x_0=400000 y_0=-100000 ellps=airy step proj=push v_3 step proj=cart ellps=airy step proj=helmert x=371 y=-112 z=434 step inv proj=cart ellps=WGS84 step proj=pop v_3 step proj=unitconvert xy_in=rad xy_out=deg"
+   ],
+   [
+    "Inverse of British National Grid + OSGB36 to WGS 84 (3) (with axis order normalized for visualization)",
+    "proj=pipeline step inv proj=tmerc lat_0=49 lon_0=-2 k=0.9996012717 x_0=400000 y_0=-100000 ellps=airy step proj=push v_3 step proj=cart ellps=airy step proj=helmert x=371 y=-111 z=434 step inv proj=cart ellps=WGS84 step proj=pop v_3 step proj=unitconvert xy_in=rad xy_out=deg"
+   ],
+   [
+    "Inverse of British National Grid + OSGB36 to WGS 84 (4) (with axis order normalized for visualization)",
+    "proj=pipeline step inv proj=tmerc lat_0=49 lon_0=-2 k=0.9996012717 x_0=400000 y_0=-100000 ellps=airy step proj=push v_3 step proj=cart ellps=airy step proj=helmert x=384 y=-111 z=425 step inv proj=cart ellps=WGS84 step proj=pop v_3 step proj=unitconvert xy_in=rad xy_out=deg"
+   ]
+  ],
+  "unavailable_grid_operations": [
+   [
+    "Inverse of British National Grid + OSGB36 to WGS 84 (9)",
+    [
+     "uk_os_OSTN15_NTv2_OSGBtoETRS.tif"
+    ]
+   ]
+  ],
+  "grid_files_in_proj_dir": [],
+  "from_crs_equals_best_available": true
+ },
+ "graph": {
+  "ways_in_extract": 324175,
+  "ways_kept": 324175,
+  "ways_dropped_by_loader_filter": 0,
+  "kept_motor_vehicle_no_or_private": 1738,
+  "kept_vehicle_no_or_private": 547,
+  "kept_either_tag": 2272,
+  "junctions": 463672,
+  "directed_segments": 971342,
+  "largest_scc_junctions": 452411,
+  "scc_junctions_touching_only_motorway_trunk": 9691,
+  "snap_eligible_junctions": 442720,
+  "tick_edges": 2076839,
+  "waypoints": 1105497,
+  "zero_hop_floored_to_1": 195410,
+  "hop_histogram_1_to_5": {
+   "1": 545152,
+   "2": 190436,
+   "3": 99661,
+   "4": 50176,
+   "5": 28528
+  },
+  "segments_over_5_hops": 57389,
+  "quantisation": {
+   "mean_abs_err_s": 1.182,
+   "rms_err_s": 1.413,
+   "mean_signed_err_s": 0.602
+  },
+  "parallel_segments_min_taken": 8690,
+  "bfs_check": {
+   "A21": {
+    "junctions_compared": 463672,
+    "mismatches": 0
+   },
+   "F38": {
+    "junctions_compared": 463672,
+    "mismatches": 0
+   }
+  },
+  "surface_reachable_from_first_three_stations": {
+   "A21": 442720,
+   "A23": 442720,
+   "A24": 442720
+  },
+  "waypoints_written": 1105497
+ },
+ "stations": {
+  "n": 102,
+  "deviation_station_fixes": [
+   {
+    "field": "N",
+    "from": "1911780",
+    "to": "191178",
+    "osm_way": 85436706,
+    "osm_lat": 51.5983747,
+    "osm_lon": 0.2235413,
+    "code": "F57",
+    "corrected_lat": 51.59836946726082,
+    "corrected_lon": 0.22352684926502472,
+    "metres_to_osm": 1.2
+   }
+  ],
+  "outside_bbox": [],
+  "snap": {
+   "n": 102,
+   "p50_m": 19.1,
+   "p95_m": 43.9,
+   "max_m": 61.5,
+   "over_150m": 0
+  },
+  "distinct_junctions": 102
+ },
+ "zones": {
+  "source_population": {
+   "url": "https://www.ons.gov.uk/file?uri=/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/lowersuperoutputareamidyearpopulationestimatesnationalstatistics/mid2025includingrevisedmid2022tomid2024dec2026/sapelsoabroadage202222025.xlsx",
+   "sheet": "Mid-2025 LSOA 2021",
+   "published": "1 December 2026 (cover sheet)",
+   "sha256": "d75bf39cc4b8c01322fbcb71d2e9180a253e1be8eeffa69812d4027882d41fab",
+   "bytes": 16851881
+  },
+  "source_centroids": {
+   "url": "https://services-eu1.arcgis.com/6BsumkdKnml1ntNV/arcgis/rest/services/2021_LSOA_Population_Weighted_Centroid/FeatureServer/0",
+   "outSR": 27700,
+   "e01_count": 33755,
+   "sha256_of_sorted_code_x_y_text": "cac86c918c76e396c1cb1af9c07d1cc2a851c61e4f22bf8352a79be1fd56a611"
+  },
+  "london_lsoas": 4994,
+  "people": 9122909,
+  "outside_bbox": [],
+  "zones": 4994,
+  "zone_people": 9122909,
+  "snap": {
+   "n": 4994,
+   "p50_m": 32.4,
+   "p95_m": 92.6,
+   "max_m": 366.7,
+   "over_150m": 25
+  }
+ },
+ "pack_csv": {
+  "total_gz_bytes": 40625430,
+  "files": {
+   "tick.csv": {
+    "gz_bytes": 15286709,
+    "gz_sha256": "dbf847fa09bd76a9232505232017331dd0eb99b8b3db42e74de0d7c223fafcb6"
+   },
+   "waypoint.csv": {
+    "gz_bytes": 7866811,
+    "gz_sha256": "a74ae9af6b57589f64027d936f58197490460cd2d62f9c6ff9f2d946b30f851c"
+   },
+   "junction.csv": {
+    "gz_bytes": 6364611,
+    "gz_sha256": "9ad18ccf030ef9572d20ca018c3decc80105cef791414bcb7fb17a7f147261bb"
+   },
+   "seg.csv": {
+    "gz_bytes": 10880593,
+    "gz_sha256": "f9491f84b277f0a3e4157d628aa6e189cdc2c8545cf70a4836a2640d17f48c04"
+   },
+   "station.csv": {
+    "gz_bytes": 3207,
+    "gz_sha256": "0a644055a439edc2177c29b7fcd7a333104eab3ce11db3c5ccf846938c4bdd3b"
+   },
+   "at.csv": {
+    "gz_bytes": 852,
+    "gz_sha256": "46e446820dfaf6fd4664062df19c047dbc5b004be7f6d8da8ac8903fc63a0119"
+   },
+   "houses.csv": {
+    "gz_bytes": 853,
+    "gz_sha256": "a99ffd969352d76fc61a7b2fc92102d870289d8af438585b619734760a1bd7dc"
+   },
+   "zone.csv": {
+    "gz_bytes": 124606,
+    "gz_sha256": "ef2f9eb76acf4ecbc011d90d6b177328e8dc60f976a56bb001e9368b71a3f197"
+   },
+   "serves.csv": {
+    "gz_bytes": 39487,
+    "gz_sha256": "5c8f222e7517aec0f088da956c12ec9854d078ba93d771ca567f2d98af64bc86"
+   },
+   "snaps.csv": {
+    "gz_bytes": 57701,
+    "gz_sha256": "2a4e5a0e6ccb91397ce4e9efddf493c19c83cf198b3c88eb9e155dde41ee1264"
+   }
+  },
+  "written": true
+ },
+ "run_rules": {
+  "primary": {
+   "fit": {
+    "pr1_rows": 87787,
+    "rules": {
+     "L0": {
+      "sequential": 50993,
+      "independent": 50993,
+      "remaining": 87787,
+      "source": "lfb_audit.json split counts (mobilisations - pr1); the Parquet holds PR1 rows only"
+     },
+     "L1": {
+      "sequential": 371,
+      "independent": 371,
+      "remaining": 87416
+     },
+     "L2": {
+      "sequential": 695,
+      "independent": 697,
+      "remaining": 86721,
+      "incidents_dropped_after_L1": 306,
+      "incidents_with_2plus_pr1_rows_before_L1": 307
+     },
+     "L3": {
+      "sequential": 2812,
+      "independent": 2840,
+      "remaining": 83909
+     },
+     "L4": {
+      "sequential": 0,
+      "independent": 2,
+      "remaining": 83909
+     },
+     "L5": {
+      "sequential": 54083,
+      "independent": 56765,
+      "remaining": 29826
+     },
+     "L6": {
+      "sequential": 869,
+      "independent": 1587,
+      "remaining": 28957
+     },
+     "L7": {
+      "sequential": 0,
+      "independent": 0,
+      "remaining": 28957,
+      "not_evaluable": 56765
+     },
+     "L8": {
+      "sequential": 427,
+      "independent": 453,
+      "remaining": 28530,
+      "not_evaluable": 56765
+     }
+    },
+    "survivors": 28530,
+    "survivor_incidents": 28530
+   },
+   "held": {
+    "pr1_rows": 52905,
+    "rules": {
+     "L0": {
+      "sequential": 28268,
+      "independent": 28268,
+      "remaining": 52905,
+      "source": "lfb_audit.json split counts (mobilisations - pr1); the Parquet holds PR1 rows only"
+     },
+     "L1": {
+      "sequential": 306,
+      "independent": 306,
+      "remaining": 52599
+     },
+     "L2": {
+      "sequential": 533,
+      "independent": 533,
+      "remaining": 52066,
+      "incidents_dropped_after_L1": 189,
+      "incidents_with_2plus_pr1_rows_before_L1": 189
+     },
+     "L3": {
+      "sequential": 2286,
+      "independent": 2338,
+      "remaining": 49780
+     },
+     "L4": {
+      "sequential": 0,
+      "independent": 5,
+      "remaining": 49780
+     },
+     "L5": {
+      "sequential": 28746,
+      "independent": 30665,
+      "remaining": 21034
+     },
+     "L6": {
+      "sequential": 594,
+      "independent": 1084,
+      "remaining": 20440
+     },
+     "L7": {
+      "sequential": 0,
+      "independent": 0,
+      "remaining": 20440,
+      "not_evaluable": 30665
+     },
+     "L8": {
+      "sequential": 630,
+      "independent": 677,
+      "remaining": 19810,
+      "not_evaluable": 30665
+     }
+    },
+    "survivors": 19810,
+    "survivor_incidents": 19810
+   }
+  },
+  "secondary_rounded": {
+   "fit": {
+    "pr1_rows": 87787,
+    "rules": {
+     "L0": {
+      "sequential": 50993,
+      "independent": 50993,
+      "remaining": 87787,
+      "source": "lfb_audit.json split counts (mobilisations - pr1); the Parquet holds PR1 rows only"
+     },
+     "L1": {
+      "sequential": 371,
+      "independent": 371,
+      "remaining": 87416
+     },
+     "L2": {
+      "sequential": 695,
+      "independent": 697,
+      "remaining": 86721,
+      "incidents_dropped_after_L1": 306,
+      "incidents_with_2plus_pr1_rows_before_L1": 307
+     },
+     "L3": {
+      "sequential": 2812,
+      "independent": 2840,
+      "remaining": 83909
+     },
+     "L4": {
+      "sequential": 0,
+      "independent": 2,
+      "remaining": 83909
+     },
+     "L5r": {
+      "sequential": 0,
+      "independent": 371,
+      "remaining": 83909
+     },
+     "L6": {
+      "sequential": 1426,
+      "independent": 1587,
+      "remaining": 82483
+     },
+     "L7r": {
+      "sequential": 0,
+      "independent": 0,
+      "remaining": 82483
+     },
+     "L8r": {
+      "sequential": 540,
+      "independent": 569,
+      "remaining": 81943
+     }
+    },
+    "survivors": 81943,
+    "survivor_incidents": 81943
+   },
+   "held": {
+    "pr1_rows": 52905,
+    "rules": {
+     "L0": {
+      "sequential": 28268,
+      "independent": 28268,
+      "remaining": 52905,
+      "source": "lfb_audit.json split counts (mobilisations - pr1); the Parquet holds PR1 rows only"
+     },
+     "L1": {
+      "sequential": 306,
+      "independent": 306,
+      "remaining": 52599
+     },
+     "L2": {
+      "sequential": 533,
+      "independent": 533,
+      "remaining": 52066,
+      "incidents_dropped_after_L1": 189,
+      "incidents_with_2plus_pr1_rows_before_L1": 189
+     },
+     "L3": {
+      "sequential": 2286,
+      "independent": 2338,
+      "remaining": 49780
+     },
+     "L4": {
+      "sequential": 0,
+      "independent": 5,
+      "remaining": 49780
+     },
+     "L5r": {
+      "sequential": 0,
+      "independent": 306,
+      "remaining": 49780
+     },
+     "L6": {
+      "sequential": 938,
+      "independent": 1084,
+      "remaining": 48842
+     },
+     "L7r": {
+      "sequential": 0,
+      "independent": 0,
+      "remaining": 48842
+     },
+     "L8r": {
+      "sequential": 671,
+      "independent": 715,
+      "remaining": 48171
+     }
+    },
+    "survivors": 48171,
+    "survivor_incidents": 48171
+   }
+  }
+ },
+ "incident_snap": {
+  "primary_survivors": {
+   "n": 48340,
+   "p50_m": 26.6,
+   "p95_m": 86.7,
+   "max_m": 149.8,
+   "over_150m": 0
+  },
+  "secondary_survivors": {
+   "n": 130114,
+   "p50_m": 26.8,
+   "p95_m": 76.2,
+   "max_m": 149.9,
+   "over_150m": 0
+  },
+  "primary_L1_to_L7_survivors": {
+   "n": 49397,
+   "p50_m": 27.1,
+   "p95_m": 99.9,
+   "max_m": 902.7,
+   "over_150m": 1057
+  }
+ },
+ "runs_parquet": {
+  "rows": 140692,
+  "bytes": 9705440,
+  "sha256": "233a915bc05bb8b6819ebb5d0d2ec0215da684533ad391a38db118671fba080e",
+  "columns": [
+   "row",
+   "IncidentNumber",
+   "Resource_Code",
+   "station",
+   "split",
+   "mobilised",
+   "L1",
+   "L2",
+   "L2_alone",
+   "L3",
+   "L4",
+   "L5",
+   "L6",
+   "L7",
+   "L7_not_evaluable",
+   "L8",
+   "L8_not_evaluable",
+   "L5r",
+   "L7r",
+   "L8r",
+   "t_primary",
+   "t_primary_first_fail",
+   "t_secondary",
+   "t_secondary_first_fail",
+   "lat",
+   "lon",
+   "snap_j",
+   "snap_m",
+   "hops",
+   "miles",
+   "r_lat",
+   "r_lon",
+   "r_snap_j",
+   "r_snap_m",
+   "r_hops",
+   "r_miles",
+   "travel_s"
+  ],
+  "note": "one row per PR1 row of the pinned Parquet; t_primary / t_secondary mark Claim T runs"
+ },
+ "station_table": {
+  "A21": {
+   "name": "Paddington",
+   "E": 526152.0,
+   "N": 181698.0,
+   "lat": 51.5201218,
+   "lon": -0.1831584,
+   "j": 34578705,
+   "snap_m": 29.3802266,
+   "in_bbox": "True"
+  },
+  "A23": {
+   "name": "Euston",
+   "E": 529774.0,
+   "N": 182632.0,
+   "lat": 51.5276956,
+   "lon": -0.1306401,
+   "j": 294659466,
+   "snap_m": 36.516165,
+   "in_bbox": "True"
+  },
+  "A24": {
+   "name": "Soho",
+   "E": 529857.0,
+   "N": 180943.0,
+   "lat": 51.5124981,
+   "lon": -0.1300662,
+   "j": 9781556850,
+   "snap_m": 25.7209361,
+   "in_bbox": "True"
+  },
+  "A28": {
+   "name": "Dowgate",
+   "E": 532630.0,
+   "N": 180736.0,
+   "lat": 51.5099944,
+   "lon": -0.0902068,
+   "j": 5104314266,
+   "snap_m": 12.9734255,
+   "in_bbox": "True"
+  },
+  "A30": {
+   "name": "Islington",
+   "E": 531701.0,
+   "N": 184079.0,
+   "lat": 51.5402533,
+   "lon": -0.1023371,
+   "j": 10587697,
+   "snap_m": 36.0833542,
+   "in_bbox": "True"
+  },
+  "A31": {
+   "name": "Holloway",
+   "E": 530689.0,
+   "N": 186423.0,
+   "lat": 51.5615527,
+   "lon": -0.116051,
+   "j": 13857347852,
+   "snap_m": 10.0541847,
+   "in_bbox": "True"
+  },
+  "A32": {
+   "name": "Hornsey",
+   "E": 529838.0,
+   "N": 189178.0,
+   "lat": 51.586507,
+   "lon": -0.1273033,
+   "j": 13074168984,
+   "snap_m": 27.5355753,
+   "in_bbox": "True"
+  },
+  "A33": {
+   "name": "Tottenham",
+   "E": 533680.0,
+   "N": 189940.0,
+   "lat": 51.592457,
+   "lon": -0.0715909,
+   "j": 13112004391,
+   "snap_m": 18.2754393,
+   "in_bbox": "True"
+  },
+  "A34": {
+   "name": "Edmonton",
+   "E": 533753.0,
+   "N": 193814.0,
+   "lat": 51.6272522,
+   "lon": -0.069061,
+   "j": 26001872,
+   "snap_m": 56.0491857,
+   "in_bbox": "True"
+  },
+  "A35": {
+   "name": "Enfield",
+   "E": 534836.0,
+   "N": 197513.0,
+   "lat": 51.6602334,
+   "lon": -0.0520004,
+   "j": 6632778607,
+   "snap_m": 23.5761227,
+   "in_bbox": "True"
+  },
+  "A36": {
+   "name": "Southgate",
+   "E": 529704.0,
+   "N": 194072.0,
+   "lat": 51.6305178,
+   "lon": -0.1274275,
+   "j": 1994603210,
+   "snap_m": 31.2285107,
+   "in_bbox": "True"
+  },
+  "A37": {
+   "name": "Barnet",
+   "E": 525607.0,
+   "N": 195840.0,
+   "lat": 51.647335,
+   "lon": -0.1859547,
+   "j": 9508119230,
+   "snap_m": 23.2751193,
+   "in_bbox": "True"
+  },
+  "A38": {
+   "name": "Mill Hill",
+   "E": 521725.0,
+   "N": 192147.0,
+   "lat": 51.6149989,
+   "lon": -0.2433164,
+   "j": 11038406107,
+   "snap_m": 13.5529354,
+   "in_bbox": "True"
+  },
+  "A39": {
+   "name": "Finchley",
+   "E": 526201.0,
+   "N": 190362.0,
+   "lat": 51.5979729,
+   "lon": -0.1793457,
+   "j": 2121316295,
+   "snap_m": 29.7964755,
+   "in_bbox": "True"
+  },
+  "A40": {
+   "name": "Hendon",
+   "E": 522811.0,
+   "N": 189269.0,
+   "lat": 51.5888986,
+   "lon": -0.2286461,
+   "j": 2111544003,
+   "snap_m": 61.4699499,
+   "in_bbox": "True"
+  },
+  "A41": {
+   "name": "West Hampstead",
+   "E": 525395.0,
+   "N": 185192.0,
+   "lat": 51.5516906,
+   "lon": -0.19282,
+   "j": 9410476363,
+   "snap_m": 20.083596,
+   "in_bbox": "True"
+  },
+  "A43": {
+   "name": "Kentish Town",
+   "E": 528935.0,
+   "N": 185398.0,
+   "lat": 51.5527447,
+   "lon": -0.1417156,
+   "j": 13927199501,
+   "snap_m": 9.9364392,
+   "in_bbox": "True"
+  },
+  "E21": {
+   "name": "Lewisham",
+   "E": 538127.0,
+   "N": 174995.0,
+   "lat": 51.4570895,
+   "lon": -0.0132893,
+   "j": 7485624864,
+   "snap_m": 24.2444355,
+   "in_bbox": "True"
+  },
+  "E22": {
+   "name": "Greenwich",
+   "E": 538051.0,
+   "N": 176878.0,
+   "lat": 51.4740289,
+   "lon": -0.0136478,
+   "j": 243687711,
+   "snap_m": 18.9954491,
+   "in_bbox": "True"
+  },
+  "E23": {
+   "name": "East Greenwich",
+   "E": 540498.0,
+   "N": 178387.0,
+   "lat": 51.4869868,
+   "lon": 0.0221619,
+   "j": 6298271531,
+   "snap_m": 14.8119312,
+   "in_bbox": "True"
+  },
+  "E25": {
+   "name": "Plumstead",
+   "E": 545308.0,
+   "N": 178571.0,
+   "lat": 51.4874257,
+   "lon": 0.0914659,
+   "j": 766975632,
+   "snap_m": 17.7468156,
+   "in_bbox": "True"
+  },
+  "E27": {
+   "name": "Erith",
+   "E": 549828.0,
+   "N": 178494.0,
+   "lat": 51.4855555,
+   "lon": 0.1564856,
+   "j": 12676089156,
+   "snap_m": 16.9283741,
+   "in_bbox": "True"
+  },
+  "E28": {
+   "name": "Bexley",
+   "E": 549705.0,
+   "N": 175770.0,
+   "lat": 51.4611125,
+   "lon": 0.1535623,
+   "j": 7088309671,
+   "snap_m": 27.5046016,
+   "in_bbox": "True"
+  },
+  "E29": {
+   "name": "Lee Green",
+   "E": 539929.0,
+   "N": 174972.0,
+   "lat": 51.4564407,
+   "lon": 0.0126212,
+   "j": 243832559,
+   "snap_m": 16.6776717,
+   "in_bbox": "True"
+  },
+  "E30": {
+   "name": "Eltham",
+   "E": 543204.0,
+   "N": 174418.0,
+   "lat": 51.4506444,
+   "lon": 0.0595021,
+   "j": 7097647868,
+   "snap_m": 16.6041385,
+   "in_bbox": "True"
+  },
+  "E31": {
+   "name": "Forest Hill",
+   "E": 535961.0,
+   "N": 173319.0,
+   "lat": 51.4425524,
+   "lon": -0.045089,
+   "j": 11853757581,
+   "snap_m": 23.3556677,
+   "in_bbox": "True"
+  },
+  "E34": {
+   "name": "Dockhead",
+   "E": 534001.0,
+   "N": 179740.0,
+   "lat": 51.5007208,
+   "lon": -0.0708409,
+   "j": 35112752,
+   "snap_m": 22.8779626,
+   "in_bbox": "True"
+  },
+  "E35": {
+   "name": "Old Kent Road",
+   "E": 533845.0,
+   "N": 178213.0,
+   "lat": 51.4870355,
+   "lon": -0.0736656,
+   "j": 11926872053,
+   "snap_m": 25.5074442,
+   "in_bbox": "True"
+  },
+  "E36": {
+   "name": "Deptford",
+   "E": 536612.0,
+   "N": 178048.0,
+   "lat": 51.4848917,
+   "lon": -0.0339021,
+   "j": 8534573965,
+   "snap_m": 37.3557452,
+   "in_bbox": "True"
+  },
+  "E37": {
+   "name": "Peckham",
+   "E": 533583.0,
+   "N": 176745.0,
+   "lat": 51.4739053,
+   "lon": -0.0779915,
+   "j": 40985254,
+   "snap_m": 36.8006858,
+   "in_bbox": "True"
+  },
+  "E38": {
+   "name": "New Cross",
+   "E": 535575.0,
+   "N": 176768.0,
+   "lat": 51.4736386,
+   "lon": -0.0493185,
+   "j": 6943986586,
+   "snap_m": 18.4552496,
+   "in_bbox": "True"
+  },
+  "E39": {
+   "name": "Bromley",
+   "E": 540392.0,
+   "N": 169485.0,
+   "lat": 51.4070201,
+   "lon": 0.0171078,
+   "j": 82621365,
+   "snap_m": 19.2093998,
+   "in_bbox": "True"
+  },
+  "E40": {
+   "name": "Sidcup",
+   "E": 545708.0,
+   "N": 171862.0,
+   "lat": 51.4270391,
+   "lon": 0.0944613,
+   "j": 5189721432,
+   "snap_m": 8.4558654,
+   "in_bbox": "True"
+  },
+  "E41": {
+   "name": "Orpington",
+   "E": 547013.0,
+   "N": 165800.0,
+   "lat": 51.3722323,
+   "lon": 0.1107093,
+   "j": 1628761797,
+   "snap_m": 11.1270959,
+   "in_bbox": "True"
+  },
+  "E42": {
+   "name": "Biggin Hill",
+   "E": 541862.0,
+   "N": 159133.0,
+   "lat": 51.3136316,
+   "lon": 0.0341029,
+   "j": 8879662028,
+   "snap_m": 38.0148828,
+   "in_bbox": "True"
+  },
+  "E43": {
+   "name": "Beckenham",
+   "E": 536808.0,
+   "N": 169500.0,
+   "lat": 51.40803,
+   "lon": -0.0343827,
+   "j": 13808448,
+   "snap_m": 43.9364185,
+   "in_bbox": "True"
+  },
+  "F21": {
+   "name": "Stratford",
+   "E": 539560.0,
+   "N": 184675.0,
+   "lat": 51.5437222,
+   "lon": 0.0111486,
+   "j": 11985617337,
+   "snap_m": 20.3713858,
+   "in_bbox": "True"
+  },
+  "F22": {
+   "name": "Poplar",
+   "E": 537874.0,
+   "N": 180976.0,
+   "lat": 51.510897,
+   "lon": -0.0145954,
+   "j": 262374828,
+   "snap_m": 30.0346389,
+   "in_bbox": "True"
+  },
+  "F23": {
+   "name": "Millwall",
+   "E": 537132.0,
+   "N": 179827.0,
+   "lat": 51.5007523,
+   "lon": -0.0257273,
+   "j": 3639577011,
+   "snap_m": 22.3391955,
+   "in_bbox": "True"
+  },
+  "F24": {
+   "name": "Shoreditch",
+   "E": 532912.0,
+   "N": 182583.0,
+   "lat": 51.5265261,
+   "lon": -0.0854497,
+   "j": 9044601370,
+   "snap_m": 11.6936941,
+   "in_bbox": "True"
+  },
+  "F25": {
+   "name": "Shadwell",
+   "E": 535006.0,
+   "N": 180901.0,
+   "lat": 51.5109149,
+   "lon": -0.0559268,
+   "j": 5633625189,
+   "snap_m": 19.4214756,
+   "in_bbox": "True"
+  },
+  "F26": {
+   "name": "Bethnal Green",
+   "E": 535132.0,
+   "N": 182783.0,
+   "lat": 51.5277969,
+   "lon": -0.0533912,
+   "j": 32550583,
+   "snap_m": 23.6422033,
+   "in_bbox": "True"
+  },
+  "F28": {
+   "name": "Homerton",
+   "E": 535728.0,
+   "N": 185107.0,
+   "lat": 51.548538,
+   "lon": -0.0439096,
+   "j": 7911055067,
+   "snap_m": 8.716696,
+   "in_bbox": "True"
+  },
+  "F29": {
+   "name": "Leyton",
+   "E": 537566.0,
+   "N": 186780.0,
+   "lat": 51.5631268,
+   "lon": -0.0167649,
+   "j": 13950589640,
+   "snap_m": 15.688874,
+   "in_bbox": "True"
+  },
+  "F30": {
+   "name": "Leytonstone",
+   "E": 539332.0,
+   "N": 186557.0,
+   "lat": 51.5606899,
+   "lon": 0.0086077,
+   "j": 4976321806,
+   "snap_m": 8.3537652,
+   "in_bbox": "True"
+  },
+  "F32": {
+   "name": "Stoke Newington",
+   "E": 533396.0,
+   "N": 186590.0,
+   "lat": 51.5624203,
+   "lon": -0.0769594,
+   "j": 9173484344,
+   "snap_m": 7.5036841,
+   "in_bbox": "True"
+  },
+  "F33": {
+   "name": "Whitechapel",
+   "E": 534054.0,
+   "N": 181352.0,
+   "lat": 51.5151942,
+   "lon": -0.0694655,
+   "j": 11586603433,
+   "snap_m": 16.9599195,
+   "in_bbox": "True"
+  },
+  "F34": {
+   "name": "Chingford",
+   "E": 538194.0,
+   "N": 194198.0,
+   "lat": 51.6296306,
+   "lon": -0.0047915,
+   "j": 32913565,
+   "snap_m": 50.0441439,
+   "in_bbox": "True"
+  },
+  "F35": {
+   "name": "Woodford",
+   "E": 540250.0,
+   "N": 192000.0,
+   "lat": 51.6093719,
+   "lon": 0.0240144,
+   "j": 27462847,
+   "snap_m": 26.3402639,
+   "in_bbox": "True"
+  },
+  "F36": {
+   "name": "Walthamstow",
+   "E": 536654.0,
+   "N": 189715.0,
+   "lat": 51.5897223,
+   "lon": -0.0287728,
+   "j": 6244516888,
+   "snap_m": 8.8723007,
+   "in_bbox": "True"
+  },
+  "F37": {
+   "name": "Hainault",
+   "E": 545820.0,
+   "N": 191811.0,
+   "lat": 51.60626,
+   "lon": 0.1043173,
+   "j": 748114475,
+   "snap_m": 42.7548737,
+   "in_bbox": "True"
+  },
+  "F38": {
+   "name": "Romford",
+   "E": 551180.0,
+   "N": 190566.0,
+   "lat": 51.5936617,
+   "lon": 0.1811229,
+   "j": 245795379,
+   "snap_m": 37.5975171,
+   "in_bbox": "True"
+  },
+  "F39": {
+   "name": "Hornchurch",
+   "E": 554002.0,
+   "N": 187413.0,
+   "lat": 51.5645696,
+   "lon": 0.2204488,
+   "j": 248470610,
+   "snap_m": 32.3762477,
+   "in_bbox": "True"
+  },
+  "F40": {
+   "name": "Wennington",
+   "E": 554197.0,
+   "N": 180915.0,
+   "lat": 51.5061341,
+   "lon": 0.2204164,
+   "j": 6770944974,
+   "snap_m": 31.9718393,
+   "in_bbox": "True"
+  },
+  "F41": {
+   "name": "Dagenham",
+   "E": 549610.0,
+   "N": 186704.0,
+   "lat": 51.5593805,
+   "lon": 0.1568314,
+   "j": 8899498338,
+   "snap_m": 11.2975783,
+   "in_bbox": "True"
+  },
+  "F42": {
+   "name": "Ilford",
+   "E": 544975.0,
+   "N": 186886.0,
+   "lat": 51.5622251,
+   "lon": 0.090092,
+   "j": 9838547165,
+   "snap_m": 30.4059877,
+   "in_bbox": "True"
+  },
+  "F43": {
+   "name": "Barking",
+   "E": 544993.0,
+   "N": 183329.0,
+   "lat": 51.5302594,
+   "lon": 0.088887,
+   "j": 10239386358,
+   "snap_m": 58.4903142,
+   "in_bbox": "True"
+  },
+  "F44": {
+   "name": "East Ham",
+   "E": 542799.0,
+   "N": 182496.0,
+   "lat": 51.523333,
+   "lon": 0.056942,
+   "j": 13857639712,
+   "snap_m": 28.8256829,
+   "in_bbox": "True"
+  },
+  "F45": {
+   "name": "Plaistow",
+   "E": 541084.0,
+   "N": 182189.0,
+   "lat": 51.521005,
+   "lon": 0.0321157,
+   "j": 13857671215,
+   "snap_m": 8.7141041,
+   "in_bbox": "True"
+  },
+  "F57": {
+   "name": "Harold Hill",
+   "E": 554101.0,
+   "N": 191178.0,
+   "lat": 51.5983695,
+   "lon": 0.2235268,
+   "j": 6277781329,
+   "snap_m": 35.0501031,
+   "in_bbox": "True"
+  },
+  "G21": {
+   "name": "Harrow",
+   "E": 513275.0,
+   "N": 189257.0,
+   "lat": 51.5907866,
+   "lon": -0.3662372,
+   "j": 9028639441,
+   "snap_m": 9.7095116,
+   "in_bbox": "True"
+  },
+  "G22": {
+   "name": "Stanmore",
+   "E": 517994.0,
+   "N": 190797.0,
+   "lat": 51.6036596,
+   "lon": -0.2976313,
+   "j": 9028639451,
+   "snap_m": 9.7822035,
+   "in_bbox": "True"
+  },
+  "G23": {
+   "name": "Hillingdon",
+   "E": 507462.0,
+   "N": 182601.0,
+   "lat": 51.5320995,
+   "lon": -0.4521482,
+   "j": 9028639458,
+   "snap_m": 28.9665865,
+   "in_bbox": "True"
+  },
+  "G24": {
+   "name": "Southall",
+   "E": 512903.0,
+   "N": 180403.0,
+   "lat": 51.5112836,
+   "lon": -0.3744437,
+   "j": 2045887423,
+   "snap_m": 14.7449553,
+   "in_bbox": "True"
+  },
+  "G25": {
+   "name": "Ealing",
+   "E": 517100.0,
+   "N": 180585.0,
+   "lat": 51.512066,
+   "lon": -0.3139316,
+   "j": 9028639464,
+   "snap_m": 10.3312581,
+   "in_bbox": "True"
+  },
+  "G26": {
+   "name": "Acton",
+   "E": 519679.0,
+   "N": 180078.0,
+   "lat": 51.5069695,
+   "lon": -0.2769569,
+   "j": 9028639417,
+   "snap_m": 13.6584387,
+   "in_bbox": "True"
+  },
+  "G27": {
+   "name": "North Kensington",
+   "E": 524129.0,
+   "N": 181840.0,
+   "lat": 51.5218458,
+   "lon": -0.2122507,
+   "j": 9028639431,
+   "snap_m": 11.5131851,
+   "in_bbox": "True"
+  },
+  "G28": {
+   "name": "Willesden",
+   "E": 522376.0,
+   "N": 184302.0,
+   "lat": 51.5443543,
+   "lon": -0.2366499,
+   "j": 9028639479,
+   "snap_m": 10.8977855,
+   "in_bbox": "True"
+  },
+  "G29": {
+   "name": "Park Royal",
+   "E": 520444.0,
+   "N": 183306.0,
+   "lat": 51.5358182,
+   "lon": -0.2648372,
+   "j": 9028639485,
+   "snap_m": 9.5759757,
+   "in_bbox": "True"
+  },
+  "G30": {
+   "name": "Wembley",
+   "E": 517685.0,
+   "N": 185011.0,
+   "lat": 51.5517231,
+   "lon": -0.3040278,
+   "j": 935538176,
+   "snap_m": 41.5190476,
+   "in_bbox": "True"
+  },
+  "G31": {
+   "name": "Northolt",
+   "E": 513830.0,
+   "N": 185249.0,
+   "lat": 51.5546523,
+   "lon": -0.3595264,
+   "j": 9028639429,
+   "snap_m": 8.7145351,
+   "in_bbox": "True"
+  },
+  "G32": {
+   "name": "Ruislip",
+   "E": 508404.0,
+   "N": 188886.0,
+   "lat": 51.5884093,
+   "lon": -0.4366372,
+   "j": 9028639498,
+   "snap_m": 9.0874709,
+   "in_bbox": "True"
+  },
+  "G33": {
+   "name": "Kensington",
+   "E": 525716.0,
+   "N": 179770.0,
+   "lat": 51.5028921,
+   "lon": -0.190126,
+   "j": 7532854731,
+   "snap_m": 11.8336939,
+   "in_bbox": "True"
+  },
+  "G34": {
+   "name": "Chelsea",
+   "E": 527144.0,
+   "N": 178055.0,
+   "lat": 51.4871605,
+   "lon": -0.1701804,
+   "j": 9028639435,
+   "snap_m": 15.9640183,
+   "in_bbox": "True"
+  },
+  "G35": {
+   "name": "Fulham",
+   "E": 525033.0,
+   "N": 176974.0,
+   "lat": 51.4779157,
+   "lon": -0.2009506,
+   "j": 9028639437,
+   "snap_m": 7.4043341,
+   "in_bbox": "True"
+  },
+  "G36": {
+   "name": "Hammersmith",
+   "E": 523370.0,
+   "N": 178974.0,
+   "lat": 51.4962548,
+   "lon": -0.2241867,
+   "j": 9037855378,
+   "snap_m": 5.1531685,
+   "in_bbox": "True"
+  },
+  "G37": {
+   "name": "Chiswick",
+   "E": 520280.0,
+   "N": 178266.0,
+   "lat": 51.490557,
+   "lon": -0.2689185,
+   "j": 9028639439,
+   "snap_m": 7.1464471,
+   "in_bbox": "True"
+  },
+  "G38": {
+   "name": "Heston",
+   "E": 515160.0,
+   "N": 176417.0,
+   "lat": 51.4750036,
+   "lon": -0.3432338,
+   "j": 9028639510,
+   "snap_m": 9.6384719,
+   "in_bbox": "True"
+  },
+  "G39": {
+   "name": "Feltham",
+   "E": 510290.0,
+   "N": 174708.0,
+   "lat": 51.4606123,
+   "lon": -0.4138588,
+   "j": 9028639529,
+   "snap_m": 13.240456,
+   "in_bbox": "True"
+  },
+  "G40": {
+   "name": "Hayes",
+   "E": 508969.0,
+   "N": 178444.0,
+   "lat": 51.4944475,
+   "lon": -0.4317145,
+   "j": 9028639532,
+   "snap_m": 10.4164211,
+   "in_bbox": "True"
+  },
+  "G56": {
+   "name": "Heathrow",
+   "E": 507113.0,
+   "N": 176816.0,
+   "lat": 51.480169,
+   "lon": -0.4589327,
+   "j": 11130915926,
+   "snap_m": 13.3158012,
+   "in_bbox": "True"
+  },
+  "H21": {
+   "name": "Clapham",
+   "E": 529234.0,
+   "N": 175632.0,
+   "lat": 51.4649122,
+   "lon": -0.1409813,
+   "j": 8394041863,
+   "snap_m": 22.5169337,
+   "in_bbox": "True"
+  },
+  "H22": {
+   "name": "Lambeth",
+   "E": 530519.0,
+   "N": 178762.0,
+   "lat": 51.4927459,
+   "lon": -0.121338,
+   "j": 11502673746,
+   "snap_m": 18.7461708,
+   "in_bbox": "True"
+  },
+  "H24": {
+   "name": "Brixton",
+   "E": 531422.0,
+   "N": 175558.0,
+   "lat": 51.4637438,
+   "lon": -0.1095294,
+   "j": 9688389867,
+   "snap_m": 24.3553143,
+   "in_bbox": "True"
+  },
+  "H25": {
+   "name": "West Norwood",
+   "E": 531822.0,
+   "N": 171359.0,
+   "lat": 51.4259161,
+   "lon": -0.1053371,
+   "j": 128078624,
+   "snap_m": 25.0002998,
+   "in_bbox": "True"
+  },
+  "H26": {
+   "name": "Addington",
+   "E": 537692.0,
+   "N": 163268.0,
+   "lat": 51.3518137,
+   "lon": -0.0240941,
+   "j": 7723450228,
+   "snap_m": 4.061802,
+   "in_bbox": "True"
+  },
+  "H27": {
+   "name": "Battersea",
+   "E": 527261.0,
+   "N": 175825.0,
+   "lat": 51.4670934,
+   "lon": -0.1692988,
+   "j": 27034214,
+   "snap_m": 17.3832736,
+   "in_bbox": "True"
+  },
+  "H28": {
+   "name": "Woodside",
+   "E": 534950.0,
+   "N": 166974.0,
+   "lat": 51.3857749,
+   "lon": -0.0620399,
+   "j": 135755792,
+   "snap_m": 19.351217,
+   "in_bbox": "True"
+  },
+  "H29": {
+   "name": "Purley",
+   "E": 530719.0,
+   "N": 160856.0,
+   "lat": 51.3317827,
+   "lon": -0.1250538,
+   "j": 4625342644,
+   "snap_m": 13.8015952,
+   "in_bbox": "True"
+  },
+  "H31": {
+   "name": "Croydon",
+   "E": 532006.0,
+   "N": 165012.0,
+   "lat": 51.3688347,
+   "lon": -0.1050508,
+   "j": 250854891,
+   "snap_m": 22.5582454,
+   "in_bbox": "True"
+  },
+  "H32": {
+   "name": "Norbury",
+   "E": 530758.0,
+   "N": 169202.0,
+   "lat": 51.4067779,
+   "lon": -0.1214271,
+   "j": 6285783952,
+   "snap_m": 30.6187046,
+   "in_bbox": "True"
+  },
+  "H33": {
+   "name": "Wandsworth",
+   "E": 525054.0,
+   "N": 174592.0,
+   "lat": 51.4565038,
+   "lon": -0.2014903,
+   "j": 6368163947,
+   "snap_m": 8.672185,
+   "in_bbox": "True"
+  },
+  "H34": {
+   "name": "Wimbledon",
+   "E": 525437.0,
+   "N": 170042.0,
+   "lat": 51.4155278,
+   "lon": -0.1975909,
+   "j": 19106237,
+   "snap_m": 22.8727555,
+   "in_bbox": "True"
+  },
+  "H35": {
+   "name": "Tooting",
+   "E": 527799.0,
+   "N": 172578.0,
+   "lat": 51.4377918,
+   "lon": -0.1627298,
+   "j": 9477074123,
+   "snap_m": 18.167605,
+   "in_bbox": "True"
+  },
+  "H36": {
+   "name": "Mitcham",
+   "E": 527209.0,
+   "N": 168066.0,
+   "lat": 51.397375,
+   "lon": -0.1728312,
+   "j": 9212928205,
+   "snap_m": 17.3629533,
+   "in_bbox": "True"
+  },
+  "H37": {
+   "name": "Wallington",
+   "E": 529017.0,
+   "N": 164215.0,
+   "lat": 51.3623584,
+   "lon": -0.148254,
+   "j": 33717222,
+   "snap_m": 25.3463095,
+   "in_bbox": "True"
+  },
+  "H38": {
+   "name": "Sutton",
+   "E": 524620.0,
+   "N": 164847.0,
+   "lat": 51.3690191,
+   "lon": -0.2111553,
+   "j": 249550878,
+   "snap_m": 60.4816862,
+   "in_bbox": "True"
+  },
+  "H39": {
+   "name": "Surbiton",
+   "E": 518510.0,
+   "N": 167285.0,
+   "lat": 51.3922378,
+   "lon": -0.2980735,
+   "j": 7684083957,
+   "snap_m": 8.6332608,
+   "in_bbox": "True"
+  },
+  "H40": {
+   "name": "New Malden",
+   "E": 522157.0,
+   "N": 168132.0,
+   "lat": 51.3990775,
+   "lon": -0.2453908,
+   "j": 8902619471,
+   "snap_m": 9.1195069,
+   "in_bbox": "True"
+  },
+  "H41": {
+   "name": "Kingston",
+   "E": 517821.0,
+   "N": 171403.0,
+   "lat": 51.4293924,
+   "lon": -0.3066048,
+   "j": 251030860,
+   "snap_m": 32.8831475,
+   "in_bbox": "True"
+  },
+  "H42": {
+   "name": "Richmond",
+   "E": 519233.0,
+   "N": 175671.0,
+   "lat": 51.467456,
+   "lon": -0.284867,
+   "j": 1535600710,
+   "snap_m": 37.207665,
+   "in_bbox": "True"
+  },
+  "H43": {
+   "name": "Twickenham",
+   "E": 514955.0,
+   "N": 171980.0,
+   "lat": 51.4351664,
+   "lon": -0.3476247,
+   "j": 7609611791,
+   "snap_m": 33.3249475,
+   "in_bbox": "True"
+  }
+ },
+ "versions": {
+  "python": "3.13.18",
+  "numpy": "2.1.3",
+  "pandas": "2.3.3"
+ },
+ "wall_s": 158.1
+}

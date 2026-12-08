@@ -1,0 +1,245 @@
+{
+ "claim": "T",
+ "mode": "fit",
+ "fits": {
+  "primary": {
+   "a_s": 97.6896076715639,
+   "k": 0.6317141268656353,
+   "n": 28530,
+   "residuals_fit_months": {
+    "n": 28530,
+    "mean_s": -5.693506965883105e-14,
+    "sd_s": 108.05809217648421,
+    "mae_s": 71.12178341048727,
+    "rmse_s": 108.05619839732061,
+    "p5_s": -119.5937116902117,
+    "p25_s": -58.20384573125449,
+    "p50_s": -17.035001455138058,
+    "p75_s": 36.64657307098207,
+    "p95_s": 178.53231839300074,
+    "r2": 0.40370879954780625
+   }
+  },
+  "secondary_rounded": {
+   "a_s": 94.97247206659173,
+   "k": 0.6310648812005469,
+   "n": 81943,
+   "residuals_fit_months": {
+    "n": 81943,
+    "mean_s": 2.0777541482724842e-13,
+    "sd_s": 97.15066147302223,
+    "mae_s": 64.81426318624884,
+    "rmse_s": 97.15006867706728,
+    "p5_s": -113.18503589945433,
+    "p25_s": -52.32596320874762,
+    "p50_s": -12.680406059934512,
+    "p75_s": 37.456176922548195,
+    "p95_s": 155.46515108887866,
+    "r2": 0.4397232615034943
+   }
+  }
+ },
+ "borrowed_sf_a_k": [
+  120.54046460624146,
+  0.818277771057677
+ ],
+ "h_tick_own_primary": 75,
+ "rules_counts": {
+  "primary": {
+   "fit": {
+    "pr1_rows": 87787,
+    "rules": {
+     "L1": {
+      "sequential": 371,
+      "independent": 371,
+      "remaining": 87416
+     },
+     "L2": {
+      "sequential": 695,
+      "independent": 697,
+      "remaining": 86721
+     },
+     "L3": {
+      "sequential": 2812,
+      "independent": 2840,
+      "remaining": 83909
+     },
+     "L4": {
+      "sequential": 0,
+      "independent": 2,
+      "remaining": 83909
+     },
+     "L5": {
+      "sequential": 54083,
+      "independent": 56765,
+      "remaining": 29826
+     },
+     "L6": {
+      "sequential": 869,
+      "independent": 1587,
+      "remaining": 28957
+     },
+     "L7": {
+      "sequential": 0,
+      "independent": 0,
+      "remaining": 28957
+     },
+     "L8": {
+      "sequential": 427,
+      "independent": 453,
+      "remaining": 28530
+     }
+    },
+    "survivors": 28530
+   },
+   "held": {
+    "pr1_rows": 52905,
+    "rules": {
+     "L1": {
+      "sequential": 306,
+      "independent": 306,
+      "remaining": 52599
+     },
+     "L2": {
+      "sequential": 533,
+      "independent": 533,
+      "remaining": 52066
+     },
+     "L3": {
+      "sequential": 2286,
+      "independent": 2338,
+      "remaining": 49780
+     },
+     "L4": {
+      "sequential": 0,
+      "independent": 5,
+      "remaining": 49780
+     },
+     "L5": {
+      "sequential": 28746,
+      "independent": 30665,
+      "remaining": 21034
+     },
+     "L6": {
+      "sequential": 594,
+      "independent": 1084,
+      "remaining": 20440
+     },
+     "L7": {
+      "sequential": 0,
+      "independent": 0,
+      "remaining": 20440
+     },
+     "L8": {
+      "sequential": 630,
+      "independent": 677,
+      "remaining": 19810
+     }
+    },
+    "survivors": 19810
+   }
+  },
+  "secondary_rounded": {
+   "fit": {
+    "pr1_rows": 87787,
+    "rules": {
+     "L1": {
+      "sequential": 371,
+      "independent": 371,
+      "remaining": 87416
+     },
+     "L2": {
+      "sequential": 695,
+      "independent": 697,
+      "remaining": 86721
+     },
+     "L3": {
+      "sequential": 2812,
+      "independent": 2840,
+      "remaining": 83909
+     },
+     "L4": {
+      "sequential": 0,
+      "independent": 2,
+      "remaining": 83909
+     },
+     "L5r": {
+      "sequential": 0,
+      "independent": 371,
+      "remaining": 83909
+     },
+     "L6": {
+      "sequential": 1426,
+      "independent": 1587,
+      "remaining": 82483
+     },
+     "L7r": {
+      "sequential": 0,
+      "independent": 0,
+      "remaining": 82483
+     },
+     "L8r": {
+      "sequential": 540,
+      "independent": 569,
+      "remaining": 81943
+     }
+    },
+    "survivors": 81943
+   },
+   "held": {
+    "pr1_rows": 52905,
+    "rules": {
+     "L1": {
+      "sequential": 306,
+      "independent": 306,
+      "remaining": 52599
+     },
+     "L2": {
+      "sequential": 533,
+      "independent": 533,
+      "remaining": 52066
+     },
+     "L3": {
+      "sequential": 2286,
+      "independent": 2338,
+      "remaining": 49780
+     },
+     "L4": {
+      "sequential": 0,
+      "independent": 5,
+      "remaining": 49780
+     },
+     "L5r": {
+      "sequential": 0,
+      "independent": 306,
+      "remaining": 49780
+     },
+     "L6": {
+      "sequential": 938,
+      "independent": 1084,
+      "remaining": 48842
+     },
+     "L7r": {
+      "sequential": 0,
+      "independent": 0,
+      "remaining": 48842
+     },
+     "L8r": {
+      "sequential": 671,
+      "independent": 715,
+      "remaining": 48171
+     }
+    },
+    "survivors": 48171
+   }
+  }
+ },
+ "provenance": {
+  "runs_parquet_sha256": "233a915bc05bb8b6819ebb5d0d2ec0215da684533ad391a38db118671fba080e",
+  "pack_summary_sha256": "3e34b987c328f8770a3d103745743fea8078232ca71f000765830853e1f799be",
+  "a1_fit_sha256": "6d619b2da943f928acba83aebb016ed241c915acd9a2e3a91de459aa7ade4de1",
+  "numpy": "2.4.6",
+  "pandas": "3.0.5",
+  "python": "3.12.10"
+ }
+}

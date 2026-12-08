@@ -1,0 +1,195 @@
+{
+ "label": "REHEARSAL. Fit months only. Pseudo-fit 2025-09 to 2025-12, pseudo-held-out 2026-01 to 2026-04. Not the held-out result. band_s below is a rehearsal figure and is never cited.",
+ "populations": {
+  "primary": {
+   "pseudo_fit_n": 14444,
+   "pseudo_fit_a_s": 95.48520523917259,
+   "pseudo_fit_k": 0.6396797736724941,
+   "evaluation": {
+    "n": 14086,
+    "borrowed_a_k": [
+     120.54046460624146,
+     0.818277771057677
+    ],
+    "own_a_k": [
+     95.48520523917259,
+     0.6396797736724941
+    ],
+    "seed": 20261207,
+    "replicates": 2000,
+    "predictors": {
+     "borrowed": {
+      "mae_s": 102.64499634825313,
+      "mae_ci95": [
+       101.30033571655882,
+       104.0496770036877
+      ],
+      "within_240_accuracy": 0.652988783188982,
+      "accuracy_ci95": [
+       0.6447518813005821,
+       0.6605139855175352
+      ]
+     },
+     "own": {
+      "mae_s": 69.95693898117068,
+      "mae_ci95": [
+       68.6099730694755,
+       71.29688871261301
+      ],
+      "within_240_accuracy": 0.7572057361919636,
+      "accuracy_ci95": [
+       0.7500354962373988,
+       0.7643759761465284
+      ]
+     },
+     "iso_rand": {
+      "mae_s": 96.38023189245651,
+      "mae_ci95": [
+       94.80154951936213,
+       98.00439336904326
+      ],
+      "within_240_accuracy": 0.6731506460315206,
+      "accuracy_ci95": [
+       0.6649847366179186,
+       0.6808178333096692
+      ]
+     }
+    },
+    "paired_mae_differences": {
+     "borrowed_minus_own": {
+      "point_s": 32.68805736708245,
+      "ci95": [
+       31.655419347129907,
+       33.70450416760926
+      ],
+      "reading": "above 0"
+     },
+     "borrowed_minus_iso_rand": {
+      "point_s": 6.264764455796623,
+      "ci95": [
+       4.506052480826783,
+       8.077949878739746
+      ],
+      "reading": "above 0"
+     },
+     "own_minus_iso_rand": {
+      "point_s": -26.423292911285827,
+      "ci95": [
+       -27.51739480957191,
+       -25.26107294385664
+      ],
+      "reading": "below 0"
+     }
+    },
+    "observed_within_240_share": 0.5112878034928298
+   },
+   "band_and_floors": {
+    "n": 14086,
+    "underpowered": false,
+    "band_s": 102.64499634825313,
+    "band_source": "London borrowed MAE",
+    "sf_marginal_band_s": 102.64499634825313,
+    "label": "powered (n >= 2,000)"
+   }
+  },
+  "secondary_rounded": {
+   "pseudo_fit_n": 41404,
+   "pseudo_fit_a_s": 94.25130754005869,
+   "pseudo_fit_k": 0.6358413054564837,
+   "evaluation": {
+    "n": 40539,
+    "borrowed_a_k": [
+     120.54046460624146,
+     0.818277771057677
+    ],
+    "own_a_k": [
+     94.25130754005869,
+     0.6358413054564837
+    ],
+    "seed": 20261207,
+    "replicates": 2000,
+    "predictors": {
+     "borrowed": {
+      "mae_s": 98.08425720527504,
+      "mae_ci95": [
+       97.38012173987721,
+       98.82570352905823
+      ],
+      "within_240_accuracy": 0.6482646340560941,
+      "accuracy_ci95": [
+       0.6434544512691482,
+       0.6527794222847134
+      ]
+     },
+     "own": {
+      "mae_s": 64.07865571022367,
+      "mae_ci95": [
+       63.40802276774773,
+       64.7894794056091
+      ],
+      "within_240_accuracy": 0.7639310293791164,
+      "accuracy_ci95": [
+       0.7598849256271738,
+       0.7679765164409581
+      ]
+     },
+     "iso_rand": {
+      "mae_s": 92.70204567177699,
+      "mae_ci95": [
+       91.8500631365086,
+       93.5940615398419
+      ],
+      "within_240_accuracy": 0.6671106835393078,
+      "accuracy_ci95": [
+       0.6623985544784036,
+       0.671649522681862
+      ]
+     }
+    },
+    "paired_mae_differences": {
+     "borrowed_minus_own": {
+      "point_s": 34.005601495051366,
+      "ci95": [
+       33.415176144233016,
+       34.6253812977703
+      ],
+      "reading": "above 0"
+     },
+     "borrowed_minus_iso_rand": {
+      "point_s": 5.382211533498051,
+      "ci95": [
+       4.354571844456815,
+       6.448430233854596
+      ],
+      "reading": "above 0"
+     },
+     "own_minus_iso_rand": {
+      "point_s": -28.623389961553315,
+      "ci95": [
+       -29.292873347170836,
+       -27.996670522369268
+      ],
+      "reading": "below 0"
+     }
+    },
+    "observed_within_240_share": 0.519277732553837
+   },
+   "band_and_floors": {
+    "n": 40539,
+    "underpowered": false,
+    "band_s": 98.08425720527504,
+    "band_source": "London borrowed MAE",
+    "sf_marginal_band_s": 98.08425720527504,
+    "label": "powered (n >= 2,000)"
+   }
+  }
+ },
+ "provenance": {
+  "runs_parquet_sha256": "233a915bc05bb8b6819ebb5d0d2ec0215da684533ad391a38db118671fba080e",
+  "pack_summary_sha256": "3e34b987c328f8770a3d103745743fea8078232ca71f000765830853e1f799be",
+  "a1_fit_sha256": "6d619b2da943f928acba83aebb016ed241c915acd9a2e3a91de459aa7ade4de1",
+  "numpy": "2.4.6",
+  "pandas": "3.0.5",
+  "python": "3.12.10"
+ }
+}

@@ -1,0 +1,415 @@
+{
+ "query_template": "[out:json][timeout:180];(way[\"highway\"~\"^({classes})$\"][\"access\"!~\"^(private|no)$\"][\"area\"!=\"yes\"]({bbox}););(._;>;);out body;",
+ "classes": [
+  "motorway",
+  "motorway_link",
+  "trunk",
+  "trunk_link",
+  "primary",
+  "primary_link",
+  "secondary",
+  "secondary_link",
+  "tertiary",
+  "tertiary_link",
+  "unclassified",
+  "residential",
+  "living_street",
+  "service"
+ ],
+ "bbox_s_w_n_e": [
+  51.2868,
+  -0.5103,
+  51.6919,
+  0.334
+ ],
+ "endpoints": [
+  "https://overpass-api.de/api/interpreter",
+  "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+  "https://overpass.private.coffee/api/interpreter"
+ ],
+ "grid": [
+  6,
+  6
+ ],
+ "tiles": [
+  {
+   "bbox": "51.2868,-0.5103,51.354317,-0.369583",
+   "reply_sha256": "9622c3a55241f974bd2a6076995308daffb04835df556c8c92ea8152a638160e",
+   "endpoint_generator": "Overpass API 0.7.62.11 87bfad18",
+   "elements": 24303,
+   "new_nodes": 20733,
+   "new_ways": 3570,
+   "osm_base": "2026-12-08T13:21:58Z",
+   "generator": "Overpass API 0.7.62.11 87bfad18"
+  },
+  {
+   "bbox": "51.2868,-0.369583,51.354317,-0.228867",
+   "reply_sha256": "166cc8b6d1afc9ff4d6476abf3bcfec60230d4ec1105e7e0d3b1ff9ec4fb7c31",
+   "endpoint_generator": "Overpass API 0.7.62.4 2390de5a",
+   "elements": 37850,
+   "new_nodes": 32176,
+   "new_ways": 5179,
+   "osm_base": "2026-12-08T13:21:58Z",
+   "generator": "Overpass API 0.7.62.4 2390de5a"
+  },
+  {
+   "bbox": "51.2868,-0.228867,51.354317,-0.08815",
+   "reply_sha256": "dfde01180a51aaaf5fad8f19047de0dbc10d7713e99cfab17a3446de33e7ad4b",
+   "endpoint_generator": "Overpass API 0.7.62.11 87bfad18",
+   "elements": 31467,
+   "new_nodes": 26128,
+   "new_ways": 4747,
+   "osm_base": "2026-12-08T13:23:59Z",
+   "generator": "Overpass API 0.7.62.11 87bfad18"
+  },
+  {
+   "bbox": "51.2868,-0.08815,51.354317,0.052567",
+   "reply_sha256": "c43d5d0a39095818b6cbc5b9703f397383d51d53351194d0a7d6ca932073ee8c",
+   "endpoint_generator": "Overpass API 0.7.62.4 2390de5a",
+   "elements": 37290,
+   "new_nodes": 30231,
+   "new_ways": 6290,
+   "osm_base": "2026-12-08T13:23:59Z",
+   "generator": "Overpass API 0.7.62.4 2390de5a"
+  },
+  {
+   "bbox": "51.2868,0.052567,51.354317,0.193283",
+   "reply_sha256": "fd24f25cfcd1a34bca306181bff507f999c71f6fd38b6ca3976d4bdd94167552",
+   "endpoint_generator": "Overpass API 0.7.62.4 2390de5a",
+   "elements": 14356,
+   "new_nodes": 12347,
+   "new_ways": 1729,
+   "osm_base": "2026-12-08T13:37:08Z",
+   "generator": "Overpass API 0.7.62.4 2390de5a"
+  },
+  {
+   "bbox": "51.2868,0.193283,51.354317,0.334",
+   "reply_sha256": "b9a0356418b8dcedf3fc8a10509a5fe9124419a1aa810ef891a587d88791832d",
+   "endpoint_generator": "Overpass API 0.7.62.11 87bfad18",
+   "elements": 17490,
+   "new_nodes": 14952,
+   "new_ways": 1856,
+   "osm_base": "2026-12-08T13:38:12Z",
+   "generator": "Overpass API 0.7.62.11 87bfad18"
+  },
+  {
+   "bbox": "51.354317,-0.5103,51.421833,-0.369583",
+   "reply_sha256": "3d39ddd8b2e565fc3ff3d9fb40a7400d6afaed6eb49b11339c0c6e95f088fe12",
+   "endpoint_generator": "Overpass API 0.7.62.11 87bfad18",
+   "elements": 42964,
+   "new_nodes": 34899,
+   "new_ways": 7720,
+   "osm_base": "2026-12-08T13:48:27Z",
+   "generator": "Overpass API 0.7.62.11 87bfad18"
+  },
+  {
+   "bbox": "51.354317,-0.369583,51.421833,-0.228867",
+   "reply_sha256": "970eb38af1c308b030a5a8ece8c9009a61ddb8ee079619a3756dbf2ec90d68d0",
+   "endpoint_generator": "Overpass API 0.7.62.4 2390de5a",
+   "elements": 53128,
+   "new_nodes": 42650,
+   "new_ways": 9432,
+   "osm_base": "2026-12-08T13:49:33Z",
+   "generator": "Overpass API 0.7.62.4 2390de5a"
+  },
+  {
+   "bbox": "51.354317,-0.228867,51.421833,-0.08815",
+   "reply_sha256": "a7c3842238c4bc6680cb1d23130046b7661eeb762911fa6cacca8612bf6708e9",
+   "endpoint_generator": "Overpass API 0.7.62.11 87bfad18",
+   "elements": 78272,
+   "new_nodes": 63137,
+   "new_ways": 13070,
+   "osm_base": "2026-12-08T13:51:36Z",
+   "generator": "Overpass API 0.7.62.11 87bfad18"
+  },
+  {
+   "bbox": "51.354317,-0.08815,51.421833,0.052567",
+   "reply_sha256": "b38fe9fa8a017647dff5ddab998d42c9ebdcdad949ae4f82a7e20f9470ddf89b",
+   "endpoint_generator": "Overpass API 0.7.62.4 2390de5a",
+   "elements": 68628,
+   "new_nodes": 53401,
+   "new_ways": 12887,
+   "osm_base": "2026-12-08T13:51:36Z",
+   "generator": "Overpass API 0.7.62.4 2390de5a"
+  },
+  {
+   "bbox": "51.354317,0.052567,51.421833,0.193283",
+   "reply_sha256": "b4c9b77a2619785bc61076a3aa791bc45b894c36bf4066b4266a9956e06faab5",
+   "endpoint_generator": "Overpass API 0.7.62.4 2390de5a",
+   "elements": 34316,
+   "new_nodes": 27129,
+   "new_ways": 5835,
+   "osm_base": "2026-12-08T13:51:36Z",
+   "generator": "Overpass API 0.7.62.4 2390de5a"
+  },
+  {
+   "bbox": "51.354317,0.193283,51.421833,0.334",
+   "reply_sha256": "b76d62ccd0b86914001d1520541d34008cfa96655b4d2d27efac7027642cb473",
+   "endpoint_generator": "Overpass API 0.7.62.11 87bfad18",
+   "elements": 19237,
+   "new_nodes": 15355,
+   "new_ways": 2349,
+   "osm_base": "2026-12-08T13:53:38Z",
+   "generator": "Overpass API 0.7.62.11 87bfad18"
+  },
+  {
+   "bbox": "51.421833,-0.5103,51.48935,-0.369583",
+   "reply_sha256": "bdc0007c36080d7e9d8afcc2df2fb050640a07cf3d5ecee0e77b85cb4d4375f7",
+   "endpoint_generator": "Overpass API 0.7.62.4 2390de5a",
+   "elements": 54824,
+   "new_nodes": 43419,
+   "new_ways": 10640,
+   "osm_base": "2026-12-08T13:53:38Z",
+   "generator": "Overpass API 0.7.62.4 2390de5a"
+  },
+  {
+   "bbox": "51.421833,-0.369583,51.48935,-0.228867",
+   "reply_sha256": "5deaeecbbe7dd690a590058d7d5114ae2cc93a24420fb42c47e24c41c0812a58",
+   "endpoint_generator": "Overpass API 0.7.62.11 87bfad18",
+   "elements": 50470,
+   "new_nodes": 39344,
+   "new_ways": 9573,
+   "osm_base": "2026-12-08T13:57:42Z",
+   "generator": "Overpass API 0.7.62.11 87bfad18"
+  },
+  {
+   "bbox": "51.421833,-0.228867,51.48935,-0.08815",
+   "reply_sha256": "f061bd4409b7da521510a6a15651323ca71546db8e46dcc81f5f9e49b7dca573",
+   "endpoint_generator": "Overpass API 0.7.62.11 87bfad18",
+   "elements": 94239,
+   "new_nodes": 75724,
+   "new_ways": 16889,
+   "osm_base": "2026-12-08T14:00:47Z",
+   "generator": "Overpass API 0.7.62.11 87bfad18"
+  },
+  {
+   "bbox": "51.421833,-0.08815,51.48935,0.052567",
+   "reply_sha256": "939966630e6a609442e6f4abfa140446dbc339509f5dd0e11fc1032400d00368",
+   "endpoint_generator": "Overpass API 0.7.62.11 87bfad18",
+   "elements": 82182,
+   "new_nodes": 65782,
+   "new_ways": 14794,
+   "osm_base": "2026-12-08T14:01:48Z",
+   "generator": "Overpass API 0.7.62.11 87bfad18"
+  },
+  {
+   "bbox": "51.421833,0.052567,51.48935,0.193283",
+   "reply_sha256": "7e52229165d6c1eccd712ae7839e6420839c14437dea7bdd3461b33fcd723b80",
+   "endpoint_generator": "Overpass API 0.7.62.11 87bfad18",
+   "elements": 69635,
+   "new_nodes": 54334,
+   "new_ways": 13895,
+   "osm_base": "2026-12-08T14:01:48Z",
+   "generator": "Overpass API 0.7.62.11 87bfad18"
+  },
+  {
+   "bbox": "51.421833,0.193283,51.48935,0.334",
+   "reply_sha256": "10c3848afd84c30d389c55c2af0f7b1b97f9e9593ae82603a84be28a62d2d2a8",
+   "endpoint_generator": "Overpass API 0.7.62.11 87bfad18",
+   "elements": 72548,
+   "new_nodes": 61294,
+   "new_ways": 10035,
+   "osm_base": "2026-12-08T14:02:50Z",
+   "generator": "Overpass API 0.7.62.11 87bfad18"
+  },
+  {
+   "bbox": "51.48935,-0.5103,51.556867,-0.369583",
+   "reply_sha256": "e981b376394cc72b08d5b163b6448138bd1d5f6c19e7d1700ad89a4bb9f9433e",
+   "endpoint_generator": "Overpass API 0.7.62.11 87bfad18",
+   "elements": 51150,
+   "new_nodes": 42026,
+   "new_ways": 8561,
+   "osm_base": "2026-12-08T14:03:51Z",
+   "generator": "Overpass API 0.7.62.11 87bfad18"
+  },
+  {
+   "bbox": "51.48935,-0.369583,51.556867,-0.228867",
+   "reply_sha256": "efab40ad57793b4db6c3bb563708519ce602fbfdd74f57af0a2b4692c8090e3e",
+   "endpoint_generator": "Overpass API 0.7.62.11 87bfad18",
+   "elements": 61889,
+   "new_nodes": 48579,
+   "new_ways": 11791,
+   "osm_base": "2026-12-08T14:05:51Z",
+   "generator": "Overpass API 0.7.62.11 87bfad18"
+  },
+  {
+   "bbox": "51.48935,-0.228867,51.556867,-0.08815",
+   "reply_sha256": "06ba6e837b394c5cd2fdea4eb640fe3dc856e66a9a343df5239309ebddd2926b",
+   "endpoint_generator": "Overpass API 0.7.62.4 2390de5a",
+   "elements": 117250,
+   "new_nodes": 87992,
+   "new_ways": 27321,
+   "osm_base": "2026-12-08T14:05:51Z",
+   "generator": "Overpass API 0.7.62.4 2390de5a"
+  },
+  {
+   "bbox": "51.48935,-0.08815,51.556867,0.052567",
+   "reply_sha256": "5d1e1feded9a2d7bd8f39de5d51e85ff65dfd5822de3bb17ab8009dbca21f9ce",
+   "endpoint_generator": "Overpass API 0.7.62.4 2390de5a",
+   "elements": 115383,
+   "new_nodes": 87632,
+   "new_ways": 25753,
+   "osm_base": "2026-12-08T14:06:55Z",
+   "generator": "Overpass API 0.7.62.4 2390de5a"
+  },
+  {
+   "bbox": "51.48935,0.052567,51.556867,0.193283",
+   "reply_sha256": "c6f797ef12e7cc6ecaf04000abbbd4ac9b8363529f3f4de670109cc9295bde17",
+   "endpoint_generator": "Overpass API 0.7.62.11 87bfad18",
+   "elements": 57798,
+   "new_nodes": 44937,
+   "new_ways": 11189,
+   "osm_base": "2026-12-08T14:07:55Z",
+   "generator": "Overpass API 0.7.62.11 87bfad18"
+  },
+  {
+   "bbox": "51.48935,0.193283,51.556867,0.334",
+   "reply_sha256": "ce229c97dca634824c4772658121421361735364499fa67d8b3bd82a0fee4f00",
+   "endpoint_generator": "Overpass API 0.7.62.4 2390de5a",
+   "elements": 23723,
+   "new_nodes": 18813,
+   "new_ways": 3674,
+   "osm_base": "2026-12-08T14:08:54Z",
+   "generator": "Overpass API 0.7.62.4 2390de5a"
+  },
+  {
+   "bbox": "51.556867,-0.5103,51.624383,-0.369583",
+   "reply_sha256": "b19636473fa2889067c84e104f5f21a4b3bb77586991171f43dc460c5c639e8e",
+   "endpoint_generator": "Overpass API 0.7.62.4 2390de5a",
+   "elements": 33891,
+   "new_nodes": 27876,
+   "new_ways": 5441,
+   "osm_base": "2026-12-08T14:08:54Z",
+   "generator": "Overpass API 0.7.62.4 2390de5a"
+  },
+  {
+   "bbox": "51.556867,-0.369583,51.624383,-0.228867",
+   "reply_sha256": "d21be7a1254447a8a26ea2d82730d2af8bdf51df07e49122c5779178815db124",
+   "endpoint_generator": "Overpass API 0.7.62.11 87bfad18",
+   "elements": 53499,
+   "new_nodes": 41875,
+   "new_ways": 10439,
+   "osm_base": "2026-12-08T14:09:55Z",
+   "generator": "Overpass API 0.7.62.11 87bfad18"
+  },
+  {
+   "bbox": "51.556867,-0.228867,51.624383,-0.08815",
+   "reply_sha256": "67aa16b1f8557fa3018363d5a3f8534184497319b9c6944f7a7ad104bc63cecf",
+   "endpoint_generator": "Overpass API 0.7.62.11 87bfad18",
+   "elements": 62905,
+   "new_nodes": 49317,
+   "new_ways": 11919,
+   "osm_base": "2026-12-08T14:10:57Z",
+   "generator": "Overpass API 0.7.62.11 87bfad18"
+  },
+  {
+   "bbox": "51.556867,-0.08815,51.624383,0.052567",
+   "reply_sha256": "fef829098aa5bbf7b1150a04a1e4444b86403b85ba5c9096e21785be0f1d7f55",
+   "endpoint_generator": "Overpass API 0.7.62.11 87bfad18",
+   "elements": 70419,
+   "new_nodes": 54559,
+   "new_ways": 14081,
+   "osm_base": "2026-12-08T14:13:58Z",
+   "generator": "Overpass API 0.7.62.11 87bfad18"
+  },
+  {
+   "bbox": "51.556867,0.052567,51.624383,0.193283",
+   "reply_sha256": "314abc2ab3129466634f88d39425685fbd903a06b40e584d66ee71e32333e050",
+   "endpoint_generator": "Overpass API 0.7.62.4 2390de5a",
+   "elements": 39640,
+   "new_nodes": 30457,
+   "new_ways": 7448,
+   "osm_base": "2026-12-08T14:18:00Z",
+   "generator": "Overpass API 0.7.62.4 2390de5a"
+  },
+  {
+   "bbox": "51.556867,0.193283,51.624383,0.334",
+   "reply_sha256": "ec0a3648b103b67b9499f0f61fcf56c3247cdf634647a8af50f3c040892c205f",
+   "endpoint_generator": "Overpass API 0.7.62.11 87bfad18",
+   "elements": 32846,
+   "new_nodes": 26615,
+   "new_ways": 4887,
+   "osm_base": "2026-12-08T14:19:01Z",
+   "generator": "Overpass API 0.7.62.11 87bfad18"
+  },
+  {
+   "bbox": "51.624383,-0.5103,51.6919,-0.369583",
+   "reply_sha256": "4f8abf1f5ab76593c7445c44850477e1c48262516676de22f1bb9eba183041ec",
+   "endpoint_generator": "Overpass API 0.7.62.11 87bfad18",
+   "elements": 44756,
+   "new_nodes": 36411,
+   "new_ways": 7422,
+   "osm_base": "2026-12-08T14:21:05Z",
+   "generator": "Overpass API 0.7.62.11 87bfad18"
+  },
+  {
+   "bbox": "51.624383,-0.369583,51.6919,-0.228867",
+   "reply_sha256": "f469830f319947bbebf6c3afc044767e0cb83276a2859193ee779620ce1412a4",
+   "endpoint_generator": "Overpass API 0.7.62.4 2390de5a",
+   "elements": 33815,
+   "new_nodes": 27553,
+   "new_ways": 5313,
+   "osm_base": "2026-12-08T14:25:05Z",
+   "generator": "Overpass API 0.7.62.4 2390de5a"
+  },
+  {
+   "bbox": "51.624383,-0.228867,51.6919,-0.08815",
+   "reply_sha256": "d67fe6317ff639c50d70ecd997e3a3f6f10c7f2e7d2e094cadd4b5821101456e",
+   "endpoint_generator": "Overpass API 0.7.62.4 2390de5a",
+   "elements": 42411,
+   "new_nodes": 33918,
+   "new_ways": 6847,
+   "osm_base": "2026-12-08T14:48:28Z",
+   "generator": "Overpass API 0.7.62.4 2390de5a"
+  },
+  {
+   "bbox": "51.624383,-0.08815,51.6919,0.052567",
+   "reply_sha256": "d9a0272c632f8a5d221801ec7ba6a9fc164fa4dddd8afd0269b20db7025edab0",
+   "endpoint_generator": "Overpass API 0.7.62.4 2390de5a",
+   "elements": 45684,
+   "new_nodes": 36011,
+   "new_ways": 8173,
+   "osm_base": "2026-12-08T14:48:28Z",
+   "generator": "Overpass API 0.7.62.4 2390de5a"
+  },
+  {
+   "bbox": "51.624383,0.052567,51.6919,0.193283",
+   "reply_sha256": "b704a5fbcdb010117c7ba9a3ff3d76608f334a4561862e99aa3ba9d797b40c26",
+   "endpoint_generator": "Overpass API 0.7.62.4 2390de5a",
+   "elements": 15446,
+   "new_nodes": 12613,
+   "new_ways": 2143,
+   "osm_base": "2026-12-08T14:52:34Z",
+   "generator": "Overpass API 0.7.62.4 2390de5a"
+  },
+  {
+   "bbox": "51.624383,0.193283,51.6919,0.334",
+   "reply_sha256": "de69c337d39b8ae603728f74a1e229a02325ee7a5bf5fc51e8d92b54033d5bdf",
+   "endpoint_generator": "Overpass API 0.7.62.11 87bfad18",
+   "elements": 12199,
+   "new_nodes": 9647,
+   "new_ways": 1283,
+   "osm_base": "2026-12-08T14:53:36Z",
+   "generator": "Overpass API 0.7.62.11 87bfad18"
+  }
+ ],
+ "n_tiles": 36,
+ "osm_base_range": [
+  "2026-12-08T13:21:58Z",
+  "2026-12-08T14:53:36Z"
+ ],
+ "conflicts_first_kept": {
+  "node": 0,
+  "way": 0
+ },
+ "merged": {
+  "nodes": 1429866,
+  "ways": 324175,
+  "bytes": 180975925,
+  "sha256": "9046c6625e38ffccb585af567bd55629310be602d43cfc7043e76513e4c741ea",
+  "form": "json.dumps({version, generator, elements: nodes by id then ways by id}, separators=(',',':'), ensure_ascii=False), utf-8"
+ },
+ "gz_sha256": "fd1f3b04e9d97d032d7261e0b1531b21b3e71a507f910ba02c35cb81fd734ec5",
+ "started_utc": "2026-12-08T13:23:17Z",
+ "ended_utc": "2026-12-08T14:54:58Z"
+}

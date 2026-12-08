@@ -12,7 +12,7 @@ rebound: OVERPASS (the London extract) and BBOX (the London bbox, which sets the
 No travel statistic is computed. TravelTimeSeconds is compared with 10 and 1,200 for L6 and copied to the
 output column travel_s. Nothing else reads it.
 """
-import gzip, hashlib, io, json, math, os, sys, time, glob
+import gzip, hashlib, io, json, math, os, shutil, sys, time, glob
 from collections import Counter, deque
 
 os.environ["PROJ_NETWORK"] = "OFF"
@@ -92,7 +92,7 @@ if sha_file(OSM) != man["merged"]["sha256"]:
     raise SystemExit("merged extract sha256 mismatch")
 S["inputs"] = {"parquet_sha256": PARQUET_SHA, "lfb_audit_sha256": AUDIT_SHA, "loader_sha256": LOADER_SHA,
                "vincenty_sha256": VINCENTY_SHA, "vincenty_source": "tools/cover_prove.py vincenty_m, byte copy",
-               "extract": {k: man[k] for k in ("endpoint", "grid", "n_tiles", "osm_base_range", "conflicts_first_kept", "bbox_s_w_n_e", "query_template")},
+               "extract": {k: man[k] for k in ("endpoints", "grid", "n_tiles", "osm_base_range", "conflicts_first_kept", "bbox_s_w_n_e", "query_template")},
                "extract_merged_sha256": man["merged"]["sha256"], "extract_merged_bytes": man["merged"]["bytes"],
                "extract_gz_sha256": man["gz_sha256"], "tiles": [(t["bbox"], t["reply_sha256"], t["osm_base"]) for t in man["tiles"]]}
 log("inputs verified", json.dumps(S["inputs"]["extract"]))
@@ -370,7 +370,7 @@ S["pack_csv"] = {"total_gz_bytes": total, "files": {k: {"gz_bytes": os.path.gets
 if total < 200 * 1024 * 1024:
     os.makedirs(os.path.join(OUT, "pack_csv"), exist_ok=True)
     for k, p in pack_files.items():
-        os.replace(p, os.path.join(OUT, "pack_csv", k + ".gz"))
+        shutil.move(p, os.path.join(OUT, "pack_csv", k + ".gz"))  # /tmp and /kaggle/working are different devices
     S["pack_csv"]["written"] = True
 else:
     S["pack_csv"]["written"] = False

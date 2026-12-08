@@ -47,9 +47,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 RESULTS = os.path.join(REPO, "results")
 RUNS = os.path.join(REPO, "data", "london", "london_runs.parquet")
-RUNS_SHA = "PENDING"
+RUNS_SHA = "233a915bc05bb8b6819ebb5d0d2ec0215da684533ad391a38db118671fba080e"
 SUMMARY = os.path.join(REPO, "data", "london", "london_pack_summary.json")
-SUMMARY_SHA = "PENDING"
+SUMMARY_SHA = "3e34b987c328f8770a3d103745743fea8078232ca71f000765830853e1f799be"
 A1_FIT = os.path.join(RESULTS, "A1_fit.json")
 A1_FIT_SHA = None  # read at run time and recorded; A1's a and k are checked against the values below
 SF_A, SF_K = 120.54046460624146, 0.818277771057677
@@ -95,8 +95,34 @@ def check_sha(path, want, what):
 _FINAL = object()
 
 
+def preflight_final(results_dir):
+    """Every one-shot check that reads no incident row, run before the started marker exists.
+
+    Pins set, input files present, file hashes equal to the pins (hashing bytes reads no row),
+    results/A1_fit.json a and k equal to the pinned SF values, results/T_fit.json holding both fits.
+    A failure here refuses with no marker, so the one-shot run is not burned.
+    """
+    for name, val in (("RUNS_SHA", RUNS_SHA), ("SUMMARY_SHA", SUMMARY_SHA)):
+        if not val or val == "PENDING":
+            raise Refuse("pin %s is not set" % name)
+    for path in (RUNS, SUMMARY, A1_FIT, os.path.join(results_dir, "T_fit.json")):
+        if not os.path.isfile(path):
+            raise Refuse("%s is missing" % path)
+    check_sha(RUNS, RUNS_SHA, "data/london/london_runs.parquet")
+    check_sha(SUMMARY, SUMMARY_SHA, "data/london/london_pack_summary.json")
+    load_sf_ak(A1_FIT)
+    try:
+        with open(os.path.join(results_dir, "T_fit.json"), encoding="utf-8") as fh:
+            prev = json.load(fh)
+        for pop in POPS:
+            prev["fits"][pop]["a_s"], prev["fits"][pop]["k"], prev["fits"][pop]["n"]
+    except (ValueError, KeyError, TypeError) as e:
+        raise Refuse("results/T_fit.json is unreadable or lacks a fit: %r" % (e,))
+
+
 def guard_final(flag, results_dir):
-    """The one-shot token. Creates the started marker (exclusive) before any data is read."""
+    """The one-shot token. Runs the preflight, then creates the started marker (exclusive) before any
+    incident row is read."""
     if not flag:
         raise Refuse("held-out evaluation needs --final-heldout-once")
     if os.path.abspath(results_dir) != os.path.abspath(RESULTS):
@@ -106,6 +132,7 @@ def guard_final(flag, results_dir):
             raise Refuse("%s exists; the held-out evaluation runs once" % name)
     if not os.path.exists(os.path.join(results_dir, "T_fit.json")):
         raise Refuse("results/T_fit.json is missing; run --fit first")
+    preflight_final(results_dir)
     try:
         with open(os.path.join(results_dir, STARTED_FILE), "x", encoding="utf-8") as fh:
             fh.write("Claim T held-out evaluation started\n")
@@ -149,7 +176,8 @@ def load_travel(path=RUNS, token=None):
 
 
 def load_sf_ak(path=A1_FIT):
-    j = json.load(open(path, encoding="utf-8"))
+    with open(path, encoding="utf-8") as fh:
+        j = json.load(fh)
     if (j["a_s"], j["k"]) != (SF_A, SF_K):
         raise Refuse("results/A1_fit.json a, k = (%r, %r) differ from the pinned (%r, %r)" % (j["a_s"], j["k"], SF_A, SF_K))
     return j["a_s"], j["k"], sha256_file(path)
