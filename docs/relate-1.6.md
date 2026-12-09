@@ -33,4 +33,4 @@ Door one and the 82-hop row run on `[kernel frontier-nfa]` with `declined-exhaus
 ## Not checked
 
 - The cut ran as a committed write on a throwaway clone. The `relate query` CLI has no explicit transaction, so the rollback leg needs the live server. That leg ran on 1.5.0 only (`results/live_loop.json`).
-- The live loop runs on 1.5.0 only.
+- The cut is not in CI's live loop. CI runs the live loop on 1.5.0 and 1.6.0: a writer and a follower under relate serve for 60 s of replay (`results/relate16.json`, `live_loop_ci`).

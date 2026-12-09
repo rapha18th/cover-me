@@ -310,11 +310,30 @@ class Race(unittest.TestCase):
         self.assertEqual(rec["retry_chain"]["chain"], ["S2", "S3"])
         self.assertEqual(rec["retry_chain"]["score"], 50)
         self.assertIn("write-write conflict", text)
+        # the follower's count is the live door; door one (cover door, Engine 13 out) is a different count
+        counts = [l for l in lines if " beyond" in l]
+        self.assertTrue(counts and all("live door" in l for l in counts), text)
+        self.assertNotIn("door one", text)
         self.assertEqual(fake.transit, {"E02": "S1", "E03": "S2"})
         self.assertNotIn("E02", fake.where)
         # every move carries its transit, scaled by the replay speed
         moves = [m for t in fake.committed for m in t]
         self.assertTrue(all(m["arrive_ms"] > 0 and m["transit_s"] > 120 for m in moves))
+
+    def test_live_counts_print_as_live_door(self):
+        """move, race, cut, watch's check line, door --live and report print the follower's count as the live
+        door (board.html's footer word). Only the headline door (cmd_door without --live) says door one."""
+        import inspect
+        for fn in (C.cmd_move, C.race, C.cmd_cut, C.cmd_report):
+            src = inspect.getsource(fn)
+            self.assertNotIn("door one", src, fn.__name__)
+            self.assertIn("live door", src, fn.__name__)
+        watch = inspect.getsource(C.cmd_watch)
+        self.assertIn('"check    live door: walk', watch)
+        self.assertNotIn("door one", watch)
+        door = inspect.getsource(C.cmd_door)
+        self.assertIn('"live door on the follower', door)
+        self.assertIn('"door one on %s (--read-only)', door)
 
     def test_relate_error_flags_conflict(self):
         self.assertTrue(C.RelateError(400, "42000", "write-write conflict").conflict)

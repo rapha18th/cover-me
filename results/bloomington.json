@@ -1,6 +1,11 @@
 {
  "what": "Bloomington, Indiana: the CI city. Door one at H_door 50 on the pack built from cities/bloomington.yaml.",
  "label": "Borrowed calibration (DEVIATIONS.md entry 5): San Francisco's A1 fit, a 120.54 s, k 0.8183. No Bloomington run data. Edge zones lose Monroe FPD 25 and Ellettsville 71, which sit just outside the bbox, so edge counts run pessimistic.",
+ "band": {
+  "band_s": 106.0300446737176,
+  "source": "results/T_heldout.json band_s.band_s",
+  "label": "Claim T's band_s. A city with no incident data carries it as its band per run, plus or minus band_s seconds (DEVIATIONS.md entry 5)."
+ },
  "relate": "Relate v1.5.0",
  "pack_sha256": "9c1b15da43a57f6aeee1e9396b76d0080988d2cb6b0482cfe25476e3310ceda9",
  "gate": {

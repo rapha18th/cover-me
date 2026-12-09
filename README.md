@@ -33,6 +33,8 @@ This is the statement `tests/ci_smoke.py` runs, on Relate 1.5.0, the registered 
 
 ## How it uses Relate
 
+**Single-file store.** Relate opens a path ending in `.rl` as a single-file bundle. The committed store is `packs/san-francisco.rl`, the only pack in `packs/`. CI builds Bloomington's bundle from its profile on every job. One city is one file: clone the repo and query it. `cover door` and the door-one command above open it `--read-only`. `watch` copies it with `relate clone` into a directory store, `run/sf`, which the writer and the follower serve.
+
 **Frontier kernel.** Door one is one quantified path. Relate runs it on `[kernel frontier-nfa]`, which visits each (node, state) pair once. With Engine 13 out it crosses 181,716 frontier edges. Its median statement time is 239.5 ms, local laptop time (`results/relate16.json`). The walker lists every trail. From 40 hops up it timed out at 60 s on every run (`results/profile.json`).
 
 **Cost gate and ballast.** The `auto` engine runs the kernel it prices cheaper. In 1.5.0 a later hop costs the landing node's degree minus one (`frontier_cost.rs:255-256`), so road waypoints price at zero and on the bare pack the gate flips at 90 hops. A `:Ballast` hub with 1,024 TICK edges to unreachable sinks moves the flip to 4. Relate 1.6.0 ships the fix ([`#1308`](https://github.com/relatedb/relate/pull/1308)). There every pack answer is identical and door one needs no ballast (`docs/relate-1.6.md`). CI runs both versions.
@@ -47,7 +49,7 @@ On the laptop, a commit is visible on the follower in under 150 ms; door one rec
 
 **The board.** The board's count, "Beyond 4 minutes now", runs the same walk on the replay's ready set, so the replay decides whether Engine 13 is in quarters. Door one, the headline, takes Engine 13 out by name. The two are separate figures.
 
-**Schema.** The pack promotes graph type `cover_me_pack_v0`. A POINT index on `Junction(loc)` finds junctions near an incident.
+**Schema.** The pack promotes graph type `cover_me_pack_v0` and creates a POINT index on `Junction(loc)`. No command or board query uses that index yet.
 
 ## Results
 
@@ -141,7 +143,7 @@ python tests/ci_smoke.py path/to/relate
 
 ## Pre-registration
 
-`PREREGISTERED.md` fixed every rule before any fit, in commit `77f2e99`. It is pinned by hash. `DEVIATIONS.md` logs every later change, dated, with its reason.
+`PREREGISTERED.md` fixed every rule before any fit, in commit `77f2e99`. It is pinned by hash. `DEVIATIONS.md` logs every later change, dated, with its reason. In both files, paths under `work/` and `research/` name the working archive, which is not in this repo. Neon names the audit that reviewed each gate.
 
 Each one-shot run's code was committed first. The run writes a started marker before it loads any held-out row, and refuses if a marker or result exists.
 

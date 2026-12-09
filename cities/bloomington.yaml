@@ -76,12 +76,14 @@ population:
 
 door_one:
   # Borrowed calibration (DEVIATIONS.md entry 5): Bloomington has no engine runs in this repo, so it takes
-  # San Francisco's A1 fit (results/A1_fit.json: a 120.54 s, k 0.8183). Band ±106 s, Claim T's band_s
-  # (results/T_heldout.json, 106.03 s), as DEVIATIONS.md entry 5 directs.
+  # San Francisco's A1 fit (results/A1_fit.json: a 120.54 s, k 0.8183). The band per run is Claim T's
+  # band_s (band_s below, from band_source), as DEVIATIONS.md entry 5 directs. results/bloomington.json carries it too.
   # H_TICK = floor((240 - 120.54) / (0.8183 x 3)) = 48, H_door = 50.
   # The pale free-flow line sits at 240 / 3 = 80 TICK hops, "4 minutes of free-flow driving".
   H: 50
   calibration: borrowed
+  band_s: 106.0300446737176
+  band_source: "results/T_heldout.json band_s.band_s"
   excluded_station: none
 
 fan:

@@ -4,9 +4,9 @@
                                   serve the board on http://127.0.0.1:8000 and replay the hero
                                   evening at 60x into the writer
   python tools/cover.py cascade   rank Cover Me chains for a hole on the follower
-  python tools/cover.py move      commit the top chain in one managed transaction on the writer
+  python tools/cover.py move      commit the top chain in one explicit transaction on the writer
   python tools/cover.py race      two dispatchers move the same unit; one gets the retryable conflict
-  python tools/cover.py cut       close a way inside a managed transaction, re-walk, roll back
+  python tools/cover.py cut       close a way inside an explicit transaction, re-walk, roll back
   python tools/cover.py door      door one on packs/san-francisco.rl, read-only
   python tools/cover.py prove     every README figure with its source, from committed results
 
@@ -108,7 +108,7 @@ _OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))  # loopba
 
 
 class Relate:
-    """Query API v2 over HTTP: auto-commit statements and managed transactions."""
+    """Query API v2 over HTTP: auto-commit statements and explicit transactions."""
 
     def __init__(self, port, host="127.0.0.1", timeout=180, name=None):
         self.base = "http://%s:%d/db/neo4j/query/v2" % (host, port)
@@ -170,7 +170,7 @@ class Relate:
 # ---------------------------------------------------------------- statements
 
 def q_door(h_door=H_DOOR, excluded=NO_ENGINE):
-    """Door one with the beyond-zone list: the walk, then a 676-row scan. Frontier kernel."""
+    """The live door with the beyond-zone list: the walk, then a 676-row scan. Frontier kernel."""
     where = " WHERE " + " AND ".join("s.id <> '%s'" % x for x in excluded) if excluded else ""
     return ("MATCH (s:Station:Ready)-[:AT|TICK|SERVES]->{0,%d}(z:Zone)%s "
             "WITH DISTINCT z WITH collect(z.id) AS ids, sum(z.pop) AS within "
@@ -561,7 +561,7 @@ class Poller(threading.Thread):
         self.lock = threading.Lock()
 
     def read(self):
-        """The five statements in one managed read transaction on the follower: one snapshot pin, so
+        """The five statements in one explicit read transaction on the follower: one snapshot pin, so
         every figure belongs to the same commit. State first and events last both carry the replay seq."""
         ms, tx = {}, None
         try:
@@ -647,7 +647,7 @@ class Poller(threading.Thread):
 
 
 def apply_arrivals(w, now, retries=5):
-    """Land every unit whose transit has ended, in one managed transaction on the writer."""
+    """Land every unit whose transit has ended, in one explicit transaction on the writer."""
     for attempt in range(retries):
         tx = None
         try:
@@ -758,7 +758,7 @@ def board_server(poller, geometry, port=BOARD_PORT):
 
 
 def commit_batch(w, events, clock, seq, retries=5):
-    """One managed transaction per event instant: units, IN_QUARTERS, :Ready, the clock and the log."""
+    """One explicit transaction per event instant: units, IN_QUARTERS, :Ready, the clock and the log."""
     ready_units = [e["unit"] for e in events if e["status"] == "ready"]
     for attempt in range(retries):
         tx = None
@@ -830,7 +830,7 @@ def cmd_watch(a):
         print("follower relate %s  (up in %.0f ms)" % (fcmd, fms), flush=True)
         f = Relate(FOLLOWER_PORT, name="follower")
         cons = consistency(f)
-        print("check    door one: walk %d, REACHES %d; pale line: walk %d, REACHES %d; agree %s"
+        print("check    live door: walk %d, REACHES %d; pale line: walk %d, REACHES %d; agree %s"
               % (cons["door_walk"], cons["door_reaches"], cons["pale_walk"], cons["pale_reaches"], cons["agree"]), flush=True)
         geometry = f.query(Q_GEOMETRY).one()
         log("setup", clone_ms=clone_ms, writer=wcmd, writer_up_ms=wms, follower=fcmd, follower_up_ms=fms,
@@ -1069,7 +1069,7 @@ def transit_moves(ch, clock, speed, t_ms=None):
 
 
 def open_move(w, ch, clock, by, speed=SPEED):
-    """Begin a managed transaction on the writer and write the chain. Returns (tx, timings)."""
+    """Begin an explicit transaction on the writer and write the chain. Returns (tx, timings)."""
     mv = transit_moves(ch, clock, speed)
     if any(m["unit"] is None for m in mv):
         raise RuntimeError("a donor has no ready unit")
@@ -1128,7 +1128,7 @@ def cmd_move(a):
         return 1
     sq = f.query(Q_SEQ).one()
     clock, speed = sq.get("clock"), sq.get("speed") or SPEED
-    print("door one before: %d beyond (follower)" % before)
+    print("live door before: %d beyond (follower)" % before)
     print("top chain for %s (ranked on the follower in %s ms): %s" % (hole, timing["cascade_wall_ms"], chain_text(ch)))
     mid = "move-%d" % now_ms()
     t0 = time.perf_counter()
@@ -1137,16 +1137,17 @@ def cmd_move(a):
     tx_ms = round((time.perf_counter() - t0) * 1000, 1)
     lag = wait_seen(f, mid)
     moving, r = door_now(f)
-    print("committed %s on the writer in one managed transaction: begin+write %s ms, commit %s ms, total %s ms"
+    print("committed %s on the writer in one explicit HTTP transaction (POST /tx with the move, POST /tx/{id} twice, POST /tx/{id}/commit): "
+          "begin+write %s ms, commit %s ms, total %s ms"
           % (tx, wr_ms, c_ms, tx_ms))
-    print("follower saw the move %s ms after commit; units in transit, door one now: %d beyond (%+d); walk %s ms"
+    print("follower saw the move %s ms after commit; units in transit, live door now: %d beyond (%+d); walk %s ms"
           % (lag, moving, moving - before, round(r.ms, 1)))
     units = [m["unit"] for m in ch["moves_detail"]]
     longest = max(m["transit_s"] for m in ch["moves_detail"])
     arr = wait_arrived(f, units, timeout=longest / speed + 15)
     after, _ = door_now(f)
     print("all units arrived %s ms after commit (longest transit %.0f s of evening time, %.1f s at %gx); "
-          "door one after arrival: %d beyond (%+d)" % (None if arr is None else round(arr + (lag or 0), 1), longest,
+          "live door after arrival: %d beyond (%+d)" % (None if arr is None else round(arr + (lag or 0), 1), longest,
                                                        longest / speed, speed, after, after - before))
     _log_side("move", hole=hole, chain=ch, tx=tx, write_ms=wr_ms, commit_ms=c_ms, tx_ms=tx_ms, follower_lag_ms=lag,
               before=before, in_transit=moving, after=after, arrived_ms=arr, cascade=timing)
@@ -1160,7 +1161,7 @@ def _log_side(kind, **kw):
 
 
 def race(w, f, hole="auto", t=H_TICK, leg=10 ** 6, out=print, arrive_wait=0):
-    """Two dispatchers rank the same chain, open managed transactions that move the same unit and
+    """Two dispatchers rank the same chain, open explicit transactions that move the same unit and
     commit together. The loser gets the retryable conflict, waits for the winner on the follower,
     re-ranks and commits its next-best chain."""
     h, chains, timing, _ = cascade(f, hole, t, 3, leg)
@@ -1170,7 +1171,7 @@ def race(w, f, hole="auto", t=H_TICK, leg=10 ** 6, out=print, arrive_wait=0):
     sq = f.query(Q_SEQ).one()
     clock, speed = sq.get("clock"), sq.get("speed") or SPEED
     before, _ = door_now(f)
-    out("[follower] door one %d beyond at %s; hole %s; top chain %s" % (before, clock, h, chain_text(chains[0])))
+    out("[follower] live door %d beyond at %s; hole %s; top chain %s" % (before, clock, h, chain_text(chains[0])))
     names = ("Dispatcher A", "Dispatcher B")
     ch = {n: chains[0] for n in names}
     tx = {}
@@ -1208,7 +1209,7 @@ def race(w, f, hole="auto", t=H_TICK, leg=10 ** 6, out=print, arrive_wait=0):
     out("[%s] the error is retryable (Bolt: Neo.TransientError.Transaction.Outdated); the transaction is closed" % lose)
     lag = wait_seen(f, mids[win])
     mid_door, _ = door_now(f)
-    out("[follower] %s's move visible %s ms after its commit; units in transit; door one %d beyond" % (win, lag, mid_door))
+    out("[follower] %s's move visible %s ms after its commit; units in transit; live door %d beyond" % (win, lag, mid_door))
     t0 = time.perf_counter()
     h2 = h if h in [x["hole"] for x in pick_hole(f, t)[0]] else "auto"
     h2, chains2, timing2, _ = cascade(f, h2, t, 3, leg)
@@ -1229,14 +1230,14 @@ def race(w, f, hole="auto", t=H_TICK, leg=10 ** 6, out=print, arrive_wait=0):
         lose, tx2, tx2, round((time.perf_counter() - t0) * 1000, 1)))
     lag2 = wait_seen(f, mid2)
     after, _ = door_now(f)
-    out("[follower] %s's next-best chain visible %s ms after commit; units in transit; door one %d beyond (%+d from %d)"
+    out("[follower] %s's next-best chain visible %s ms after commit; units in transit; live door %d beyond (%+d from %d)"
         % (lose, lag2, after, after - before, before))
     landed = None
     if arrive_wait:
         units = [m["unit"] for c in (chains[0], chains2[0]) for m in c["moves_detail"]]
         landed = wait_arrived(f, units, timeout=arrive_wait)
         arrived, _ = door_now(f)
-        out("[follower] every moved unit arrived (%s ms after the retry was visible); door one %d beyond (%+d from %d)"
+        out("[follower] every moved unit arrived (%s ms after the retry was visible); live door %d beyond (%+d from %d)"
             % (landed, arrived, arrived - before, before))
         rec.update(after_arrival=arrived, arrival_wait_ms=landed)
     rec.update(retry_chain=chains2[0], retry_tx=tx2, retry_ms=ms2 + cm2, retry_seen_ms=lag2, after=after, ok=True,
@@ -1270,13 +1271,13 @@ def cmd_cut(a):
     r0 = w.begin("PROFILE " + q_door())
     tx = r0.tx
     before = r0.one()
-    print("[writer %s] door one before: %d beyond (%s ms)" % (tx, before["people_beyond"], round(r0.ms, 1)))
+    print("[writer %s] live door before: %d beyond (%s ms)" % (tx, before["people_beyond"], round(r0.ms, 1)))
     rc = w.run(tx, S_CUT, {"ways": ways})
     print("[writer %s] swapped %d TICK hops to CLOSED (%s ms)" % (tx, rc.one()["closed"], round(rc.ms, 1)))
     r1 = w.run(tx, "PROFILE " + q_door())
     after = r1.one()
     ex = expand_of(r1)
-    print("[writer %s] door one with the way closed: %d beyond (%s ms); %s" % (
+    print("[writer %s] live door with the way closed: %d beyond (%s ms); %s" % (
         tx, after["people_beyond"], round(r1.ms, 1), "frontier-nfa, declined-exhausted=0" if GC.kernel_ok(ex) else ex[:160]))
     pushed = after["people_beyond"] - before["people_beyond"]
     newz = sorted(set(after["beyond_ids"]) - set(before["beyond_ids"]))
@@ -1288,7 +1289,7 @@ def cmd_cut(a):
     post = w.query(Q_WAY_TICKS, {"ways": ways}).one()
     closed = w.query(Q_CLOSED).one()["closed"]
     ok = back["people_beyond"] == before["people_beyond"] and post["ticks"] == pre["ticks"] and closed == 0
-    print("after rollback: door one %d beyond; %d TICK hops on the way; %d CLOSED; returns: %s" % (
+    print("after rollback: live door %d beyond; %d TICK hops on the way; %d CLOSED; returns: %s" % (
         back["people_beyond"], post["ticks"], closed, ok))
     _log_side("cut", ways=ways, label=label, ticks=pre["ticks"], before=before["people_beyond"],
               after=after["people_beyond"], pushed=pushed, zones=newz, tx_ms=tx_ms, kernel=ex[:300],
@@ -1314,7 +1315,7 @@ def cmd_door(a):
         f = Relate(a.follower)
         for key, ex in (("live ready set", NO_ENGINE),):
             r = f.query("PROFILE " + GC.door_statement(H_DOOR, ex))
-            print("door one on the follower (%s): %d beyond, %s ms; %s" % (
+            print("live door on the follower (%s): %d beyond, %s ms; %s" % (
                 key, r.one()["people_beyond"], round(r.ms, 1), "frontier-nfa" if GC.kernel_ok(expand_of(r)) else "?"))
         return 0
     rows = [("all 44 engines ready", H_DOOR, NO_ENGINE), ("Engine 13 out", H_DOOR, DOOR_OUT + NO_ENGINE),
@@ -1395,7 +1396,7 @@ def cmd_report(a):
         json.dump(out, fh, indent=1)
         fh.write("\n")
     for w in out["watch"]:
-        print("%s: %d commits; follower lag ms p50 %s p95 %s max %s; poll ms p50 %s; door one max %s at %s"
+        print("%s: %d commits; follower lag ms p50 %s p95 %s max %s; poll ms p50 %s; live door max %s at %s"
               % (w["log"], w["commits"]["n"], w["follower_lag_ms"]["all"].get("p50"), w["follower_lag_ms"]["all"].get("p95"),
                  w["follower_lag_ms"]["all"].get("max"), w["board_poll"]["poll_ms"].get("p50"),
                  w["door_one"]["max"]["people_beyond"], w["door_one"]["max"]["clock"]))

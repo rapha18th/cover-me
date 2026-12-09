@@ -173,6 +173,7 @@
  },
  "cut": {
   "how": "S_CUT from tools/cover.py (Silver Avenue bridge, OSM ways 596914982 and 681479541), then door one (q_door, S49 out) with PROFILE. The relate CLI has no explicit transaction (BEGIN is a parse error), so the cut ran as a committed write on a throwaway clone. The rollback leg needs the live server and was not run on 1.6.0.",
+  "rollback_1_6_0": "Not run. Checked in the logs of CI run 48161907433 (commit 1a46874): the 1.6.0 live-loop jobs (ubuntu 147873907152, macOS 147873848208) run tests/test_cover_live.py, 23 tests, OK. That covers watch with a writer and a follower under relate serve for 60 s of replay and the race against a fake Query API server. No job runs cover cut, so the rollback leg ran on 1.5.0 only (results/live_loop.json).",
   "1.5.0": {
    "way_tick_hops": 4,
    "closed_written": 4,
@@ -200,6 +201,11 @@
    "closed_count_after": 4
   },
   "identical": true
+ },
+ "live_loop_ci": {
+  "run": 48161907433,
+  "commit": "1a46874",
+  "what": "CI runs the live loop on 1.5.0 and 1.6.0 (ubuntu and macOS): a writer and a follower under relate serve for 60 s of replay, follower lag, poll cadence, the walk and REACHES agreement, the chain and hole twins and the board's endpoints. All four live-loop jobs passed. The cut is not in it."
  },
  "cascade": {
   "how": "On a throwaway clone: the live graph type, the REACHES fan at 82 hops and the BACKFILLS fan at 122 (statements from tools/cover.py setup_live), S3 made a hole by removing :Ready, no Unit nodes. Then Q_CASCADE for S3 at 48 TICK hops, top 3, under PROFILE. A static-pack check of the statement, not the live evening.",

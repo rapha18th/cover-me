@@ -721,6 +721,18 @@ class Numbers(unittest.TestCase):
         self.assertIn("max(band_s, oracle p95 47.25 s) = 106.03 s", text)
         self.assertIn("Tier 0", text)
 
+    def test_bloomington_band(self):
+        """Bloomington, a city with no incident data, carries Claim T's band_s (DEVIATIONS.md entry 5)
+        as a field in its profile and its result, with the source key."""
+        sys.path.insert(0, os.path.join(REPO, "tools"))
+        import osm_to_graph as OG
+        band, key = self.ns["T"]["band_s"]["band_s"], "results/T_heldout.json band_s.band_s"
+        res = load("results/bloomington.json")["band"]
+        self.assertEqual((res["band_s"], res["source"]), (band, key))
+        prof = OG.load_profile(os.path.join(REPO, "cities", "bloomington.yaml"))["door_one"]
+        self.assertEqual((prof["band_s"], prof["band_source"]), (band, key))
+        self.assertEqual(round(band, 2), 106.03)
+
     def test_london_offline(self):
         """The README names what reproduces London from the repo and what does not."""
         text = read("README.md")

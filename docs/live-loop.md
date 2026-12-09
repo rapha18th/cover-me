@@ -53,17 +53,17 @@ The pick is Friday 7 November 2025: 23 engines out at once, 4,484.3 engine-minut
 
 ### Replay
 
-Each event instant is one managed transaction on the writer: begin with the unit changes, run the `IN_QUARTERS` recreation, drop and set `:Ready` on the touched stations, commit with the clock and the `:Event` rows. Events at one instant apply together, availables first. Between events the writer commits the clock once a real second (one evening minute at 60x). A replay commit that meets a write-write conflict is retried.
+Each event instant is one explicit transaction on the writer: begin with the unit changes, run the `IN_QUARTERS` recreation, drop and set `:Ready` on the touched stations, commit with the clock and the `:Event` rows. Events at one instant apply together, availables first. Between events the writer commits the clock once a real second (one evening minute at 60x). A replay commit that meets a write-write conflict is retried.
 
 ### Transit
 
 A move follows Claim B. The unit leaves quarters at once and covers nothing until it arrives. Transit is `a + k x 3 x ticks` of the BACKFILLS leg, with A1's fit (`results/A1_fit.json`: a = 120.54 s, k = 0.8183). It passes at replay speed: 332 s of evening time is 5.5 s at 60x. A unit in transit has status `transit` and no `IN_QUARTERS`, so the move statement cannot match it and it cannot move again. A station with a unit en route to it is no hole.
 
-The `watch` process lands units. Every 250 ms it asks the writer for the earliest `arrive_ms`. When that time has passed it runs one managed transaction: `EN_ROUTE` becomes `IN_QUARTERS`, the unit turns ready, the station gets `:Ready`, and an `arrive` event is logged. Transit runs in real time, so it keeps running while the replay holds at a moment.
+The `watch` process lands units. Every 250 ms it asks the writer for the earliest `arrive_ms`. When that time has passed it runs one explicit transaction: `EN_ROUTE` becomes `IN_QUARTERS`, the unit turns ready, the station gets `:Ready`, and an `arrive` event is logged. Transit runs in real time, so it keeps running while the replay holds at a moment.
 
 ## The board
 
-The board reads only the follower. Once a second a poller runs five statements in one managed read transaction on the follower: `POST /tx` with the state, three `POST /tx/{id}` and `POST /tx/{id}/commit` with the event log. A read-only follower accepts the transaction, and every statement in it reads the same snapshot. The state statement comes first and the event log last, and both return the replay seq. A poll whose two seq values differ is dropped and logged as `poll_torn`; the board keeps its last whole answer. The page itself fetches from the board server on port 8000, which holds no data of its own.
+The board reads only the follower. Once a second a poller runs five statements in one explicit read transaction on the follower: `POST /tx` with the state, three `POST /tx/{id}` and `POST /tx/{id}/commit` with the event log. A read-only follower accepts the transaction, and every statement in it reads the same snapshot. The state statement comes first and the event log last, and both return the replay seq. A poll whose two seq values differ is dropped and logged as `poll_torn`; the board keeps its last whole answer. The page itself fetches from the board server on port 8000, which holds no data of its own.
 
 | On screen | Statement on the follower | Meaning |
 |---|---|---|
@@ -146,13 +146,13 @@ An earlier form of the statement scored each chain's loss with a nested `COUNT` 
 
 ## move
 
-`cover move` ranks on the follower, then commits the top chain in one managed transaction on the writer: `POST /tx` with the move statement (each unit must still be ready in quarters at its donor), `POST /tx/{id}` twice to drop and set `:Ready`, `POST /tx/{id}/commit` with the `:Event` rows. A chain that scores 0 or less is not moved, as in Claim B.
+`cover move` ranks on the follower, then commits the top chain in one explicit transaction on the writer: `POST /tx` with the move statement (each unit must still be ready in quarters at its donor), `POST /tx/{id}` twice to drop and set `:Ready`, `POST /tx/{id}/commit` with the `:Event` rows. A chain that scores 0 or less is not moved, as in Claim B.
 
-Run 3 held at 19:19:07 (`run/watch_moverace.jsonl`, `run/move_run3.out`). Begin and write 52.6 ms, commit 23.6 ms, 87.0 ms in all. The follower showed the move 62.7 ms after commit. E21 and E20 were then on the road and covered nothing, so door one rose from 420,435 to 473,955 beyond (+53,520). E21 reached S3 after 332 s of evening time and E20 reached S21 after 405 s: 5.5 s and 6.8 s at 60x. Every unit was in quarters 6,886.9 ms after commit, and door one read 330,174 (-90,261, the chain's score). The `watch` process landed each unit 40 to 245 ms after its arrival time, in one transaction of 11 to 51 ms.
+Run 3 held at 19:19:07 (`run/watch_moverace.jsonl`, `run/move_run3.out`). Begin and write 52.6 ms, commit 23.6 ms, 87.0 ms in all. The follower showed the move 62.7 ms after commit. E21 and E20 were then on the road and covered nothing, so the live door rose from 420,435 to 473,955 beyond (+53,520). E21 reached S3 after 332 s of evening time and E20 reached S21 after 405 s: 5.5 s and 6.8 s at 60x. Every unit was in quarters 6,886.9 ms after commit, and the live door read 330,174 (-90,261, the chain's score). The `watch` process landed each unit 40 to 245 ms after its arrival time, in one transaction of 11 to 51 ms.
 
 ## race
 
-`cover race` plays two dispatchers. Both rank the same chain on the follower, open a managed transaction on the writer, write the same units, and confirm together. Run 3, after the move (`run/race_run3.out`):
+`cover race` plays two dispatchers. Both rank the same chain on the follower, open an explicit transaction on the writer, write the same units, and confirm together. Run 3, after the move (`run/race_run3.out`). This transcript dates from 8 December 2026, before the printed label changed from "door one" to "live door"; `cover race` now prints "live door" on each `[follower]` line.
 
 ```
 [follower] door one 330174 beyond at 2025-11-07T19:19:07; hole S31; top chain S31 <- S12 <- S24 <- S26  score +33570
@@ -171,16 +171,16 @@ Over HTTP the conflict is status 400 with code `42000` and the message `write-wr
 
 ## cut
 
-`cover cut [--way ID ...]` runs in one managed transaction on the writer and rolls it back:
+`cover cut [--way ID ...]` runs in one explicit transaction on the writer and rolls it back:
 
-1. Door one inside the transaction (before).
+1. The live door inside the transaction (before).
 2. `MATCH (a)-[t:TICK]->(b) WHERE (a:Junction OR a:Waypoint) AND t.way IN $ways CREATE (a)-[:CLOSED {...}]->(b) DELETE t`.
-3. Door one again, with `PROFILE`, on the transaction's overlay.
-4. `DELETE /tx/{id}`, then door one, the way's TICK count and the CLOSED count after rollback.
+3. The live door again, with `PROFILE`, on the transaction's overlay.
+4. `DELETE /tx/{id}`, then the live door, the way's TICK count and the CLOSED count after rollback.
 
 The default way is the Silver Avenue bridge, OSM ways 596914982 and 681479541. `python tools/cut_scan.py` chose it: among the extract's named bridges and tunnels it pushes the most people beyond 48 TICK hops with Stations 13 and 49 out (3,366; Congdon Street bridge 3,320; Ocean Avenue bridge 1,388).
 
-At 19:19:07, after the move and the race in run 1: 4 TICK hops swapped. Door one went from 268,012 to 271,378 beyond: 3,366 people in 2 zones pushed beyond 240 s. The closed walk ran on `[kernel frontier-nfa]` with `declined-exhausted=0`. The transaction took 931.7 ms, most of it the swap's scan of every TICK hop (529.1 ms). After rollback door one read 268,012 again, the way had its 4 TICK hops and no CLOSED edge remained. Run 3 pushed the same 3,366 people in the same 2 zones and rolled back to 276,154 (`run/cut_run3.out`).
+At 19:19:07, after the move and the race in run 1: 4 TICK hops swapped. The live door went from 268,012 to 271,378 beyond: 3,366 people in 2 zones pushed beyond 240 s. The closed walk ran on `[kernel frontier-nfa]` with `declined-exhausted=0`. The transaction took 931.7 ms, most of it the swap's scan of every TICK hop (529.1 ms). After rollback the live door read 268,012 again, the way had its 4 TICK hops and no CLOSED edge remained. Run 3 pushed the same 3,366 people in the same 2 zones and rolled back to 276,154 (`run/cut_run3.out`).
 
 ## door
 

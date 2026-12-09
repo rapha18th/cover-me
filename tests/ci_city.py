@@ -96,6 +96,9 @@ def main(relate, record):
                "label": "Borrowed calibration (DEVIATIONS.md entry 5): San Francisco's A1 fit, a 120.54 s, k 0.8183. "
                         "No Bloomington run data. Edge zones lose Monroe FPD 25 and Ellettsville 71, which sit just "
                         "outside the bbox, so edge counts run pessimistic.",
+               "band": {"band_s": p["door_one"]["band_s"], "source": p["door_one"]["band_source"],
+                        "label": "Claim T's band_s. A city with no incident data carries it as its band per run, "
+                                 "plus or minus band_s seconds (DEVIATIONS.md entry 5)."},
                "relate": version, "pack_sha256": info["pack"]["sha256"] if "pack" in info else None,
                "gate": info["gate"], "build_s": round(build_s, 1),
                "door_one_timing": {"runs": RUNS, "statement_ms_median": round(med_ms, 1), "wall_s_median": round(med_wall, 3),
@@ -110,6 +113,8 @@ def main(relate, record):
     want = json.load(open(RESULT, encoding="utf-8"))
     for k in ("door_one", "free_flow_contour", "stations", "zones", "people", "csv_sha256"):
         assert got[k] == want[k], "%s: got %s, recorded %s" % (k, got[k], want[k])
+    assert want["band"]["band_s"] == p["door_one"]["band_s"], "band_s: profile %s, recorded %s" % (
+        p["door_one"]["band_s"], want["band"]["band_s"])
     print("matches results/bloomington.json")
     print("ok")
 
