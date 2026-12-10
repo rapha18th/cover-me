@@ -17,7 +17,7 @@ The relationships that matter:
 
 What to keep in mind:
 
-- The count is an estimate. The four-minute line is soft. For homes the estimate puts at four minutes, about six in ten past engine trips still arrived in time.
+- The count is an estimate. The four-minute line is soft. Where the estimate is four minutes, about six in ten past engine trips arrived within that time.
 - Watching which engines were busy caught more late arrivals in San Francisco. It also flagged more calls as late that arrived on time. The live map did not pass its test for flagging late calls.
 - San Francisco's travel estimates did not carry to London. Without local engine runs, borrowing San Francisco's numbers lost to straight-line distance. London needed travel estimates worked out from its own engine runs.
 - Moving engines to fill a gap was tested in simulation. These moves did not help.
