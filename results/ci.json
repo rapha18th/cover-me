@@ -86,6 +86,13 @@
   "matrix": "relate 1.5.0 and 1.6.0 x ubuntu, macos, windows; live loop on ubuntu and macos (1.5.0)",
   "logs": "work/g3/ci/ (owner's archive)"
  },
+ "gate3_final_run": {
+  "run_id": 48161907433,
+  "commit": "1a46874",
+  "jobs": 10,
+  "conclusion": "success",
+  "matrix": "test on ubuntu, macos, windows x relate 1.5.0 and 1.6.0; live loop on ubuntu and macos x 1.5.0 and 1.6.0"
+ },
  "gate3_failed_runs": [
   {
    "run_id": 48138727428,

@@ -1,10 +1,10 @@
 """Tests for the live loop (tools/cover.py) and the hero evening rule (tools/hero_evening.py).
 
 Run: python -m unittest tests/test_cover_live.py -v
-Unit tests need no Relate process. The integration test runs the real writer and follower for
+Unit tests need no Relate process. The integration test runs a live writer and follower for
 60 s of replay (16:00 to 17:00 of the hero evening at 60x); it is opt-in: set COVER_LIVE=1.
 """
-import json, os, subprocess, sys, tempfile, threading, unittest
+import json, os, shutil, subprocess, sys, tempfile, threading, unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -437,7 +437,9 @@ class Snapshot(unittest.TestCase):
 
 
 RELATE_BIN = None
-for _c in (os.environ.get("RELATE"), os.path.join(os.path.dirname(REPO), "tools", "bin", "relate.exe"),
+# The binary named by RELATE, then relate on PATH, then the working archive's tools/bin.
+for _c in (os.environ.get("RELATE"), shutil.which("relate"),
+           os.path.join(os.path.dirname(REPO), "tools", "bin", "relate.exe"),
            os.path.join(os.path.dirname(REPO), "tools", "bin", "relate")):
     if _c and os.path.exists(_c):
         RELATE_BIN = _c
@@ -544,7 +546,7 @@ class HeroRule(unittest.TestCase):
         self.assertNotIn("S49", {r["home"] for r in o["roster"]})
 
 
-@unittest.skipUnless(os.environ.get("COVER_LIVE") == "1", "set COVER_LIVE=1 to run the real writer and follower")
+@unittest.skipUnless(os.environ.get("COVER_LIVE") == "1", "set COVER_LIVE=1 to run a live writer and follower")
 class Live(unittest.TestCase):
     def test_sixty_seconds_of_replay(self):
         with tempfile.TemporaryDirectory() as tmp:

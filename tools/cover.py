@@ -1438,7 +1438,7 @@ PROVE_SOURCES = {
     "band low, people beyond": "door['band']['people_beyond_low']",
     "band high, people beyond": "door['band']['people_beyond_high']",
     "frontier edges, Engine 13 out": "int(re.search(r'frontier edges=(\\d+)', door['states']['s13_out']['expand']).group(1))",
-    "statement ms, Engine 13 out": "door['states']['s13_out']['statement_ms']",
+    "door one people within, Engine 13 out": "door['states']['s13_out']['people_within']",
     "walker first timeout, hops": "min(r['H'] for r in profile['rows'] if r['engine'] == 'walk' and r['finished'] == 0)",
     "bare-pack flip, hops": "pack['gate']['no_ballast']['flip_H']",
     "ballast degree": "pack['gate']['selected']['degree']",
@@ -1521,6 +1521,8 @@ PROVE_SOURCES = {
     "follower visible under ms, registered": "float(re.search(r'visible on the follower in under ([0-9]+) ms', prereg).group(1))",
     "door recount about s, registered": "float(re.search(r'door one recounts in about ([0-9.]+) s', prereg).group(1))",
     "door recount up to s, registered": "float(re.search(r'up to ([0-9.]+) s after the writer', prereg).group(1))",
+    "walker timeout s, laptop": "profile['timeout_s']",
+    "CI budget, median wall s": "ci['budget']['median_wall_s_below']",
     "London Overpass extract MB": "lmanifest['merged']['bytes'] / 1e6",
 }
 

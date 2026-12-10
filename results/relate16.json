@@ -339,7 +339,7 @@
   "Both versions run door one and the 82-hop row on [kernel frontier-nfa] with declined-exhausted=0 on the ballast pack.",
   "1.6.0 reports frontier levels equal to the hop bound plus one (51, 83) and representative-proofs=0. 1.5.0 reports 2,193 and 3,652 levels with a representative proof per endpoint.",
   "Without ballast, 1.5.0 does not finish door one or the 82-hop row inside 120 s. 1.6.0 runs both on the frontier kernel without ballast, with the same rows, in about 150 ms and 380 ms of statement time.",
-  "1.6.0 statement time: door one median 136 ms against 239 ms on 1.5.0; the 82-hop row 385 ms against 1,022 ms. Process wall time is dominated by start-up, about 0.8 s on this laptop.",
+  "1.6.0 statement time: door one median 136.4 ms against 239.5 ms on 1.5.0; the 82-hop row 385.1 ms against 1,022.2 ms. Process wall time is dominated by start-up, about 0.8 s on this laptop.",
   "The cascade's variable-length BACKFILLS pattern runs on the walker kernel on both versions (frontier-declined full-enumeration), as before.",
   "The ballast stays in the pack: Cover Me is registered on 1.5.0, where it is required."
  ]

@@ -10,6 +10,8 @@ Cover Me answers the question for any city from open data. It runs on [Relate](h
 
 ## Two commands
 
+Relate is the one prerequisite. Install Relate 1.5.0 or 1.6.0 from [github.com/relatedb/relate/releases](https://github.com/relatedb/relate/releases) and put `relate` on PATH. `python tests/ci_relate.py 1.5.0 relate-linux-amd64 bin` fetches the binary CI uses and checks its sha256 (assets `relate-darwin-arm64` and `relate-windows-amd64.exe` for macOS and Windows). Copy it to a directory on PATH as `relate`.
+
 ```sh
 git clone https://github.com/rapha18th/cover-me && cd cover-me
 relate query -d packs/san-francisco.rl --read-only --timeout 60s --json -c "MATCH (s:Station:Ready)-[:AT|TICK|SERVES]->{0,50}(z:Zone) WHERE s.id <> 'S13' AND s.id <> 'S49' WITH DISTINCT z WITH sum(z.pop) AS within MATCH (t:Zone) WITH within, sum(t.pop) AS total RETURN within AS people_within, total - within AS people_beyond"
@@ -19,7 +21,7 @@ relate query -d packs/san-francisco.rl --read-only --timeout 60s --json -c "MATC
 {"data":[{"people_within":810683,"people_beyond":63282}], ...}
 ```
 
-This is the statement `tests/ci_smoke.py` runs, on Relate 1.5.0, the registered engine. `{0,50}` is 48 TICK hops plus one AT and one SERVES hop. S13 is out on a call. S49 holds no engine.
+This is the statement `tests/ci_smoke.py` runs, on Relate 1.5.0, the registered engine. Relate 1.6.0 returns the same answer (`docs/relate-1.6.md`). `{0,50}` is 48 TICK hops plus one AT and one SERVES hop. S13 is out on a call. S49 holds no engine.
 
 ## What it does
 
@@ -35,7 +37,7 @@ This is the statement `tests/ci_smoke.py` runs, on Relate 1.5.0, the registered 
 
 **Single-file store.** Relate opens a path ending in `.rl` as a single-file bundle. The committed store is `packs/san-francisco.rl`, the only pack in `packs/`. CI builds Bloomington's bundle from its profile on every job. One city is one file: clone the repo and query it. `cover door` and the door-one command above open it `--read-only`. `watch` copies it with `relate clone` into a directory store, `run/sf`, which the writer and the follower serve.
 
-**Frontier kernel.** Door one is one quantified path. Relate runs it on `[kernel frontier-nfa]`, which visits each (node, state) pair once. With Engine 13 out it crosses 181,716 frontier edges. Its median statement time is 239.5 ms, local laptop time (`results/relate16.json`). The walker lists every trail. From 40 hops up it timed out at 60 s on every run (`results/profile.json`).
+**Frontier kernel.** Door one is one quantified path. Relate runs it on `[kernel frontier-nfa]`, which visits each (node, state) pair once. With Engine 13 out it crosses 181,716 frontier edges. Its median statement time is 239.5 ms, local laptop time (`results/relate16.json`). The walker lists every trail. From 40 hops up it timed out at 60 s on every laptop run (`results/profile.json`).
 
 **Cost gate and ballast.** The `auto` engine runs the kernel it prices cheaper. In 1.5.0 a later hop costs the landing node's degree minus one (`frontier_cost.rs:255-256`), so road waypoints price at zero and on the bare pack the gate flips at 90 hops. A `:Ballast` hub with 1,024 TICK edges to unreachable sinks moves the flip to 4. Relate 1.6.0 ships the fix ([`#1308`](https://github.com/relatedb/relate/pull/1308)). There every pack answer is identical and door one needs no ballast (`docs/relate-1.6.md`). CI runs both versions.
 
@@ -128,22 +130,23 @@ Code: Apache 2.0.
 
 `tools/pull_sf_engines.py` pulls the SF runs, recorded in `data/sf/engines_manifest.json`. London data contains public sector information licensed under the Open Government Licence v2.0 and v3.0. Every process sets `DO_NOT_TRACK=1`.
 
-London offline: `data/london/` holds the LFB first-pump Parquet, its audit, the pack summary, the Overpass manifest and the Claim T run table. Claim T reruns from `data/london/london_runs.parquet`. Rebuilding the London pack needs the 181 MB Overpass extract from the Kaggle fetch `thetraveller/london-osm-fetch`, kept outside the repo and pinned by sha256 in `cities/london.yaml`.
+London offline: `data/london/` holds the LFB first-pump Parquet, its audit, the pack summary, the Overpass manifest and the Claim T run table. Claim T reruns from `data/london/london_runs.parquet`. Rebuilding the London pack needs the 181 MB Overpass extract. It is kept outside the repo, pinned by sha256 in `cities/london.yaml` and available on request. The Kaggle kernel `thetraveller/london-osm-fetch` fetched it with the code in `tools/london/fetch/`.
 
 ## Reproduce
 
 ```sh
 git clone https://github.com/rapha18th/cover-me && cd cover-me
+python -m pip install -r requirements.txt
 python tools/cover.py prove
 python -m unittest discover -s tests -v
 python tests/ci_smoke.py path/to/relate
 ```
 
-`cover prove` needs Python 3.12 with numpy, pandas and pyarrow. `docs/results.md` holds the full tables.
+`cover prove` and the test suite need Python 3.12 and the pins in `requirements.txt`, the versions CI installs: numpy, pandas and pyarrow. Several figures are exact refits, so other versions can differ in the last digits. scipy is optional: only the opt-in `COVER_B_XCHECK=1` cross-check imports it. `tests/ci_smoke.py` takes the Relate binary as its argument. The `Statements` tests in `tests/test_cover_live.py` use the binary named by `RELATE`, or `relate` on PATH, and skip without one. `docs/results.md` holds the full tables.
 
 ## Pre-registration
 
-`PREREGISTERED.md` fixed every rule before any fit, in commit `77f2e99`. It is pinned by hash. `DEVIATIONS.md` logs every later change, dated, with its reason. In both files, paths under `work/` and `research/` name the working archive, which is not in this repo. Neon names the audit that reviewed each gate.
+`PREREGISTERED.md` fixed every rule before any fit, in commit `77f2e99`. It is pinned by hash. `DEVIATIONS.md` logs every later change, dated, with its reason. In those files and in doc and result provenance, paths under `work/` and `research/` name the working archive, which is not in this repo. `tools/g0_loader_v4.py` is pinned by hash and keeps its archive paths; `tools/osm_to_graph.py` imports it and passes every input from the city profile. Neon is the independent audit pass that reviewed each gate. Its audit files are in the working archive.
 
 Each one-shot run's code was committed first. The run writes a started marker before it loads any held-out row, and refuses if a marker or result exists.
 

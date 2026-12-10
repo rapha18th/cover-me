@@ -42,7 +42,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install Python packages
-        run: python -m pip install numpy==2.4.6 pandas==3.0.5 pyarrow==23.0.1 scipy==1.18.0
+        run: python -m pip install -r requirements.txt scipy==1.18.0
       - name: Fetch Relate ${{ matrix.relate }} and check its hash against assets.json and the pin
         shell: bash
         run: |
@@ -79,7 +79,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install Python packages
-        run: python -m pip install numpy==2.4.6 pandas==3.0.5 pyarrow==23.0.1 scipy==1.18.0
+        run: python -m pip install -r requirements.txt scipy==1.18.0
       - name: Fetch Relate ${{ matrix.relate }} and check its hash against assets.json and the pin
         shell: bash
         run: |

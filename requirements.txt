@@ -1,0 +1,6 @@
+# Python 3.12. The pins CI installs (.github/workflows/ci.yml).
+numpy==2.4.6
+pandas==3.0.5
+pyarrow==23.0.1
+# Optional: scipy==1.18.0 for the opt-in COVER_B_XCHECK=1 cross-check in tests/test_prove_b.py.
+# Optional: requests for the data pulls (tools/pull_sf_engines.py, tools/pull_lfb_year.py).

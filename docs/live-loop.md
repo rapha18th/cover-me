@@ -53,13 +53,13 @@ The pick is Friday 7 November 2025: 23 engines out at once, 4,484.3 engine-minut
 
 ### Replay
 
-Each event instant is one explicit transaction on the writer: begin with the unit changes, run the `IN_QUARTERS` recreation, drop and set `:Ready` on the touched stations, commit with the clock and the `:Event` rows. Events at one instant apply together, availables first. Between events the writer commits the clock once a real second (one evening minute at 60x). A replay commit that meets a write-write conflict is retried.
+Each event instant is one explicit transaction on the writer: begin with the unit changes, run the `IN_QUARTERS` recreation, drop and set `:Ready` on the touched stations, commit with the clock and the `:Event` rows. Events at one instant apply together, availables first. Between events the writer commits the clock once a wall-clock second (one evening minute at 60x). A replay commit that meets a write-write conflict is retried.
 
 ### Transit
 
 A move follows Claim B. The unit leaves quarters at once and covers nothing until it arrives. Transit is `a + k x 3 x ticks` of the BACKFILLS leg, with A1's fit (`results/A1_fit.json`: a = 120.54 s, k = 0.8183). It passes at replay speed: 332 s of evening time is 5.5 s at 60x. A unit in transit has status `transit` and no `IN_QUARTERS`, so the move statement cannot match it and it cannot move again. A station with a unit en route to it is no hole.
 
-The `watch` process lands units. Every 250 ms it asks the writer for the earliest `arrive_ms`. When that time has passed it runs one explicit transaction: `EN_ROUTE` becomes `IN_QUARTERS`, the unit turns ready, the station gets `:Ready`, and an `arrive` event is logged. Transit runs in real time, so it keeps running while the replay holds at a moment.
+The `watch` process lands units. Every 250 ms it asks the writer for the earliest `arrive_ms`. When that time has passed it runs one explicit transaction: `EN_ROUTE` becomes `IN_QUARTERS`, the unit turns ready, the station gets `:Ready`, and an `arrive` event is logged. Transit runs on the wall clock, so it keeps running while the replay holds at a moment.
 
 ## The board
 
@@ -94,8 +94,8 @@ Run 1 replayed 16:00 to 24:00 in 480.0 s (`run/watch_log.jsonl`).
 | Door-one walk on the follower | p50 268.0 ms, p95 327.4 ms, max 688.5 ms |
 | Pale cross-check | 44 walks, all equal to the REACHES lookup, p50 1,036.2 ms |
 | Polls | 442 |
-| Door one, worst | 420,435 beyond at 19:19:07, 23 engines out, 346 zones |
-| Door one, best | 72,637 beyond at 23:14:00, 2 engines out |
+| Live door, worst | 420,435 beyond at 19:19:07, 23 engines out, 346 zones |
+| Live door, best | 72,637 beyond at 23:14:00, 2 engines out |
 | Write-write conflicts in the replay | 0 |
 
 The one slow commit is seq 473, the 20:46 clock commit. The writer took 17,498.9 ms to answer it. The follower showed it 9,720.6 ms after that. The board missed polls for 27 s.
@@ -119,7 +119,7 @@ The stall did not recur. The default run checkpointed twice and no commit near e
 
 `watch` turns the timed checkpoint off anyway: `--checkpoint-interval-secs 0` is the default, and it sets `RELATE_CHECKPOINT_INTERVAL_SECS=0` for the writer only. This removes the one trigger that coincided with the stall. Relate still checkpoints at 64 MiB or 10,000 commits in a WAL segment. An evening makes 759 commits and a few MB of WAL, so neither threshold fires. `run/sf` is scratch and recloned on every `watch`, so the lost durability window costs nothing. `--checkpoint-interval-secs -1` keeps Relate's 300 s. A `StoreWatch` thread logs each change to `run/sf/manifest.json` as a `checkpoint` row, and the summary prints the count.
 
-The board polls in the new runs: p50 301 to 334 ms, max 604 to 917 ms, all five statements in one read transaction. The door walk inside the transaction ran p50 229 to 256 ms. 48 pale checks per run, all equal. Door one's worst moment is unchanged: 420,435 beyond at 19:19:07, 23 engines out.
+The board polls in the new runs: p50 301 to 334 ms, max 604 to 917 ms, all five statements in one read transaction. The door walk inside the transaction ran p50 229 to 256 ms. 48 pale checks per run, all equal. The live door's worst moment is unchanged: 420,435 beyond at 19:19:07, 23 engines out.
 
 ## cascade
 
@@ -188,13 +188,13 @@ At 19:19:07, after the move and the race in run 1: 4 TICK hops swapped. The live
 
 ## Tests
 
-`python -m unittest tests/test_cover_live.py -v` runs 23 tests, 1 skipped without `COVER_LIVE=1`. They cover event replay, readiness and transit on the pure board, chain scoring and ranking on a five-station graph, and the race against a fake Query API server that enforces optimistic commits. A second fake follower moves its seq between requests: the board poll reads one seq inside its transaction and drops a torn read. The `Statements` tests run the live statements through the real binary on a `:memory:` store: the donor picks E2 over E10, a hole's size counts zones only S49 reaches, a station with a unit en route is no hole, amber counts engines, and a moved unit travels, cannot move again and lands on time.
+`python -m unittest tests/test_cover_live.py -v` runs 24 tests. Without `COVER_LIVE=1` the integration test skips. Without a Relate binary the five `Statements` tests skip too; they use the binary named by `RELATE`, or `relate` on PATH. They cover event replay, readiness and transit on the pure board, chain scoring and ranking on a five-station graph, and the race against a fake Query API server that enforces optimistic commits. A second fake follower moves its seq between requests: the board poll reads one seq inside its transaction and drops a torn read. The `Statements` tests run the live statements through the relate binary on a `:memory:` store: the donor picks E2 over E10, a hole's size counts zones only S49 reaches, a station with a unit en route is no hole, amber counts engines, and a moved unit travels, cannot move again and lands on time.
 
-`COVER_LIVE=1` adds the integration test: the real writer and follower for 60 s of replay (16:00 to 17:00), follower lag, poll cadence, no torn poll and equal seq tags on every poll, no checkpoint, the walk and REACHES agreement, the chain twin, the hole twin and the board's endpoints. It passed in 81.0 s.
+`COVER_LIVE=1` adds the integration test: a live writer and follower for 60 s of replay (16:00 to 17:00), follower lag, poll cadence, no torn poll and equal seq tags on every poll, no checkpoint, the walk and REACHES agreement, the chain twin, the hole twin and the board's endpoints. It passed in 81.0 s.
 
 ## Limits
 
 - The feed records no move-ups. Every move on the board is simulated and labelled so.
-- Transit runs in real time at replay speed. While `watch` holds at a moment the clock stops, and moving units still arrive. A unit lands up to 250 ms after its arrival time, about 15 s of evening time at 60x.
+- Transit runs on the wall clock at replay speed. While `watch` holds at a moment the clock stops, and moving units still arrive. A unit lands up to 250 ms after its arrival time, about 15 s of evening time at 60x.
 - The timed checkpoint is off in `watch`. The one stall seen (run 1, 17.5 s on the writer, 9.7 s more on the follower) did not recur in three full evenings.
 - REACHES and BACKFILLS are rebuilt on every `watch` (about 11 s). A cut changes TICK hops only inside its rolled-back transaction, so REACHES never goes stale.

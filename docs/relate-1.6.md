@@ -22,7 +22,7 @@ Door one and the 82-hop row run on `[kernel frontier-nfa]` with `declined-exhaus
 ## What changed
 
 - 1.6.0 reports frontier levels equal to the hop bound plus one (51 and 83). 1.5.0 reports 2,193 and 3,652.
-- Statement time on this laptop, median of 5: door one 136 ms against 239 ms; the 82-hop row 385 ms against 1,022 ms. Process start-up dominates wall time on both.
+- Statement time on this laptop, median of 5: door one 136.4 ms against 239.5 ms; the 82-hop row 385.1 ms against 1,022.2 ms. Process start-up dominates wall time on both.
 - Ballast. On 1.5.0 the unballasted store does not finish door one inside 120 s. On 1.6.0 it runs door one and the 82-hop row on the frontier kernel, with the same rows, in about 150 ms and 380 ms. This matches the 1.6.0 cost-gate fix (#1308).
 
 ## What stays

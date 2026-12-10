@@ -2,8 +2,9 @@
 
 Each figure is bound by an anchor phrase to one exact source expression. The expression is a JSON
 path into a committed file (results/*.json, packs/san-francisco.pack.json, data/london/lfb_audit.json)
-or a short computation over such paths. No figure is read from prose: CI timings sit in results/ci.json
+or a short computation over such paths. No empirical result is read from prose: CI timings sit in results/ci.json
 (from the job logs) and the laptop walker table in results/profile.json (from docs/PROFILE.md).
+Four frozen figures are read from PREREGISTERED.md.
 
 A token matches its source when the value, rounded to the token's own decimals, equals the token.
 A token ending in % is compared with 100 x value. A token is claimed on a line that holds its anchor.
@@ -82,7 +83,7 @@ README_SOURCES = {
     "band low, people beyond": "door['band']['people_beyond_low']",
     "band high, people beyond": "door['band']['people_beyond_high']",
     "frontier edges, Engine 13 out": "int(re.search(r'frontier edges=(\\d+)', door['states']['s13_out']['expand']).group(1))",
-    "statement ms, Engine 13 out": "door['states']['s13_out']['statement_ms']",
+    "door one people within, Engine 13 out": "door['states']['s13_out']['people_within']",
     "walker first timeout, hops": "min(r['H'] for r in profile['rows'] if r['engine'] == 'walk' and r['finished'] == 0)",
     "bare-pack flip, hops": "pack['gate']['no_ballast']['flip_H']",
     "ballast degree": "pack['gate']['selected']['degree']",
@@ -165,6 +166,8 @@ README_SOURCES = {
     "follower visible under ms, registered": "float(re.search(r'visible on the follower in under ([0-9]+) ms', prereg).group(1))",
     "door recount about s, registered": "float(re.search(r'door one recounts in about ([0-9.]+) s', prereg).group(1))",
     "door recount up to s, registered": "float(re.search(r'up to ([0-9.]+) s after the writer', prereg).group(1))",
+    "walker timeout s, laptop": "profile['timeout_s']",
+    "CI budget, median wall s": "ci['budget']['median_wall_s_below']",
     "London Overpass extract MB": "lmanifest['merged']['bytes'] / 1e6",
 }
 R = README_SOURCES
@@ -188,6 +191,8 @@ PROSE = [
     ("README.md", "frontier edges", "181,716", R["frontier edges, Engine 13 out"]),
     ("README.md", "Its median statement time", "239.5", R["door one statement ms, laptop median"]),
     ("README.md", "From 40 hops up", "40", R["walker first timeout, hops"]),
+    ("README.md", "From 40 hops up", "60", R["walker timeout s, laptop"]),
+    ("README.md", "CI applies the 2 s budget", "2", R["CI budget, median wall s"]),
     ("README.md", "the gate flips at", "90", R["bare-pack flip, hops"]),
     ("README.md", "TICK edges to", "1,024", R["ballast degree"]),
     ("README.md", "moves the flip to", "4", R["ballast flip, hops"]),
@@ -331,11 +336,11 @@ ROWS = [
 
 # Defined constants per doc: token -> reason.
 COMMON = {"240": "the 4-minute line in seconds", "3": "tick_s, seconds per TICK hop", "4": "4 minutes",
-          "2": "AT and SERVES hops; the 2 s CI budget", "10": "denominator of '6 in 10'", "0": "CI bound tested against 0",
+          "2": "AT and SERVES hops", "10": "denominator of '6 in 10'", "0": "CI bound tested against 0",
           "20": "gate margin, flip_H <= H_door - 20", "24": "below this H_door a live PROFILE replaces the margin",
           "1710": "NFPA 1710", "2020": "NFPA 1710 edition year; 2020 census"}
 CONSTANTS = {
-    "README.md": dict(COMMON, **{"60": "relate --timeout 60s", "122": "BACKFILLS bound, H2 of PREREGISTERED.md",
+    "README.md": dict(COMMON, **{"122": "BACKFILLS bound, H2 of PREREGISTERED.md",
                                  "300": "Relate's default timed checkpoint, seconds"}),
     "docs/door-one.md": dict(COMMON),
     "docs/results.md": dict(COMMON, **{"95": "95% interval", "95%": "95% interval", "1": "fit and held labels"}),
