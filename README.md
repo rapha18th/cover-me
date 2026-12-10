@@ -142,7 +142,7 @@ python -m unittest discover -s tests -v
 python tests/ci_smoke.py path/to/relate
 ```
 
-`cover prove` and the test suite need Python 3.12 and the pins in `requirements.txt`, the versions CI installs: numpy, pandas and pyarrow. Several figures are exact refits, so other versions can differ in the last digits. scipy is optional: only the opt-in `COVER_B_XCHECK=1` cross-check imports it. `tests/ci_smoke.py` takes the Relate binary as its argument. The `Statements` tests in `tests/test_cover_live.py` use the binary named by `RELATE`, or `relate` on PATH, and skip without one. The live-loop integration test skips unless `COVER_LIVE=1`. `docs/results.md` holds the full tables.
+`cover prove` and the test suite need Python 3.12 and the pins in `requirements.txt`, the versions CI installs: numpy, pandas and pyarrow. Several figures are exact refits, so other versions can differ in the last digits. scipy is optional: only the opt-in `COVER_B_XCHECK=1` cross-check imports it. `tests/ci_smoke.py` takes the Relate binary as its argument. The `Statements` tests in `tests/test_cover_live.py` use the binary named by `RELATE`, or `relate` on PATH, and skip without one. The live-loop integration test skips unless `COVER_LIVE=1`. CI runs `python tests/ci_pack_csv.py` before the tests. It builds the San Francisco pack CSVs from the profile, without Relate. Without them `test_sf_pack_gate_at_50` skips. `docs/results.md` holds the full tables.
 
 ## Pre-registration
 

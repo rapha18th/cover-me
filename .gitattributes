@@ -7,3 +7,4 @@ PREREGISTERED.md -text
 tools/g0_loader_v4.py -text
 tools/gate_check.py -text
 tools/gate_check_pack.py -text
+extensions/osm-to-graph/windows/osm_to_graph_ext.cmd -text

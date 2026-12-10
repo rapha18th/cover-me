@@ -24,7 +24,7 @@ relate extension install osm-to-graph --from https://raw.githubusercontent.com/r
 relate extension install osm-to-graph --from https://raw.githubusercontent.com/rapha18th/cover-me/main/extensions/osm-to-graph/windows/extension.json
 ```
 
-The first line is for macOS and Linux, the second for Windows. Both URLs work only once the repository is public. That is the owner's decision. Until then, install from the directory.
+The first line is for macOS and Linux, the second for Windows.
 
 `relate extension check <dir>` runs the mount stages without a store. `relate extension remove osm-to-graph` takes it off.
 
@@ -87,8 +87,8 @@ To repeat it:
 ```
 relate extension install osm-to-graph --from extensions/osm-to-graph/windows
 relate run osm-to-graph -d run/ext/sf_ext.rl --profile cities/sf.yaml --emit-csv run/ext/sf_csv
-python extensions/osm-to-graph/verify_store.py --store run/ext/sf_ext.rl --pack packs/san-francisco.rl --csv run/ext/sf_csv
+python extensions/osm-to-graph/verify_store.py --store run/ext/sf_ext.rl --pack packs/san-francisco.rl --csv run/ext/sf_csv --relate relate
 relate extension remove osm-to-graph
 ```
 
-On macOS and Linux, install from `extensions/osm-to-graph` and pass `--relate` to `verify_store.py`. `relate extension install --from DIR` refuses an executable that a group or other users can write. On a WSL mount of a Windows drive every file reads as mode 777, so copy the manifest and `osm_to_graph_ext.py` to a home directory and `chmod 755` the executable first.
+`--relate` names the Relate binary; `relate` works when it is on PATH. On macOS and Linux, install from `extensions/osm-to-graph`. `relate extension install --from DIR` refuses an executable that a group or other users can write. On a WSL mount of a Windows drive every file reads as mode 777, so copy the manifest and `osm_to_graph_ext.py` to a home directory and `chmod 755` the executable first.
