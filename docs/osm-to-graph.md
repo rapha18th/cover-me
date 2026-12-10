@@ -95,4 +95,4 @@ The pack carries a promoted graph type, `cover_me_pack_v0`. It declares `Junctio
 
 ## Point index
 
-`loc` is a WGS-84 point on every `Junction`, `Station` and `Zone`. The POINT index on `Junction(loc)` serves `point.distance(j.loc, p) < r` and `point.withinBBox(j.loc, lo, hi)`. This is how an incident finds nearby junctions. The pack's snap of record is still `snap_points()`.
+`loc` is a WGS-84 point on every `Junction`, `Station` and `Zone`. The POINT index on `Junction(loc)` can serve `point.distance(j.loc, p) < r` and `point.withinBBox(j.loc, lo, hi)`. No command or board query in this repo uses it yet. The pack's snap of record is `snap_points()`.
