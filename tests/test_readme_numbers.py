@@ -754,7 +754,8 @@ class Numbers(unittest.TestCase):
             parts = line.split("\t")
             if len(parts) == 3:
                 printed[parts[2].strip()] = parts[1].strip()
-        missing = sorted(({s for d, a, t, s in PROSE if d == "README.md"} | {s for d, a, ss in ROWS if d == "README.md" for s in ss})
+        missing = sorted(({s for d, a, t, s in PROSE if d == "README.md"} | {s for d, a, ss in ROWS if d == "README.md" for s in ss}
+                         | set(R.values()))
                          - set(printed))
         self.assertEqual(missing, [], "README sources cover prove does not print")
         for src, val in printed.items():

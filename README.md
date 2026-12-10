@@ -10,7 +10,7 @@ Cover Me answers the question for any city from open data. It runs on [Relate](h
 
 ## Two commands
 
-Relate is the one prerequisite. Install Relate 1.5.0 or 1.6.0 from [github.com/relatedb/relate/releases](https://github.com/relatedb/relate/releases) and put `relate` on PATH. `python tests/ci_relate.py 1.5.0 relate-linux-amd64 bin` fetches the binary CI uses and checks its sha256 (assets `relate-darwin-arm64` and `relate-windows-amd64.exe` for macOS and Windows). Copy it to a directory on PATH as `relate`.
+Relate is the one prerequisite, needed from the second command on. Install Relate 1.5.0 or 1.6.0 from [github.com/relatedb/relate/releases](https://github.com/relatedb/relate/releases) and put it on PATH as `relate` (`relate.exe` on Windows). Or, once cloned, run `python tests/ci_relate.py 1.5.0 relate-linux-amd64 bin` from the clone. That helper downloads the binary CI uses and checks its sha256 (assets `relate-darwin-arm64` and `relate-windows-amd64.exe` for macOS and Windows). Copy it to a directory on PATH as `relate` (`relate.exe` on Windows), for example `cp bin/relate-linux-amd64 ~/.local/bin/relate`.
 
 ```sh
 git clone https://github.com/rapha18th/cover-me && cd cover-me
@@ -130,7 +130,7 @@ Code: Apache 2.0.
 
 `tools/pull_sf_engines.py` pulls the SF runs, recorded in `data/sf/engines_manifest.json`. London data contains public sector information licensed under the Open Government Licence v2.0 and v3.0. Every process sets `DO_NOT_TRACK=1`.
 
-London offline: `data/london/` holds the LFB first-pump Parquet, its audit, the pack summary, the Overpass manifest and the Claim T run table. Claim T reruns from `data/london/london_runs.parquet`. Rebuilding the London pack needs the 181 MB Overpass extract. It is kept outside the repo, pinned by sha256 in `cities/london.yaml` and available on request. The Kaggle kernel `thetraveller/london-osm-fetch` fetched it with the code in `tools/london/fetch/`.
+London offline: `data/london/` holds the LFB first-pump Parquet, its audit, the pack summary, the Overpass manifest and the Claim T run table. Claim T reruns from `data/london/london_runs.parquet`. Rebuilding the London pack needs the 181 MB Overpass extract. It is kept outside the repo, pinned by sha256 in `cities/london.yaml` and available on request. The Kaggle kernel `thetraveller/london-osm-fetch` fetched it. That kernel is private. Its full code is in `tools/london/fetch/`. A rerun fetches current OpenStreetMap data, so its hash will differ from the pin.
 
 ## Reproduce
 
@@ -146,7 +146,7 @@ python tests/ci_smoke.py path/to/relate
 
 ## Pre-registration
 
-`PREREGISTERED.md` fixed every rule before any fit, in commit `77f2e99`. It is pinned by hash. `DEVIATIONS.md` logs every later change, dated, with its reason. In those files and in doc and result provenance, paths under `work/` and `research/` name the working archive, which is not in this repo. `tools/g0_loader_v4.py` is pinned by hash and keeps its archive paths; `tools/osm_to_graph.py` imports it and passes every input from the city profile. Neon is the independent audit pass that reviewed each gate. Its audit files are in the working archive.
+`PREREGISTERED.md` fixed every rule before any fit, in commit `77f2e99`. It is pinned by hash. `DEVIATIONS.md` logs every later change, dated, with its reason. In those files, city profiles, docs, results and tool comments, paths under `work/` and `research/` name the working archive, which is not in this repo. `tools/g0_loader_v4.py` is pinned by hash and keeps its archive paths; `tools/osm_to_graph.py` imports it and passes every input from the city profile. Neon is the independent audit pass that reviewed each gate. Its audit files are in the working archive.
 
 Each one-shot run's code was committed first. The run writes a started marker before it loads any held-out row, and refuses if a marker or result exists.
 

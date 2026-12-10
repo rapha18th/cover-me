@@ -28,7 +28,7 @@ Exit codes: 0 built, 3 refused (a hash mismatch, an unsupported rule, a failed g
 2. Fetches the Overpass extract only when the cached file is missing. It verifies the extract, stations and population files against the profile's sha256 values.
 3. Imports `tools/g0_loader_v4.py` after checking its sha256, sets the loader's bbox, classes, speed table and snap exclusions from the profile, and calls its `build_network()` and `snap_points()`. The loader file is never edited.
 4. Writes the import CSVs row for row as the v4 loader does, plus the ballast CSVs.
-5. Runs the pinned cost gate, `tools/gate_check_pack.py` with `tools/gate_model.py`, on the CSVs. Both are hash-checked and run from a copy in the work directory, so their `raw/` output stays out of the repo. If `flip_H > H_door - 20`, it writes `pack.json` with the refusal and stops. No pack is written.
+5. Runs the cost gate, `tools/gate_check.py` with `tools/gate_model.py`, at the profile's `door_one.H` on the CSVs. Both are hash-checked and run from a copy in the work directory, so their output stays out of the repo. If `flip_H > H_door - 20` (or if a live `PROFILE` fails when `H_door < 24`), it writes `pack.json` with the refusal and stops. No pack is written. The pinned `tools/gate_check_pack.py` (H_DOOR 82) stays in the repo and the build no longer calls it.
 6. Runs `relate import` with labels `Junction`, `Waypoint`, `Station:Ready`, `Zone`, `Ballast`, `BallastSink` and types `TICK`, `AT`, `HOUSES`, `SERVES`.
 7. Sets `loc = point({latitude: lat, longitude: lon})` on every `Junction`, `Station` and `Zone`, and creates the POINT index `junction_loc` on `Junction(loc)`.
 8. Declares the graph type `cover_me_pack_v0` and promotes it to the current graph type.
@@ -56,7 +56,9 @@ Profiles live in `cities/`. The format is a small YAML subset: two-space nested 
 | `stations.file`, `stations.sha256`, `stations.id_prefix` | Station CSV with `station, name, lat, lon`. Ids become `S<station>`. |
 | `population.kind` | `census_cenpop_bg`: US Census block-group centers of population. |
 | `population.file`, `sha256`, `statefp`, `countyfp` | The census file and the county filter. |
-| `door_one.H`, `door_one.excluded_station` | Door-one hop bound and the station held out. The gate check is fixed at H = 82. |
+| `door_one.H`, `door_one.excluded_station` | Door-one hop bound and the station held out. The gate check runs at this `H`. |
+| `door_one.calibration` | `borrowed` when the city has no engine runs and takes San Francisco's a and k (`DEVIATIONS.md`, entry 5). |
+| `door_one.band_s`, `door_one.band_source` | With a borrowed calibration, the band per run in seconds (Claim T's `band_s`) and the result field it is read from. The build does not read these three keys; `tests/ci_city.py` copies the band into `results/bloomington.json`. |
 | `fan.H2` | Hop bound for REACHES and BACKFILLS. |
 | `ballast.on`, `ballast.sinks` | Whether to add the ballast, and its out-degree. |
 | `output.pack` | Default pack path. |
@@ -78,7 +80,7 @@ Stations, zones and incidents snap to the nearest junction that lies in the larg
 
 ## Ballast and why
 
-Relate 1.5.0 chooses between its walker and its frontier kernel with a cost gate. The gate reads the store's out-degree distribution. A street grid has low, even degree, so the gate predicts the walker is cheaper until about H = 90. Door one runs at H = 82, where the walker times out.
+Relate 1.5.0 chooses between its walker and its frontier kernel with a cost gate. The gate reads the store's out-degree distribution. A street grid has low, even degree, so the gate predicts the walker is cheaper until about H = 90. Door one runs at H = 50 (and the pale line at H = 82), where the walker times out.
 
 The ballast changes only the statistics. One `:Ballast` hub has 1,024 TICK edges to 1,024 `:BallastSink` nodes. That raises the degree spread the gate sees, and the frontier engages from H = 4. The rule is `flip_H <= H_door - 20`. On San Francisco: 90 without ballast, 4 with it.
 

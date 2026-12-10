@@ -480,7 +480,7 @@ GRAPH = [
 
 @unittest.skipUnless(RELATE_BIN, "no relate binary")
 class Statements(unittest.TestCase):
-    """The live statements on a tiny :memory: graph through the real engine."""
+    """The live statements on a tiny :memory: graph through the relate engine."""
 
     def test_movers_lowest_unit_by_number(self):
         r = cypher(GRAPH, C.Q_MOVERS, {"stations": ["S2"]})
