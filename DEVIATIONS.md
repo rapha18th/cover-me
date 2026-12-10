@@ -126,3 +126,7 @@ Changes made after `PREREGISTERED.md` was committed, newest last. Each entry is 
 - **Change.** `tests/test_door.py` checks the in-memory A1 refit against `results/A1_fit.json` to 1e-12 relative error. It had checked bit for bit.
 - **Reason.** CI run 48141932421 (commit 5100b68) refit a as 0x1.e2296f8dc1cd7p+6 on GitHub's Linux runners and 0x1.e2296f8dc1cfap+6 on its macOS runners, against the stored 0x1.e2296f8dc1cf7p+6. Both differ near 1e-15 relative. Their linear algebra libraries differ in the last bits. The bit-for-bit match holds on the Windows machine that registered the fit. No A1 figure changes, and the held-out result was computed once, on that machine.
 
+## 19. Correction to entry 16.1 (10 December 2026)
+
+- Entry 16.1 says `tools/osm_to_graph.py` gates at the profile's H_door (50 for San Francisco and Bloomington). For San Francisco that is wrong: `cities/sf.yaml` holds door_one.H 82 and `packs/san-francisco.pack.json` records the gate at H_door 82. Bloomington's profile holds 50.
+- No gate outcome or figure changes. On San Francisco the ballast moves flip_H from 90 to 4, which passes flip_H <= 30 at H_door 50 and flip_H <= 62 at H_door 82.

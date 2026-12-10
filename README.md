@@ -130,7 +130,7 @@ Code: Apache 2.0.
 
 `tools/pull_sf_engines.py` pulls the SF runs, recorded in `data/sf/engines_manifest.json`. London data contains public sector information licensed under the Open Government Licence v2.0 and v3.0. Every process sets `DO_NOT_TRACK=1`.
 
-London offline: `data/london/` holds the LFB first-pump Parquet, its audit, the pack summary, the Overpass manifest and the Claim T run table. Claim T reruns from `data/london/london_runs.parquet`. Rebuilding the London pack needs the 181 MB Overpass extract. It is kept outside the repo, pinned by sha256 in `cities/london.yaml` and available on request. The Kaggle kernel `thetraveller/london-osm-fetch` fetched it. That kernel is private. Its full code is in `tools/london/fetch/`. A rerun fetches current OpenStreetMap data, so its hash will differ from the pin.
+London offline: `data/london/` holds the LFB first-pump Parquet, its audit, the pack summary, the Overpass manifest and the Claim T run table. Claim T reruns from `data/london/london_runs.parquet`. Rebuilding the London pack needs the 181 MB Overpass extract. It is kept outside the repo and pinned by sha256 in `cities/london.yaml`. The Kaggle kernel `thetraveller/london-osm-fetch` fetched it. That kernel is private. Its full code is in `tools/london/fetch/`. A rerun fetches current OpenStreetMap data, so its hash will differ from the pin. Every Kaggle kernel named in this repo is private, and its code is here: the London pack in `tools/london/`, the LFB audit in `tools/pull_lfb_year.py`, the London gate in `tools/gate_check.py` with `tools/gate_model.py`, and the Bloomington fetch as the query in `cities/bloomington.yaml`.
 
 ## Reproduce
 
@@ -142,7 +142,7 @@ python -m unittest discover -s tests -v
 python tests/ci_smoke.py path/to/relate
 ```
 
-`cover prove` and the test suite need Python 3.12 and the pins in `requirements.txt`, the versions CI installs: numpy, pandas and pyarrow. Several figures are exact refits, so other versions can differ in the last digits. scipy is optional: only the opt-in `COVER_B_XCHECK=1` cross-check imports it. `tests/ci_smoke.py` takes the Relate binary as its argument. The `Statements` tests in `tests/test_cover_live.py` use the binary named by `RELATE`, or `relate` on PATH, and skip without one. `docs/results.md` holds the full tables.
+`cover prove` and the test suite need Python 3.12 and the pins in `requirements.txt`, the versions CI installs: numpy, pandas and pyarrow. Several figures are exact refits, so other versions can differ in the last digits. scipy is optional: only the opt-in `COVER_B_XCHECK=1` cross-check imports it. `tests/ci_smoke.py` takes the Relate binary as its argument. The `Statements` tests in `tests/test_cover_live.py` use the binary named by `RELATE`, or `relate` on PATH, and skip without one. The live-loop integration test skips unless `COVER_LIVE=1`. `docs/results.md` holds the full tables.
 
 ## Pre-registration
 
