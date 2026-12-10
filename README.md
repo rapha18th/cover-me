@@ -1,41 +1,37 @@
 # Cover Me
 
-How many people are more than four minutes from a fire engine right now?
+How many people are more than four minutes from a fire engine when engines are out on calls? Cover Me estimates that count from open data and maps where they live.
 
-In San Francisco, with Engine 13 on a call, **63,282 people** live where the first engine is expected to take more than 240 seconds.
+## Use case
 
-That figure is door one. It counts the people in every zone more than 48 TICK hops from every ready engine. One hop is 3 s of free-flow driving. Fitted on 48,784 first-engine runs, travel is 120.5 s + 0.818 x 3 s x hops, which passes 240 s between 48 and 49 hops. The 48-hop bound was set after registration, on fit months (`DEVIATIONS.md`, entry 1). The line is soft: R² is 0.13, and about 6 in 10 runs at the line arrived within 240 s. The threshold band is 47 to 49 hops: 53,461 to 65,852 people.
+It is evening. An engine leaves its station on a call. Until it is back, its neighbourhood waits on a farther station. Which engines are busy is easy to list. Who is now out of reach is harder to see.
 
-Cover Me answers the question for any city from open data. It runs on [Relate](https://github.com/relatedb/relate), Neo4j's embedded graph database. San Francisco is the case study. London tests the any-city rule.
+Cover Me counts those people and puts them on a map. It uses open data: streets, fire stations, census population and, where a city publishes them, past engine runs. San Francisco is the case study. With Engine 13 on a call, an estimated 63,282 people live where the first engine is expected to take more than four minutes (see [Door one](#door-one)). London tested whether the method carries to another city.
 
-## Two commands
+The relationships that matter:
 
-Relate is the one prerequisite, needed from the second command on. Install Relate 1.5.0 or 1.6.0 from [github.com/relatedb/relate/releases](https://github.com/relatedb/relate/releases) and put it on PATH as `relate` (`relate.exe` on Windows). Or, once cloned, run `python tests/ci_relate.py 1.5.0 relate-linux-amd64 bin` from the clone. That helper downloads the binary CI uses and checks its sha256 (assets `relate-darwin-arm64` and `relate-windows-amd64.exe` for macOS and Windows). Copy it to a directory on PATH as `relate` (`relate.exe` on Windows), for example `cp bin/relate-linux-amd64 ~/.local/bin/relate`.
+- Roads link street corners.
+- Stations sit on the roads.
+- Blocks of homes are reached from the roads.
+- Engines are in their station or on the road.
 
-```sh
-git clone https://github.com/rapha18th/cover-me && cd cover-me
-relate query -d packs/san-francisco.rl --read-only --timeout 60s --json -c "MATCH (s:Station:Ready)-[:AT|TICK|SERVES]->{0,50}(z:Zone) WHERE s.id <> 'S13' AND s.id <> 'S49' WITH DISTINCT z WITH sum(z.pop) AS within MATCH (t:Zone) WITH within, sum(t.pop) AS total RETURN within AS people_within, total - within AS people_beyond"
-```
+What to keep in mind:
 
-```
-{"data":[{"people_within":810683,"people_beyond":63282}], ...}
-```
-
-This is the statement `tests/ci_smoke.py` runs, on Relate 1.5.0, the registered engine. Relate 1.6.0 returns the same answer (`docs/relate-1.6.md`). `{0,50}` is 48 TICK hops plus one AT and one SERVES hop. S13 is out on a call. S49 holds no engine.
-
-## What it does
-
-`tools/osm_to_graph.py` builds one `.rl` pack from a city profile: streets in 3 s TICK hops, stations and population zones. `tools/cover_prove.py` fits travel and turns the fit into the hop bound. Then `cover` (`cover.cmd` on Windows):
-
-- **door** walks door one read-only.
-- **cascade**, **move** and **race** rank, commit and contest move-up chains into a hole.
-- **cut** closes a road inside a transaction, walks again and rolls back.
-- **watch** replays a recorded evening at 60x into a writer. A follower feeds the board.
-- **prove** prints every README figure with its result file and key.
+- The count is an estimate. The four-minute line is soft. For homes the estimate puts at four minutes, about six in ten past engine trips still arrived in time.
+- Watching which engines were busy caught more late arrivals in San Francisco. It also flagged more calls as late that arrived on time. The live map did not pass its test for flagging late calls.
+- San Francisco's travel estimates did not carry to London. Without local engine runs, borrowing San Francisco's numbers lost to straight-line distance. London needed travel estimates worked out from its own engine runs.
+- Moving engines to fill a gap was tested in simulation. These moves did not help.
+- Every engine move shown on the live map is simulated. No engine moved.
 
 ## How it uses Relate
 
-**Single-file store.** Relate opens a path ending in `.rl` as a single-file bundle. The committed store is `packs/san-francisco.rl`, the only pack in `packs/`. CI builds Bloomington's bundle from its profile on every job. One city is one file: clone the repo and query it. `cover door` and the door-one command above open it `--read-only`. `watch` copies it with `relate clone` into a directory store, `run/sf`, which the writer and the follower serve.
+Cover Me runs on [Relate](https://github.com/relatedb/relate), Neo4j's embedded graph database.
+
+- **Mode:** single file.
+- **Why this mode:** One city is one `.rl` file. Relate opens a path ending in `.rl` as a single-file bundle: clone the repo and query it. `cover door` and the query in Setup and run open it `--read-only`. Both count door one (see [Door one](#door-one)). The live board, `watch`, copies it with `relate clone` into a directory store, `run/sf`, for one `relate serve` writer and one `--read-only=live` follower.
+- **What the graph models:** street corners (`Junction`) and road points (`Waypoint`) joined by `TICK` hops, each 3 s of free-flow driving. A `Station` sits on the roads through `AT` and `HOUSES`. A `Zone` carries its census population (`pop`) and is reached from the roads through `SERVES`. The pack promotes graph type `cover_me_pack_v0`. Live use adds `REACHES` from each station to each zone and `BACKFILLS` between stations. Each engine is a `Unit` tied to a station by `HOME`, `IN_QUARTERS` or `EN_ROUTE` (`LIVE_TYPES` in `tools/cover.py`).
+
+### Relate features
 
 **Frontier kernel.** Door one is one quantified path. Relate runs it on `[kernel frontier-nfa]`, which visits each (node, state) pair once. With Engine 13 out it crosses 181,716 frontier edges. Its median statement time is 239.5 ms, local laptop time (`results/relate16.json`). The walker lists every trail. From 40 hops up it timed out at 60 s on every laptop run (`results/profile.json`).
 
@@ -52,6 +48,66 @@ On the laptop, a commit is visible on the follower in under 150 ms; door one rec
 **The board.** The board's count, "Beyond 4 minutes now", runs the same walk on the replay's ready set, so the replay decides whether Engine 13 is in quarters. Door one, the headline, takes Engine 13 out by name. The two are separate figures.
 
 **Schema.** The pack promotes graph type `cover_me_pack_v0` and creates a POINT index on `Junction(loc)`. No command or board query uses that index yet.
+
+## Setup and run
+
+### Prerequisite
+
+Relate is the one prerequisite for the first result, needed from the second command on. Reproduce also needs Python 3.12. Install Relate 1.5.0 or 1.6.0 from [github.com/relatedb/relate/releases](https://github.com/relatedb/relate/releases) and put it on PATH as `relate` (`relate.exe` on Windows). Or, once cloned, run `python tests/ci_relate.py 1.5.0 relate-linux-amd64 bin` from the clone. That helper downloads the binary CI uses and checks its sha256 (assets `relate-darwin-arm64` and `relate-windows-amd64.exe` for macOS and Windows). Copy it to a directory on PATH as `relate` (`relate.exe` on Windows), for example `cp bin/relate-linux-amd64 ~/.local/bin/relate`.
+
+### Two commands
+
+```sh
+git clone https://github.com/rapha18th/cover-me && cd cover-me
+relate query -d packs/san-francisco.rl --read-only --timeout 60s --json -c "MATCH (s:Station:Ready)-[:AT|TICK|SERVES]->{0,50}(z:Zone) WHERE s.id <> 'S13' AND s.id <> 'S49' WITH DISTINCT z WITH sum(z.pop) AS within MATCH (t:Zone) WITH within, sum(t.pop) AS total RETURN within AS people_within, total - within AS people_beyond"
+```
+
+```
+{"data":[{"people_within":810683,"people_beyond":63282}], ...}
+```
+
+This is the statement `tests/ci_smoke.py` runs, on Relate 1.5.0, the registered engine. Relate 1.6.0 returns the same answer (`docs/relate-1.6.md`). `{0,50}` is 48 TICK hops plus one AT and one SERVES hop. S13 is out on a call. S49 holds no engine.
+
+### Reproduce
+
+From a fresh shell. Skip the first line if you already cloned.
+
+```sh
+git clone https://github.com/rapha18th/cover-me && cd cover-me
+python -m pip install -r requirements.txt
+python tools/cover.py prove
+python -m unittest discover -s tests -v
+python tests/ci_smoke.py path/to/relate
+```
+
+`cover prove` and the test suite need Python 3.12 and the pins in `requirements.txt`, the versions CI installs: numpy, pandas and pyarrow. Several figures are exact refits, so other versions can differ in the last digits. scipy is optional: only the opt-in `COVER_B_XCHECK=1` cross-check imports it. `tests/ci_smoke.py` takes the Relate binary as its argument. The `Statements` tests in `tests/test_cover_live.py` use the binary named by `RELATE`, or `relate` on PATH, and skip without one. The live-loop integration test skips unless `COVER_LIVE=1`. CI runs `python tests/ci_pack_csv.py` before the tests. It builds the San Francisco pack CSVs from the profile, without Relate. Without them `test_sf_pack_gate_at_50` skips. `docs/results.md` holds the full tables.
+
+## Where the data lives
+
+- `packs/san-francisco.rl` is the persistent store: the committed single-file Relate bundle for San Francisco, and the only pack in `packs/`. `packs/san-francisco.pack.json` records how it was built.
+- `data/` holds the inputs per city: `data/sf/`, `data/london/` and `data/bloomington/`.
+- `results/` holds the fit, door one, the one-shot result files with their started markers, and the CI and laptop timings.
+- `cities/` holds the city profiles: `sf.yaml`, `london.yaml` and `bloomington.yaml`.
+- `run/sf` is the live directory store. `watch` creates it with `relate clone`. It is gitignored.
+- CI builds Bloomington's bundle from its profile on every job. It is not committed.
+
+## Door one
+
+In San Francisco, with Engine 13 on a call, **63,282 people** live where the first engine is expected to take more than 240 seconds.
+
+That figure is door one. It counts the people in every zone more than 48 TICK hops from every ready engine. One hop is 3 s of free-flow driving. Fitted on 48,784 first-engine runs, travel is 120.5 s + 0.818 x 3 s x hops, which passes 240 s between 48 and 49 hops. The 48-hop bound was set after registration, on fit months (`DEVIATIONS.md`, entry 1). The line is soft: R² is 0.13, and about 6 in 10 runs at the line arrived within 240 s. The threshold band is 47 to 49 hops: 53,461 to 65,852 people.
+
+Cover Me gives this count for any city from open data (see Any city).
+
+## What it does
+
+`tools/osm_to_graph.py` builds one `.rl` pack from a city profile: streets in 3 s TICK hops, stations and population zones. `tools/cover_prove.py` fits travel and turns the fit into the hop bound. Then `cover` (`cover.cmd` on Windows):
+
+- **door** walks door one read-only.
+- **cascade**, **move** and **race** rank, commit and contest move-up chains into a hole.
+- **cut** closes a road inside a transaction, walks again and rolls back.
+- **watch** replays a recorded evening at 60x into a writer. A follower feeds the board.
+- **prove** prints every README figure with its result file and key.
 
 ## Results
 
@@ -131,18 +187,6 @@ Code: Apache 2.0.
 `tools/pull_sf_engines.py` pulls the SF runs, recorded in `data/sf/engines_manifest.json`. London data contains public sector information licensed under the Open Government Licence v2.0 and v3.0. Every process sets `DO_NOT_TRACK=1`.
 
 London offline: `data/london/` holds the LFB first-pump Parquet, its audit, the pack summary, the Overpass manifest and the Claim T run table. Claim T reruns from `data/london/london_runs.parquet`. Rebuilding the London pack needs the 181 MB Overpass extract. It is kept outside the repo and pinned by sha256 in `cities/london.yaml`. The Kaggle kernel `thetraveller/london-osm-fetch` fetched it. That kernel is private. Its full code is in `tools/london/fetch/`. A rerun fetches current OpenStreetMap data, so its hash will differ from the pin. Every Kaggle kernel named in this repo is private, and its code is here: the London pack in `tools/london/`, the LFB audit in `tools/pull_lfb_year.py`, the London gate in `tools/gate_check.py` with `tools/gate_model.py`, and the Bloomington fetch as the query in `cities/bloomington.yaml`.
-
-## Reproduce
-
-```sh
-git clone https://github.com/rapha18th/cover-me && cd cover-me
-python -m pip install -r requirements.txt
-python tools/cover.py prove
-python -m unittest discover -s tests -v
-python tests/ci_smoke.py path/to/relate
-```
-
-`cover prove` and the test suite need Python 3.12 and the pins in `requirements.txt`, the versions CI installs: numpy, pandas and pyarrow. Several figures are exact refits, so other versions can differ in the last digits. scipy is optional: only the opt-in `COVER_B_XCHECK=1` cross-check imports it. `tests/ci_smoke.py` takes the Relate binary as its argument. The `Statements` tests in `tests/test_cover_live.py` use the binary named by `RELATE`, or `relate` on PATH, and skip without one. The live-loop integration test skips unless `COVER_LIVE=1`. CI runs `python tests/ci_pack_csv.py` before the tests. It builds the San Francisco pack CSVs from the profile, without Relate. Without them `test_sf_pack_gate_at_50` skips. `docs/results.md` holds the full tables.
 
 ## Pre-registration
 
